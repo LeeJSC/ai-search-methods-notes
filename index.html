@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Search Methods Notes</title>
+<meta name="description" content="Week-by-week study notes for the NPTEL course AI: Search Methods for Problem Solving (Khemani): intuition, pseudocode, hand traces and interactive step-throughs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Same design system as the week-5 briefing: one reading column, full-width panels for traces, teal accent. */
+:root {
+  --bg: #f2f6f8;
+  --surface: #ffffff;
+  --surface2: #e8eef2;
+  --fg: #142029;
+  --muted: #54646f;
+  --border: #c5d1d9;
+  --accent: #0b7285;
+  --accent-fg: #ffffff;
+  --accent-soft: #d3edf2;
+  --closed-fill: #cbd7de;
+  --goal: #b45309;
+  --goal-soft: #fbead6;
+  --good: #17703d;
+  --bad: #b42318;
+  --bad-soft: #fbe3e1;
+  --mark: #fdf0c8;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1418; --surface: #162027; --surface2: #1e2b33; --fg: #e3ebf0; --muted: #97a8b4;
+    --border: #30424d; --accent: #4cc3d9; --accent-fg: #04252c; --accent-soft: #11383f;
+    --closed-fill: #2b3b45; --goal: #f0a35e; --goal-soft: #3a2714; --good: #5cc98a; --bad: #f2867c;
+    --bad-soft: #3b1a17; --mark: #3a3218; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1418; --surface: #162027; --surface2: #1e2b33; --fg: #e3ebf0; --muted: #97a8b4;
+  --border: #30424d; --accent: #4cc3d9; --accent-fg: #04252c; --accent-soft: #11383f;
+  --closed-fill: #2b3b45; --goal: #f0a35e; --goal-soft: #3a2714; --good: #5cc98a; --bad: #f2867c;
+  --bad-soft: #3b1a17; --mark: #3a3218; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 64px; margin: 0; overflow-wrap: break-word;
+}
+main { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; min-width: 0; }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: 2.1rem; font-weight: 600; }
+h2 { font-size: 1.5rem; font-weight: 600; scroll-margin-top: 16px; }
+h3 { font-size: 1.12rem; font-weight: 600; font-family: var(--sans); scroll-margin-top: 16px; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; scroll-margin-top: 16px; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.page-ref { font-family: var(--mono); font-size: .8rem; background: var(--accent-soft); color: var(--fg); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 2px solid var(--fg); padding-bottom: 20px; }
+.thesis { font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; max-width: 44ch; }
+.thesis b { color: var(--accent); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9rem; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.callout { border-left: 4px solid var(--goal); background: var(--goal-soft); padding: 12px 16px; border-radius: 0 6px 6px 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.callout.khemani { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.flag { border-left-color: var(--bad); background: var(--bad-soft); }
+.callout.print { border-left-color: var(--muted); background: var(--surface2); }
+.callout .tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.tablewrap { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { border-bottom: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--surface2); }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+td.c, th.c { text-align: center; }
+tr.hl td { background: var(--mark); }
+tr.bad td { background: var(--bad-soft); }
+.ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.rung { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.rung .name { font-weight: 600; }
+.rung .key { font-family: var(--mono); font-size: .85rem; color: var(--accent); }
+.rung .broke { font-size: .88rem; color: var(--muted); }
+.rung.star { border: 2px solid var(--accent); }
+svg text { font-family: var(--sans); }
+.diagram { overflow-x: auto; min-width: 0; }
+.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.diagram.wide svg { min-width: 560px; }
+pre.code { font-family: var(--mono); font-size: .82rem; line-height: 1.5; background: var(--surface2); border-radius: 6px; padding: 12px 14px; overflow-x: auto; margin: 0; }
+pre.code .ln { color: var(--muted); user-select: none; }
+pre.code .hot { background: var(--mark); display: inline-block; width: 100%; }
+pre.code .cm { color: var(--accent); }
+.figcap { font-size: .85rem; color: var(--muted); }
+details { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+details > summary { cursor: pointer; font-weight: 500; }
+details[open] > summary { margin-bottom: 8px; }
+details .ans { display: flex; flex-direction: column; gap: 8px; }
+.lemmas { display: flex; flex-direction: column; gap: 14px; }
+.lemma { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 12px; align-items: start; }
+.lemma .id { font-family: var(--mono); font-weight: 600; color: var(--accent-fg); background: var(--accent); border-radius: 6px; text-align: center; padding: 4px 0; }
+.lemma .body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lemma .claim { font-weight: 600; }
+.math { font-family: var(--mono); font-size: .86rem; background: var(--surface2); padding: 8px 12px; border-radius: 6px; overflow-x: auto; white-space: pre; line-height: 1.55; }
+.toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 20px; font-size: .92rem; }
+.toc a { text-decoration: none; display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dotted var(--border); }
+.toc a:hover { text-decoration: underline; }
+.toc .pp { font-family: var(--mono); font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.chip { font-family: var(--mono); font-size: .72rem; padding: 1px 7px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.chip.ok { color: var(--good); }
+.chip.no { color: var(--bad); }
+.chip.mine { color: var(--goal); }
+.backtop { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 6px 12px; font-size: .8rem; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+hr.sec { border: 0; border-top: 1px solid var(--border); margin: 0; }
+/* stepper (from the briefing) */
+.stepper { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 760px) { .stepper { grid-template-columns: minmax(0, 1fr); } }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, select { font-family: var(--sans); font-size: .92rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--fg); padding: 7px 12px; cursor: pointer; max-width: 100%; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+.stepinfo { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.events { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; padding: 0; list-style: none; }
+.events li { padding: 6px 8px; border-radius: 5px; background: var(--surface2); }
+.events li.upd { background: var(--mark); }
+.events li.pick { background: var(--accent-soft); font-weight: 600; }
+.events li.done { background: var(--goal-soft); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 2px solid var(--muted); }
+.legend .l-open::before { border-color: var(--accent); background: var(--surface); }
+.legend .l-closed::before { background: var(--closed-fill); border-color: var(--muted); }
+.legend .l-pick::before { background: var(--accent); border-color: var(--accent); }
+.legend .l-path::before { background: var(--goal); border-color: var(--goal); }
+.legend .l-unseen::before { border-style: dashed; }
+@media (prefers-reduced-motion: no-preference) { .node circle { transition: fill .2s, stroke .2s; } }
+footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+/* Study guide: day cards are the unit; each is one bordered card with a date chip. */
+.day { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; scroll-margin-top: 16px; }
+.dayhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.dayhead h3 { flex: 1 1 260px; font-family: var(--serif); font-size: 1.2rem; }
+.dayhead .date { font-family: var(--mono); font-size: .8rem; font-weight: 600; background: var(--accent); color: var(--accent-fg); padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.dayhead .wk { font-family: var(--mono); font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.daygrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.daygrid > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lbl { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+ul.checks { list-style: none; padding-left: 0; gap: 4px; }
+ul.checks label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-size: .95rem; }
+ul.checks input { margin-top: .3em; accent-color: var(--accent); flex: none; width: 1rem; height: 1rem; }
+ul.checks input:checked + * , ul.checks label:has(input:checked) { color: var(--muted); }
+</style>
+<style>
+.sitenav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; justify-content:space-between; max-width:920px; margin:0 auto; padding:10px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); font-family:var(--mono); font-size:.8rem; }
+.sitenav a { color:var(--muted); text-decoration:none; } .sitenav a:hover { color:var(--fg); text-decoration:underline; }
+.sitefoot { max-width:920px; margin:48px auto 24px; padding:16px max(16px, env(safe-area-inset-left, 0px)); border-top:1px solid var(--border); color:var(--muted); font-size:.82rem; line-height:1.5; }
+.chip { white-space: normal; display: inline-block; max-width: 100%; }
+.weeks { display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:14px; }
+.wk { display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+.wk .n { font-family:var(--mono); font-size:.78rem; color:var(--accent); }
+.wk h3 { margin:0; font-size:1.05rem; }
+.wk h3 a { color:var(--fg); text-decoration:none; } .wk h3 a:hover { text-decoration:underline; }
+.wk p { margin:0; font-size:.9rem; color:var(--muted); }
+.wk .links { font-size:.82rem; margin-top:auto; padding-top:6px; }
+.wk.start { border-color:var(--accent); }
+/* site-wide spacing: body already has the side gutter */
+.sitenav { padding: 0; margin: 0 auto 20px; }
+.sitefoot { padding: 16px 0 0; }
+label.inline { flex-wrap: wrap; max-width: 100%; } label.inline select { min-width: 0; max-width: 100%; }
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><span>AI Search Methods Notes</span><span><a href="toolkit.html">Start: Toolkit ›</a></span></nav>
+<main id="top">
+<header class="top">
+  <div class="eyebrow">Unofficial study notes · NPTEL · AI: Search Methods for Problem Solving</div>
+  <h1>AI Search Methods, week by week</h1>
+  <p class="thesis">Notes for Prof. Deepak Khemani's course and textbook that try to make every algorithm <b>feel obvious</b>: the problem it solves, how you would invent it, the pseudocode line by line, a full hand trace, and an interactive step-through.</p>
+  <div class="meta-row"><span>Weeks 2–10</span><span>Khemani, <i>A First Course in Artificial Intelligence</i>, Chs 2–8</span></div>
+</header>
+
+<section id="weeks">
+  <h2>The weeks</h2>
+  <p class="prose">Start with the Pseudocode Toolkit if the book's list notation (Head, Tail, Cons, Append, node pairs) is new to you. Then take one week at a time, in course order. Each page stands on its own: you can learn the week from it even without the book, and the figure, section and page references let you read along when you have it.</p>
+  <div class="weeks">
+  <div class="wk start"><span class="n">Before you start · Read alongside every week</span><h3><a href="toolkit.html">Pseudocode Toolkit</a></h3><p>Lists, Head/Tail/Cons/Append, node pairs, stacks vs queues, priority queues, sets and recursion from scratch, plus every special operation the book's pseudocode uses, with a playground.</p><div class="links"><a href="toolkit.html">Open notes</a> · <a href="print/toolkit.md">printable (Markdown)</a></div></div><div class="wk"><span class="n">Week 2 · Ch 2</span><h3><a href="week-02-state-space-search.html">State Space Search</a></h3><p>States, MoveGen and GoalTest; SimpleSearch 1–3; node pairs; DFS, BFS, depth-bounded DFS and DFID, with the node-count analysis derived.</p><div class="links"><a href="week-02-state-space-search.html">Open notes</a> · <a href="print/week-02-state-space-search.md">printable (Markdown)</a></div></div><div class="wk"><span class="n">Week 3 · Ch 3, §4.1–4.2</span><h3><a href="week-03-heuristic-search.html">Heuristic Search</a></h3><p>Heuristic functions, Best First Search, Hill Climbing and local optima, solution-space search, VND, Beam and Tabu Search, Iterated Hill Climbing, Simulated Annealing.</p><div class="links"><a href="week-03-heuristic-search.html">Open notes</a> · <a href="print/week-03-heuristic-search.md">printable (Markdown)</a></div></div><div class="wk"><span class="n">Week 4 · Ch 4 §4.3–4.8</span><h3><a href="week-04-population-search.html">Population Search</a></h3><p>Genetic Algorithms, the TSP and its operators (PMX, OX, CX, 2-edge exchange), neural-network basics, emergent systems, Ant Colony Optimization.</p><div class="links"><a href="week-04-population-search.html">Open notes</a> · <a href="print/week-04-population-search.md">printable (Markdown)</a></div></div><div class="wk"><span class="n">Weeks 5–6 · Ch 5</span><h3><a href="weeks-05-06-optimal-paths.html">Optimal Paths</a></h3><p>Branch & Bound, Dijkstra, A* and why it is admissible, the monotone condition, weighted A*, IDA*, RBFS, sequence alignment and the memory-saving family up to DCBSS.</p><div class="links"><a href="weeks-05-06-optimal-paths.html">Open notes</a> · <a href="print/weeks-05-06-optimal-paths.md">printable (Markdown)</a></div></div><div class="wk"><span class="n">Week 7 · Ch 8</span><h3><a href="week-07-game-playing.html">Game Playing</a></h3><p>Game trees and evaluation functions, Minimax, Alpha-Beta, SSS*, B*, limits of search, and how Bridge, Scrabble and Backgammon programs work.</p><div class="links"><a href="week-07-game-playing.html">Open notes</a> · <a href="print/week-07-game-playing.md">printable (Markdown)</a></div></div><div class="wk"><span class="n">Week 8 · Ch 7</span><h3><a href="week-08-planning.html">Planning</a></h3><p>STRIPS, forward and backward state-space planning, Goal Stack Planning and the Sussman anomaly, Partial Order Planning, MEA, ABSTRIPS, NOAH and hierarchical planning.</p><div class="links"><a href="week-08-planning.html">Open notes</a> · <a href="print/week-08-planning.md">printable (Markdown)</a></div></div><div class="wk"><span class="n">Week 9 · Ch 6 §6.1–6.3</span><h3><a href="week-09-goal-trees.html">Goal Trees and AO*</a></h3><p>Problem decomposition: SAINT, Dendral, AND/OR graphs, and the AO* algorithm traced cycle by cycle.</p><div class="links"><a href="week-09-goal-trees.html">Open notes</a> · <a href="print/week-09-goal-trees.md">printable (Markdown)</a></div></div><div class="wk"><span class="n">Week 10 · Ch 6 §6.4–6.7</span><h3><a href="week-10-rule-based-systems.html">Rule-Based Systems</a></h3><p>Production rules and working memory, OPS5, conflict-resolution strategies, forward and backward chaining, the Rete algorithm, XCON and expert systems.</p><div class="links"><a href="week-10-rule-based-systems.html">Open notes</a> · <a href="print/week-10-rule-based-systems.md">printable (Markdown)</a></div></div><div class="wk"><span class="n">Revision</span><h3><a href="study-guide.html">Study Guide</a></h3><p>How to study each week, a "you're done when you can" checklist per week, the hand-trace skills and their traps, and the book's misprints to mark.</p><div class="links"><a href="study-guide.html">Open the guide</a></div></div>
+  </div>
+  <p class="small muted">Week 1 of the course (introduction, Chapter 1) and Week 11 (constraint satisfaction, Chapter 9) are not covered yet.</p>
+</section>
+
+<section id="each">
+  <h2>What every week page gives you</h2>
+  <ul class="prose">
+    <li><b>The story so far:</b> what the previous method could not do, and the one new idea of this week.</li>
+    <li><b>Reading the pseudocode:</b> every list, set, stack or queue operation the week uses, with a tiny example and a link into the Toolkit.</li>
+    <li><b>Section by section:</b> the problem, the intuition, our pseudocode with a line-by-line walkthrough, a fully traced worked example, the properties <i>derived</i> rather than stated, and the traps.</li>
+    <li><b>Step-throughs:</b> interactive visualisers for the core algorithms. Predict the next step before you press Next.</li>
+    <li><b>Check yourself:</b> hand-trace questions with worked answers hidden until you open them.</li>
+    <li><b>Khemani vs the usual textbook:</b> where the book's conventions differ from Russell &amp; Norvig and most slides. Course assessments follow the book.</li>
+    <li><b>Misprints:</b> errors in the book's figures and formulas, each verified on the page or by script.</li>
+    <li><b>Exercises guide, web resources and a glossary.</b> Material beyond the weekly syllabus is marked with a <span class="chip">beyond the weekly syllabus</span> tag.</li>
+  </ul>
+</section>
+
+<section id="idea">
+  <h2>The one idea that ties the course together</h2>
+  <p class="prose">Every week answers the same question: <i>an agent is in some state and wants to reach a goal; how does it choose what to try next?</i> Each new method exists because the previous one breaks somewhere. Keep track of <b>what broke</b> and you won't need to memorise anything.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Week</th><th>Idea</th><th>What breaks next</th></tr></thead>
+    <tbody>
+      <tr><td class="c">2</td><td>Blind search: try things systematically (DFS, BFS, DFID)</td><td>Combinatorial explosion</td></tr>
+      <tr><td class="c">3</td><td>Heuristics: move towards the best-looking state; add randomness to escape traps</td><td>Local optima; no guarantee</td></tr>
+      <tr><td class="c">4</td><td>Populations: many searchers sharing information (GA, ACO)</td><td>Still no optimality guarantee</td></tr>
+      <tr><td class="c">5–6</td><td>Optimal paths: cost so far (g) plus estimate of what's left (h): A*</td><td>Memory, then fixed by IDA*, RBFS and frontier methods</td></tr>
+      <tr><td class="c">7</td><td>Adversaries: someone is searching against you (Minimax, Alpha-Beta, SSS*)</td><td>The horizon; games with chance and hidden information</td></tr>
+      <tr><td class="c">8</td><td>Planning: states have structure, so reason about actions (STRIPS, GSP, POP)</td><td>Interacting goals</td></tr>
+      <tr><td class="c">9–10</td><td>Decomposition and rules: split into sub-problems (AO*); let rules fire (Rete)</td><td>(Week 11: constraints)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="refs">
+  <h2>About the book references</h2>
+  <ul class="prose">
+    <li><b>Section and figure numbers</b> (§2.3, Fig 2.18) are the same in every copy of the book. Use them first.</li>
+    <li><b>Page numbers</b> (p.69) count pages of the digital edition the notes were checked against. If your printed copy is offset, the section and figure numbers will get you to the right place.</li>
+    <li><b>The pseudocode on these pages is ours.</b> It follows the book's algorithms and conventions (OPEN/CLOSED, node pairs, goal test when a node is picked, and so on) so that answers match the book, but it is written in our own words with our own line numbers. Where it helps, the walkthroughs say which book line a step corresponds to.</li>
+  </ul>
+</section>
+
+<section id="about">
+  <h2>About these notes</h2>
+  <p class="prose">Written by a student of the course, with the help of an AI assistant (Claude), and checked against the book page by page. Every worked trace on these pages was re-run by a script, and every step-through is tested against those scripts. Mistakes are still possible: if you find one, please <a href="https://github.com/LeeJSC/ai-search-methods-notes/issues">open an issue</a>. The source is on <a href="https://github.com/LeeJSC/ai-search-methods-notes">GitHub</a>.</p>
+</section>
+</main>
+<footer class="sitefoot"><p>Unofficial study notes for the NPTEL course <i>AI: Search Methods for Problem Solving</i> (Prof. Deepak Khemani) and the textbook Deepak Khemani, <i>A First Course in Artificial Intelligence</i> (McGraw Hill Education, 2013). Not affiliated with NPTEL, IIT Madras or the publisher. Algorithms are presented in our own words; figure, section and page references point to the book so you can read along. Found a mistake? <a href="https://github.com/LeeJSC/ai-search-methods-notes/issues">Open an issue</a>.</p></footer>
+
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Guide</title>
+<meta name="description" content="How to study each week of AI: Search Methods for Problem Solving, with per-week skill checklists, traps and the book's misprints.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Same design system as the week-5 briefing: one reading column, full-width panels for traces, teal accent. */
+:root {
+  --bg: #f2f6f8;
+  --surface: #ffffff;
+  --surface2: #e8eef2;
+  --fg: #142029;
+  --muted: #54646f;
+  --border: #c5d1d9;
+  --accent: #0b7285;
+  --accent-fg: #ffffff;
+  --accent-soft: #d3edf2;
+  --closed-fill: #cbd7de;
+  --goal: #b45309;
+  --goal-soft: #fbead6;
+  --good: #17703d;
+  --bad: #b42318;
+  --bad-soft: #fbe3e1;
+  --mark: #fdf0c8;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1418; --surface: #162027; --surface2: #1e2b33; --fg: #e3ebf0; --muted: #97a8b4;
+    --border: #30424d; --accent: #4cc3d9; --accent-fg: #04252c; --accent-soft: #11383f;
+    --closed-fill: #2b3b45; --goal: #f0a35e; --goal-soft: #3a2714; --good: #5cc98a; --bad: #f2867c;
+    --bad-soft: #3b1a17; --mark: #3a3218; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1418; --surface: #162027; --surface2: #1e2b33; --fg: #e3ebf0; --muted: #97a8b4;
+  --border: #30424d; --accent: #4cc3d9; --accent-fg: #04252c; --accent-soft: #11383f;
+  --closed-fill: #2b3b45; --goal: #f0a35e; --goal-soft: #3a2714; --good: #5cc98a; --bad: #f2867c;
+  --bad-soft: #3b1a17; --mark: #3a3218; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 64px; margin: 0; overflow-wrap: break-word;
+}
+main { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; min-width: 0; }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: 2.1rem; font-weight: 600; }
+h2 { font-size: 1.5rem; font-weight: 600; scroll-margin-top: 16px; }
+h3 { font-size: 1.12rem; font-weight: 600; font-family: var(--sans); scroll-margin-top: 16px; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; scroll-margin-top: 16px; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.page-ref { font-family: var(--mono); font-size: .8rem; background: var(--accent-soft); color: var(--fg); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 2px solid var(--fg); padding-bottom: 20px; }
+.thesis { font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; max-width: 44ch; }
+.thesis b { color: var(--accent); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9rem; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.callout { border-left: 4px solid var(--goal); background: var(--goal-soft); padding: 12px 16px; border-radius: 0 6px 6px 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.callout.khemani { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.flag { border-left-color: var(--bad); background: var(--bad-soft); }
+.callout.print { border-left-color: var(--muted); background: var(--surface2); }
+.callout .tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.tablewrap { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { border-bottom: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--surface2); }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+td.c, th.c { text-align: center; }
+tr.hl td { background: var(--mark); }
+tr.bad td { background: var(--bad-soft); }
+.ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.rung { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.rung .name { font-weight: 600; }
+.rung .key { font-family: var(--mono); font-size: .85rem; color: var(--accent); }
+.rung .broke { font-size: .88rem; color: var(--muted); }
+.rung.star { border: 2px solid var(--accent); }
+svg text { font-family: var(--sans); }
+.diagram { overflow-x: auto; min-width: 0; }
+.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.diagram.wide svg { min-width: 560px; }
+pre.code { font-family: var(--mono); font-size: .82rem; line-height: 1.5; background: var(--surface2); border-radius: 6px; padding: 12px 14px; overflow-x: auto; margin: 0; }
+pre.code .ln { color: var(--muted); user-select: none; }
+pre.code .hot { background: var(--mark); display: inline-block; width: 100%; }
+pre.code .cm { color: var(--accent); }
+.figcap { font-size: .85rem; color: var(--muted); }
+details { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+details > summary { cursor: pointer; font-weight: 500; }
+details[open] > summary { margin-bottom: 8px; }
+details .ans { display: flex; flex-direction: column; gap: 8px; }
+.lemmas { display: flex; flex-direction: column; gap: 14px; }
+.lemma { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 12px; align-items: start; }
+.lemma .id { font-family: var(--mono); font-weight: 600; color: var(--accent-fg); background: var(--accent); border-radius: 6px; text-align: center; padding: 4px 0; }
+.lemma .body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lemma .claim { font-weight: 600; }
+.math { font-family: var(--mono); font-size: .86rem; background: var(--surface2); padding: 8px 12px; border-radius: 6px; overflow-x: auto; white-space: pre; line-height: 1.55; }
+.toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 20px; font-size: .92rem; }
+.toc a { text-decoration: none; display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dotted var(--border); }
+.toc a:hover { text-decoration: underline; }
+.toc .pp { font-family: var(--mono); font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.chip { font-family: var(--mono); font-size: .72rem; padding: 1px 7px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.chip.ok { color: var(--good); }
+.chip.no { color: var(--bad); }
+.chip.mine { color: var(--goal); }
+.backtop { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 6px 12px; font-size: .8rem; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+hr.sec { border: 0; border-top: 1px solid var(--border); margin: 0; }
+/* stepper (from the briefing) */
+.stepper { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 760px) { .stepper { grid-template-columns: minmax(0, 1fr); } }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, select { font-family: var(--sans); font-size: .92rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--fg); padding: 7px 12px; cursor: pointer; max-width: 100%; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+.stepinfo { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.events { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; padding: 0; list-style: none; }
+.events li { padding: 6px 8px; border-radius: 5px; background: var(--surface2); }
+.events li.upd { background: var(--mark); }
+.events li.pick { background: var(--accent-soft); font-weight: 600; }
+.events li.done { background: var(--goal-soft); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 2px solid var(--muted); }
+.legend .l-open::before { border-color: var(--accent); background: var(--surface); }
+.legend .l-closed::before { background: var(--closed-fill); border-color: var(--muted); }
+.legend .l-pick::before { background: var(--accent); border-color: var(--accent); }
+.legend .l-path::before { background: var(--goal); border-color: var(--goal); }
+.legend .l-unseen::before { border-style: dashed; }
+@media (prefers-reduced-motion: no-preference) { .node circle { transition: fill .2s, stroke .2s; } }
+footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+/* Study guide: day cards are the unit; each is one bordered card with a date chip. */
+.day { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; scroll-margin-top: 16px; }
+.dayhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.dayhead h3 { flex: 1 1 260px; font-family: var(--serif); font-size: 1.2rem; }
+.dayhead .date { font-family: var(--mono); font-size: .8rem; font-weight: 600; background: var(--accent); color: var(--accent-fg); padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.dayhead .wk { font-family: var(--mono); font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.daygrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.daygrid > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lbl { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+ul.checks { list-style: none; padding-left: 0; gap: 4px; }
+ul.checks label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-size: .95rem; }
+ul.checks input { margin-top: .3em; accent-color: var(--accent); flex: none; width: 1rem; height: 1rem; }
+ul.checks input:checked + * , ul.checks label:has(input:checked) { color: var(--muted); }
+</style>
+<style>
+.sitenav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; justify-content:space-between; max-width:920px; margin:0 auto; padding:10px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); font-family:var(--mono); font-size:.8rem; }
+.sitenav a { color:var(--muted); text-decoration:none; } .sitenav a:hover { color:var(--fg); text-decoration:underline; }
+.sitefoot { max-width:920px; margin:48px auto 24px; padding:16px max(16px, env(safe-area-inset-left, 0px)); border-top:1px solid var(--border); color:var(--muted); font-size:.82rem; line-height:1.5; }
+.chip { white-space: normal; display: inline-block; max-width: 100%; }
+.weeks { display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:14px; }
+.wk { display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+.wk .n { font-family:var(--mono); font-size:.78rem; color:var(--accent); }
+.wk h3 { margin:0; font-size:1.05rem; }
+.wk h3 a { color:var(--fg); text-decoration:none; } .wk h3 a:hover { text-decoration:underline; }
+.wk p { margin:0; font-size:.9rem; color:var(--muted); }
+.wk .links { font-size:.82rem; margin-top:auto; padding-top:6px; }
+.wk.start { border-color:var(--accent); }
+/* site-wide spacing: body already has the side gutter */
+.sitenav { padding: 0; margin: 0 auto 20px; }
+.sitefoot { padding: 16px 0 0; }
+label.inline { flex-wrap: wrap; max-width: 100%; } label.inline select { min-width: 0; max-width: 100%; }
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a href="index.html">← All weeks</a><span><a href="toolkit.html">Toolkit</a></span></nav>
+<main id="top">
+<header class="top">
+  <div class="eyebrow">Study guide · Weeks 2–10</div>
+  <h1>Study Guide</h1>
+  <p class="thesis">How to study each week, a checklist that tells you <b>when you've really got it</b>, the traps the assessments like, and the book's misprints to mark.</p>
+  <p class="small muted">Ticks are saved in this browser only.</p>
+</header>
+
+<section id="loop">
+  <h2>The study loop for every week</h2>
+  <ol class="prose">
+    <li><b>Story first (5 minutes).</b> Read the week's "story so far": what broke in the last method, and what single idea fixes it.</li>
+    <li><b>Book beside the notes.</b> Read each book section with the matching notes section open. The notes explain; the book is what the course's assessments follow.</li>
+    <li><b>Run the step-through.</b> Every core algorithm has one. Predict the next step <i>before</i> pressing Next.</li>
+    <li><b>Read the pseudocode line by line.</b> If a list operation is unclear, look it up in the <a href="toolkit.html">Pseudocode Toolkit</a>.</li>
+    <li><b>Hand-trace on paper.</b> Do the "Check yourself" questions with pen and paper, with columns for OPEN/CLOSED (or α/β, the goal stack, …), then open the answer.</li>
+    <li><b>Rolling revision (20 minutes a day).</b> Redo two or three traces from earlier weeks.</li>
+  </ol>
+</section>
+
+<section id="checklists">
+  <h2>You're done with a week when you can…</h2>
+  <p class="prose">Tick a skill only when you can do it <i>without looking</i>.</p>
+  <div class="day" id="w2"><div class="dayhead"><span class="wk">Week 2</span><h3><a href="week-02-state-space-search.html">State space search</a></h3></div><ul class="checks"><li><label><input type="checkbox" id="w2-0"> Explain the difference between the state space and the search tree with a drawing</label></li><li><label><input type="checkbox" id="w2-1"> Hand-trace DFS and BFS with OPEN/CLOSED as node pairs, goal test on pick</label></li><li><label><input type="checkbox" id="w2-2"> Rebuild the path from CLOSED with ReconstructPath</label></li><li><label><input type="checkbox" id="w2-3"> Trace DFID bound by bound and say which node is found first</label></li><li><label><input type="checkbox" id="w2-4"> Derive why DFID costs only about b/(b−1) times one DFS of the last level</label></li></ul></div><div class="day" id="w3"><div class="dayhead"><span class="wk">Week 3</span><h3><a href="week-03-heuristic-search.html">Heuristic and local search</a></h3></div><ul class="checks"><li><label><input type="checkbox" id="w3-0"> Compute h1 and h2 for an 8-puzzle state the book's way</label></li><li><label><input type="checkbox" id="w3-1"> Trace Best First and Hill Climbing on the same graph and say why HC can stop early</label></li><li><label><input type="checkbox" id="w3-2"> List the neighbours of a SAT assignment under 1-flip and 2-flip</label></li><li><label><input type="checkbox" id="w3-3"> Trace a few Tabu steps with a given tenure</label></li><li><label><input type="checkbox" id="w3-4"> Compute SA's acceptance probability with the book's formula for given ΔE and T</label></li></ul></div><div class="day" id="w4"><div class="dayhead"><span class="wk">Week 4</span><h3><a href="week-04-population-search.html">Population methods</a></h3></div><ul class="checks"><li><label><input type="checkbox" id="w4-0"> Build a child with PMX, OX (book version) and CX from two given tours</label></li><li><label><input type="checkbox" id="w4-1"> Do a roulette-wheel selection from given fitness values</label></li><li><label><input type="checkbox" id="w4-2"> Apply a 2-edge exchange to a tour</label></li><li><label><input type="checkbox" id="w4-3"> Compute an ant's move probabilities at a city</label></li></ul></div><div class="day" id="w5"><div class="dayhead"><span class="wk">Week 5</span><h3><a href="weeks-05-06-optimal-paths.html">B&B, Dijkstra, A*</a></h3></div><ul class="checks"><li><label><input type="checkbox" id="w5-0"> Trace Branch & Bound and Dijkstra on a small graph</label></li><li><label><input type="checkbox" id="w5-1"> Trace A* on a small graph, writing g, h, f and parent for every node</label></li><li><label><input type="checkbox" id="w5-2"> Explain why an improved CLOSED node is updated in place and its improvement propagated</label></li><li><label><input type="checkbox" id="w5-3"> Explain, using the admissibility lemmas, why the first goal picked is optimal</label></li></ul></div><div class="day" id="w6"><div class="dayhead"><span class="wk">Week 6</span><h3><a href="weeks-05-06-optimal-paths.html">Monotone h and saving space</a></h3></div><ul class="checks"><li><label><input type="checkbox" id="w6-0"> Check whether a heuristic is monotone on a given graph</label></li><li><label><input type="checkbox" id="w6-1"> Trace IDA* and give the sequence of thresholds</label></li><li><label><input type="checkbox" id="w6-2"> Fill a small alignment grid and read off the optimal alignment</label></li><li><label><input type="checkbox" id="w6-3"> Say what each space-saving method keeps in memory and why it still terminates</label></li></ul></div><div class="day" id="w7"><div class="dayhead"><span class="wk">Week 7</span><h3><a href="week-07-game-playing.html">Game playing</a></h3></div><ul class="checks"><li><label><input type="checkbox" id="w7-0"> Back up minimax values on a 3-ply tree</label></li><li><label><input type="checkbox" id="w7-1"> Run Alpha-Beta left to right, naming every pruned leaf and the cutoff type</label></li><li><label><input type="checkbox" id="w7-2"> Reorder children to get the best case, and count leaves</label></li><li><label><input type="checkbox" id="w7-3"> Write the SSS* OPEN list (node, status, h) after every step</label></li><li><label><input type="checkbox" id="w7-4"> Name leaves SSS* never inspects that Alpha-Beta does</label></li></ul></div><div class="day" id="w8"><div class="dayhead"><span class="wk">Week 8</span><h3><a href="week-08-planning.html">Planning</a></h3></div><ul class="checks"><li><label><input type="checkbox" id="w8-0"> Apply an operator to a state and write the new state</label></li><li><label><input type="checkbox" id="w8-1"> Regress a goal set through an action, checking relevance first</label></li><li><label><input type="checkbox" id="w8-2"> Trace the goal stack on a 3-block problem</label></li><li><label><input type="checkbox" id="w8-3"> Add a causal link and spot every threat it creates</label></li><li><label><input type="checkbox" id="w8-4"> Resolve a threat by promotion or demotion, using the book's meaning</label></li></ul></div><div class="day" id="w9"><div class="dayhead"><span class="wk">Week 9</span><h3><a href="week-09-goal-trees.html">Goal trees and AO*</a></h3></div><ul class="checks"><li><label><input type="checkbox" id="w9-0"> Compute the cost of an AND/OR solution graph (sum at AND, min at OR, plus arc costs)</label></li><li><label><input type="checkbox" id="w9-1"> Run AO* cycle by cycle: expand, revise costs upward, re-mark the best option</label></li><li><label><input type="checkbox" id="w9-2"> Say when a node is labelled SOLVED and when the algorithm stops</label></li></ul></div><div class="day" id="w10"><div class="dayhead"><span class="wk">Week 10</span><h3><a href="week-10-rule-based-systems.html">Rule-based systems</a></h3></div><ul class="checks"><li><label><input type="checkbox" id="w10-0"> Find the conflict set for a given working memory and rule set</label></li><li><label><input type="checkbox" id="w10-1"> Choose the rule instance to fire under rule order, recency (LEX), MEA and specificity</label></li><li><label><input type="checkbox" id="w10-2"> Explain refractoriness and what goes wrong without it</label></li><li><label><input type="checkbox" id="w10-3"> Build a small Rete network and follow a working-memory element through it</label></li></ul></div>
+</section>
+
+<section id="skills">
+  <h2>Hand-trace skills and their traps</h2>
+  <p class="prose">NPTEL assignments and exams ask you to <i>do</i> things: run an algorithm by hand, compute a value, pick which node comes next. These are the traps that cost marks.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Week</th><th>Hand-trace or compute</th><th>Trap to avoid</th></tr></thead>
+    <tbody>
+      <tr><td class="c">2</td><td>DFS/BFS/DFID order with node pairs; ReconstructPath; N_DFS, N_BFS</td><td>Goal test on pick, not on generation. RemoveSeen drops children already on OPEN <i>or</i> CLOSED.</td></tr>
+      <tr><td class="c">3</td><td>h1/h2; Best First; HC end point; Tabu steps; SA probability</td><td>The book counts the blank in h1/h2. SA uses the sigmoid rule, so P = 0.5 at ΔE = 0.</td></tr>
+      <tr><td class="c">4</td><td>Roulette selection; PMX, OX, CX children; 2-edge exchange; ACO probabilities</td><td>The book's OX puts the copied segment at the front. The book's printed PMX example has a misprint (see below).</td></tr>
+      <tr><td class="c">5</td><td>B&amp;B, Dijkstra, A* traces with g/h/f/parent; TSP lower bounds</td><td>A* in the book updates an improved CLOSED node in place and propagates; it does not reopen it.</td></tr>
+      <tr><td class="c">6</td><td>Monotone check; IDA* thresholds; alignment grid; weighted A* outcome</td><td>"More informed" is strict (&gt;). Weighted A* with k &gt; 1 can return a worse path.</td></tr>
+      <tr><td class="c">7</td><td>Minimax values; Alpha-Beta pruned leaves and cutoff names; SSS* OPEN list</td><td>Use the book's α-/β-cutoff definitions. Follow the SSS* OPEN order (ties leftmost first), not the informal story.</td></tr>
+      <tr><td class="c">8</td><td>Progression/regression; goal stack; POP links, threats, resolutions</td><td>Promotion/demotion are named the opposite way to Russell &amp; Norvig.</td></tr>
+      <tr><td class="c">9</td><td>AO* revised costs, markings and SOLVED labels</td><td>Costs only go up as AO* expands; re-check which option is marked after every revision.</td></tr>
+      <tr><td class="c">10</td><td>Conflict set; strategy choice; Rete memories</td><td>Without refractoriness the same instance can fire for ever.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="errata">
+  <h2>Misprints to mark in the book</h2>
+  <p class="prose">Mark these in your copy so a misprint can't mislead you while revising. Each week page has its full misprints table, including minor slips not listed here.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Page</th><th>Printed</th><th>Meant</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">p.75</td><td>N_DFS / N_BFS formulas (unreliable signs and superscripts; the BFS limit is printed as b^d(b−1)/2b)</td><td>N_DFS ≈ b^(d+1)/2(b−1), N_BFS ≈ b^d(b+1)/2(b−1), ratio (b+1)/b</td><td class="small">Verified on the page</td></tr>
+      <tr class="hl"><td class="mono">p.79, Fig 2.27 line 13; Fig 2.29 line 19</td><td><code>open ← Append(new, Tail(open))</code> indented under the <i>then</i> of the depth test, so a node at the bound is never removed and the search loops</td><td>an <i>else open ← Tail(open)</i> for nodes at the bound</td><td class="small">Verified on the page</td></tr>
+      <tr class="hl"><td class="mono">p.90</td><td>moveGen and goalTest “described in Chapter 1”</td><td>Chapter 2 (§2.1)</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.91</td><td>Manhattan distance with “−” between the terms</td><td>“+”</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.98, Fig 3.7 line 6</td><td>HillClimbing returns newNode</td><td>return node (the local optimum)</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.108</td><td>2-flip neighbour 01110</td><td>01111</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">pp.112–113, Fig 3.19</td><td>text and shading say the move is to 1001; row 1010 scores e = 3</td><td>the following rows follow 1010; row 1010 scores e = 4</td><td class="small">Verified on the page</td></tr>
+      <tr class="hl"><td class="mono">p.140</td><td>PMX child C1 = (4,6,7,1,5,9,8,6,3)</td><td>(4,6,7,1,5,9,8,2,3)</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.141</td><td>CX text: “which is C1”</td><td>P1</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.150</td><td>Hobbes and Descartes in the “16th century”</td><td>17th century</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.152, Eq 4.3</td><td>called a “weighted average”</td><td>a weighted sum</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.161, Eq 4.10</td><td>pheromone “+” visibility</td><td>standard ACO multiplies: τ^α · η^β</td><td class="small">Verified on the page</td></tr>
+      <tr class="hl"><td class="mono">p.174</td><td>TSP bound text says 350</td><td>360 (the table is right)</td><td class="small">Verified on the page</td></tr>
+      <tr class="hl"><td class="mono">p.176</td><td>bound with CM included = 9010/2 = 4505</td><td>9220/2 = 4610</td><td class="small">Verified on the page</td></tr>
+      <tr class="hl"><td class="mono">p.189</td><td>L6 conclusion: “A₂ terminates … A₂ must expand L”</td><td>A₁ both times</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">pp.190–192</td><td>L7 proof: n_{L−1} (three places)</td><td>n_{L+1}</td><td class="small">Verified on the page</td></tr>
+      <tr class="hl"><td class="mono">p.211, Fig 5.36 (Ex 4)</td><td>the 8-puzzle pair as printed</td><td>cannot be solved: start has 8 inversions, goal 7 (different parity). The h value the exercise asks for can still be computed.</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.211, Fig 5.35 (Ex 2)</td><td>edge E–H has no weight</td><td>unknown; the notes give the answer as a function of it</td><td class="small">Verified on the page</td></tr>
+      <tr class="hl"><td class="mono">p.226, Fig 6.13 frame 3</td><td>root cost 35</td><td>44 = 4 + 20 + 10 + 10 (35 uses arc cost 1); the marked option switches to the right</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.266</td><td>relevance formula prints “≫”</td><td>∧ (and)</td><td class="small">Verified on the page</td></tr>
+      <tr class="hl"><td class="mono">p.281</td><td>general promotion/demotion formulas</td><td>promotion: A_t ≺ A_i; demotion: A_j ≺ A_t (Fig 7.16 on p.282 is right)</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">Fig 7.20 (POP example)</td><td>top node labelled A∞</td><td>A0</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.287</td><td>two blocks have “only four distinct states”</td><td>5 with the arm (3 ignoring it)</td><td class="small">Counted by script</td></tr>
+      <tr class="hl"><td class="mono">p.316</td><td>35^50 ≈ 10^120</td><td>35^50 ≈ 10^77 (10^120 is Shannon’s estimate)</td><td class="small">Verified on the page</td></tr>
+      <tr><td class="mono">p.328, Fig 8.26</td><td>one prune labelled “Beta cutoff”</td><td>an α-cutoff, by the book’s own definition</td><td class="small">Verified on the page</td></tr>
+      <tr class="hl"><td class="mono">p.344</td><td>Go board: “381 intersections” (twice)</td><td>19 × 19 = 361</td><td class="small">Verified on the page</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+</main>
+<footer class="sitefoot"><p>Unofficial study notes for the NPTEL course <i>AI: Search Methods for Problem Solving</i> (Prof. Deepak Khemani) and the textbook Deepak Khemani, <i>A First Course in Artificial Intelligence</i> (McGraw Hill Education, 2013). Not affiliated with NPTEL, IIT Madras or the publisher. Algorithms are presented in our own words; figure, section and page references point to the book so you can read along. Found a mistake? <a href="https://github.com/LeeJSC/ai-search-methods-notes/issues">Open an issue</a>.</p></footer>
+<script>
+(function () {
+  var KEY = 'ai-search-guide-ticks-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  document.querySelectorAll('.checks input[type=checkbox]').forEach(function (b) {
+    if (saved[b.id]) b.checked = true;
+    b.addEventListener('change', function () {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

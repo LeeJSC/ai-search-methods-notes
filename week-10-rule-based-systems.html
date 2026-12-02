@@ -1,0 +1,1889 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Week 10: Rule-Based Systems</title>
+<meta name="description" content="Week 10 of the NPTEL course AI: Search Methods for Problem Solving: rule-based (production) systems, OPS5, the Match–Resolve–Execute cycle, conflict resolution and the Rete algorithm (Khemani Ch 6 §6.4–6.7).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Same design system as the week-5 briefing: one reading column, full-width panels for traces, teal accent. */
+:root {
+  --bg: #f2f6f8;
+  --surface: #ffffff;
+  --surface2: #e8eef2;
+  --fg: #142029;
+  --muted: #54646f;
+  --border: #c5d1d9;
+  --accent: #0b7285;
+  --accent-fg: #ffffff;
+  --accent-soft: #d3edf2;
+  --closed-fill: #cbd7de;
+  --goal: #b45309;
+  --goal-soft: #fbead6;
+  --good: #17703d;
+  --bad: #b42318;
+  --bad-soft: #fbe3e1;
+  --mark: #fdf0c8;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1418; --surface: #162027; --surface2: #1e2b33; --fg: #e3ebf0; --muted: #97a8b4;
+    --border: #30424d; --accent: #4cc3d9; --accent-fg: #04252c; --accent-soft: #11383f;
+    --closed-fill: #2b3b45; --goal: #f0a35e; --goal-soft: #3a2714; --good: #5cc98a; --bad: #f2867c;
+    --bad-soft: #3b1a17; --mark: #3a3218; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1418; --surface: #162027; --surface2: #1e2b33; --fg: #e3ebf0; --muted: #97a8b4;
+  --border: #30424d; --accent: #4cc3d9; --accent-fg: #04252c; --accent-soft: #11383f;
+  --closed-fill: #2b3b45; --goal: #f0a35e; --goal-soft: #3a2714; --good: #5cc98a; --bad: #f2867c;
+  --bad-soft: #3b1a17; --mark: #3a3218; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 64px; margin: 0; overflow-wrap: break-word;
+}
+main { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; min-width: 0; }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: 2.1rem; font-weight: 600; }
+h2 { font-size: 1.5rem; font-weight: 600; scroll-margin-top: 16px; }
+h3 { font-size: 1.12rem; font-weight: 600; font-family: var(--sans); scroll-margin-top: 16px; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; scroll-margin-top: 16px; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.page-ref { font-family: var(--mono); font-size: .8rem; background: var(--accent-soft); color: var(--fg); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 2px solid var(--fg); padding-bottom: 20px; }
+.thesis { font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; max-width: 44ch; }
+.thesis b { color: var(--accent); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9rem; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.callout { border-left: 4px solid var(--goal); background: var(--goal-soft); padding: 12px 16px; border-radius: 0 6px 6px 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.callout.khemani { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.flag { border-left-color: var(--bad); background: var(--bad-soft); }
+.callout.print { border-left-color: var(--muted); background: var(--surface2); }
+.callout .tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.tablewrap { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { border-bottom: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--surface2); }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+td.c, th.c { text-align: center; }
+tr.hl td { background: var(--mark); }
+tr.bad td { background: var(--bad-soft); }
+.ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.rung { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.rung .name { font-weight: 600; }
+.rung .key { font-family: var(--mono); font-size: .85rem; color: var(--accent); }
+.rung .broke { font-size: .88rem; color: var(--muted); }
+.rung.star { border: 2px solid var(--accent); }
+svg text { font-family: var(--sans); }
+.diagram { overflow-x: auto; min-width: 0; }
+.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.diagram.wide svg { min-width: 560px; }
+pre.code { font-family: var(--mono); font-size: .82rem; line-height: 1.5; background: var(--surface2); border-radius: 6px; padding: 12px 14px; overflow-x: auto; margin: 0; }
+pre.code .ln { color: var(--muted); user-select: none; }
+pre.code .hot { background: var(--mark); display: inline-block; width: 100%; }
+pre.code .cm { color: var(--accent); }
+.figcap { font-size: .85rem; color: var(--muted); }
+details { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+details > summary { cursor: pointer; font-weight: 500; }
+details[open] > summary { margin-bottom: 8px; }
+details .ans { display: flex; flex-direction: column; gap: 8px; }
+.lemmas { display: flex; flex-direction: column; gap: 14px; }
+.lemma { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 12px; align-items: start; }
+.lemma .id { font-family: var(--mono); font-weight: 600; color: var(--accent-fg); background: var(--accent); border-radius: 6px; text-align: center; padding: 4px 0; }
+.lemma .body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lemma .claim { font-weight: 600; }
+.math { font-family: var(--mono); font-size: .86rem; background: var(--surface2); padding: 8px 12px; border-radius: 6px; overflow-x: auto; white-space: pre; line-height: 1.55; }
+.toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 20px; font-size: .92rem; }
+.toc a { text-decoration: none; display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dotted var(--border); }
+.toc a:hover { text-decoration: underline; }
+.toc .pp { font-family: var(--mono); font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.chip { font-family: var(--mono); font-size: .72rem; padding: 1px 7px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.chip.ok { color: var(--good); }
+.chip.no { color: var(--bad); }
+.chip.mine { color: var(--goal); }
+.chip { white-space: normal; display: inline-block; max-width: 100%; }
+.backtop { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 6px 12px; font-size: .8rem; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+hr.sec { border: 0; border-top: 1px solid var(--border); margin: 0; }
+/* stepper (from the briefing) */
+.stepper { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 760px) { .stepper { grid-template-columns: minmax(0, 1fr); } }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, select { font-family: var(--sans); font-size: .92rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--fg); padding: 7px 12px; cursor: pointer; max-width: 100%; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+.stepinfo { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.events { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; padding: 0; list-style: none; }
+.events li { padding: 6px 8px; border-radius: 5px; background: var(--surface2); }
+.events li.upd { background: var(--mark); }
+.events li.pick { background: var(--accent-soft); font-weight: 600; }
+.events li.done { background: var(--goal-soft); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 2px solid var(--muted); }
+.legend .l-open::before { border-color: var(--accent); background: var(--surface); }
+.legend .l-closed::before { background: var(--closed-fill); border-color: var(--muted); }
+.legend .l-pick::before { background: var(--accent); border-color: var(--accent); }
+.legend .l-path::before { background: var(--goal); border-color: var(--goal); }
+.legend .l-unseen::before { border-style: dashed; }
+@media (prefers-reduced-motion: no-preference) { .node circle { transition: fill .2s, stroke .2s; } }
+footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+/* ---- Week 10 additions (same tokens; one new token, --good-soft, as in the Week 8 page) ---- */
+:root { --good-soft: #dcf1e3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --good-soft: #173524; } }
+:root[data-theme="dark"] { --good-soft: #173524; }
+.chip.beyond { color: var(--muted); }
+.tracebox { font-family: var(--mono); font-size: .8rem; background: var(--surface2); border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; margin: 0; overflow-x: auto; }
+.minihead { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.wmlist { display: flex; flex-direction: column; gap: 3px; font-family: var(--mono); font-size: .78rem; list-style: none; padding: 0; margin: 0; }
+.wmlist li { padding: 3px 8px; border-radius: 4px; background: var(--surface2); border-left: 4px solid var(--border); overflow-wrap: anywhere; }
+.wmlist li.new { background: var(--good-soft); border-left-color: var(--good); }
+.wmlist li.gone { background: var(--bad-soft); border-left-color: var(--bad); text-decoration: line-through; }
+.wmlist li.used { border-left-color: var(--accent); font-weight: 600; }
+.wmlist .tt { display: inline-block; min-width: 2.2em; color: var(--muted); }
+table.cs td, table.cs th { font-size: .82rem; }
+table.cs tr.pick td { background: var(--accent-soft); font-weight: 600; }
+.phase { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; font-family: var(--mono); font-size: .78rem; }
+.phase span { padding: 4px 10px; }
+.phase span.on { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+.why { font-size: .88rem; background: var(--mark); border-radius: 6px; padding: 8px 10px; }
+.rete svg text { font-family: var(--sans); }
+.rete .anode rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.rete .anode.mem rect { stroke: var(--fg); stroke-width: 2; }
+.rete .anode.path rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.rete .anode.stop rect { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 2.5; }
+.rete .bnode circle { fill: var(--closed-fill); stroke: var(--muted); stroke-width: 1.5; }
+.rete .bnode.wait circle { fill: var(--goal-soft); stroke: var(--goal); stroke-width: 2.5; }
+.rete .bnode.join circle { fill: var(--good-soft); stroke: var(--good); stroke-width: 3; }
+.rete .bnode.drop circle { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 2.5; }
+.rete .edge { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+.rete .edge.hot { stroke: var(--accent); stroke-width: 2.5; }
+.rete .badge { font-family: var(--mono); font-size: 10px; fill: var(--fg); }
+.rete .badgebg { fill: var(--mark); stroke: none; }
+.rete .rulelbl { font-size: 11px; font-weight: 600; fill: var(--fg); }
+.rete .rulelbl.incs { fill: var(--good); }
+label.inline { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; }
+.kbd { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; background: var(--surface2); }
+.rete svg { min-width: 1000px; }
+.mono .mono { font-size: 1em; }
+
+/* ---- public site additions ---- */
+.sitenav { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; justify-content:space-between; max-width:var(--maxw, 900px); margin:0 auto; padding:10px max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px)); font-family:var(--mono); font-size:.8rem; }
+.sitenav a { color:var(--muted); text-decoration:none; } .sitenav a:hover { color:var(--fg); text-decoration:underline; }
+.sitefoot { max-width:var(--maxw, 900px); margin:48px auto 24px; padding:16px max(16px, env(safe-area-inset-left, 0px)); border-top:1px solid var(--border); color:var(--muted); font-size:.82rem; line-height:1.5; }
+.chip { white-space: normal; display: inline-block; max-width: 100%; }
+/* site-wide spacing: body already has the side gutter */
+.sitenav { padding: 0; margin: 0 auto 20px; }
+.sitefoot { padding: 16px 0 0; }
+label.inline { flex-wrap: wrap; max-width: 100%; } label.inline select { min-width: 0; max-width: 100%; }
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a href="index.html">← All weeks</a><span><a href="week-09-goal-trees.html">‹ Week 9</a></span></nav>
+<main id="top">
+
+<header class="top">
+  <div class="eyebrow">Week 10 · Khemani Ch 6 §6.4–6.7</div>
+  <h1>Rule-based systems: study notes</h1>
+  <p class="thesis">A rule is a <b>move you can read</b>: when its pattern is found in working memory it fires and edits that memory. An inference engine that keeps doing <b>Match → Resolve → Execute</b> is a state-space search, and <b>Rete</b> makes the Match step cheap.</p>
+  <div class="meta-row">
+    <span>Covers §6.4 to §6.7, footnotes 3–17, exercises 7–16 (1–6 are on the <a href="week-09-goal-trees.html#ex">Week 9 page</a>)</span>
+    <span>Figures that matter most: 6.16, 6.18–6.22 and the four block rules on pp. 246–247</span>
+    <span>Pages p. 227–256 of the book; if your copy is offset, go by section and figure numbers</span>
+  </div>
+  <p class="small"><b>How to use this page.</b> Read §0 and the notation primer first: OPS5 rules look strange until you have read one slowly. Then for each section read the intuition, then the rules (our listings, adapted from the book's), then the trace. Use the two steppers: the forward-chaining stepper (choose a program and a conflict-resolution strategy, and predict the next rule before pressing Next) and the Rete stepper (drop the book's 13 working-memory elements into the book's network one at a time). Everything marked <span class="chip mine">not from the book</span> is our addition.</p>
+</header>
+
+<section aria-label="Contents">
+  <div class="eyebrow">Contents</div>
+  <nav class="panel toc">
+    <a href="#story"><span>0. From decomposition to rules</span><span class="pp">—</span></a>
+    <a href="#ops"><span>0½. Reading OPS5 rules</span><span class="pp">232–238</span></a>
+    <a href="#s64"><span>6.4 Rule based systems</span><span class="pp">227–230</span></a>
+    <a href="#s65"><span>6.5 XCON</span><span class="pp">230–231</span></a>
+    <a href="#s66"><span>6.6 Expert systems: three parts</span><span class="pp">231–232</span></a>
+    <a href="#s661"><span>6.6.1 Working memory</span><span class="pp">232–233</span></a>
+    <a href="#s662"><span>6.6.2 Rules and patterns</span><span class="pp">233–236</span></a>
+    <a href="#s663"><span>6.6.3 Inference engine, conflict resolution</span><span class="pp">236–238</span></a>
+    <a href="#fcstep"><span>Interactive: forward-chaining stepper</span><span class="pp">—</span></a>
+    <a href="#s664"><span>6.6.4 Sample bridge rules</span><span class="pp">238–241</span></a>
+    <a href="#s665"><span>6.6.5 The cost of matching</span><span class="pp">241</span></a>
+    <a href="#s666"><span>6.6.6 The Rete algorithm</span><span class="pp">242–245</span></a>
+    <a href="#s667"><span>6.6.7 Execution with Rete</span><span class="pp">245–246</span></a>
+    <a href="#s668"><span>6.6.8 The blocks example, Fig 6.22</span><span class="pp">246–248</span></a>
+    <a href="#retestep"><span>Interactive: Rete token stepper</span><span class="pp">—</span></a>
+    <a href="#s67"><span>6.7 Discussion: forward or backward?</span><span class="pp">247–251</span></a>
+    <a href="#onepage"><span>The chapter in one page</span><span class="pp">—</span></a>
+    <a href="#props"><span>Properties table</span><span class="pp">—</span></a>
+    <a href="#rn"><span>Khemani vs Russell &amp; Norvig</span><span class="pp">—</span></a>
+    <a href="#errata"><span>Misprints and doubtful readings</span><span class="pp">—</span></a>
+    <a href="#ex"><span>Exercises guide</span><span class="pp">251–255</span></a>
+    <a href="#web"><span>Web resources</span><span class="pp">—</span></a>
+    <a href="#gloss"><span>Glossary</span><span class="pp">—</span></a>
+  </nav>
+</section>
+
+<!-- ============================================================ 0 -->
+<section id="story">
+  <div class="eyebrow">Section 0 · Why this half of the chapter exists</div>
+  <h2>From "break the goal into subgoals" to "when you see this, do that"</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>Where the first half left you.</b> The <a href="week-09-goal-trees.html">Week 9 page</a> (§6.1 SAINT, §6.2 Dendral, §6.3 AO*) used rules of the form <span class="mono">goal → subgoals</span>. The book's example is <span class="mono">Dinner → Pizza Hut | Saravana Bhavan</span>: to have dinner, solve one of two smaller goals. Read right to left, such rules build an And/Or tree, and AO* searches it. That is <b>backward</b> (goal-directed) use of rules.</p>
+    <p><b>The one new idea.</b> Turn the arrow round. Write a rule as <span class="mono">Pattern → Action</span>. Keep a database of facts about the current situation (the <b>working memory</b>). Whenever a rule's pattern is found in the database, the rule may <b>fire</b>, and its action adds, changes or deletes facts. Nothing tells the program which rule to use next; the data does. That is <b>forward</b> (data-driven) use of rules, and it is what the rest of the chapter is about.</p>
+    <p><b>Why it is still search.</b> You already know state-space search from Week 2: a state, a MoveGen that lists the moves possible in that state, and a strategy that picks one. Rule-based systems are exactly that, with new names. The book says so on p. 236:</p>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>State-space search (Weeks 2–3)</th><th>Rule-based system (this week)</th></tr>
+    <tr><td>state</td><td>the whole <b>working memory</b> (WM): the set of facts right now</td></tr>
+    <tr><td>a move</td><td>a <b>rule instance</b>: one rule together with the particular facts it matched</td></tr>
+    <tr><td>MoveGen(state)</td><td><b>Match</b>: find every rule instance whose pattern is in WM. The result is the <b>conflict set</b></td></tr>
+    <tr><td>the search strategy (which node next)</td><td><b>Resolve</b>, also called <b>conflict resolution</b>: pick one instance from the conflict set</td></tr>
+    <tr><td>applying the move</td><td><b>Execute</b>: fire the rule; its right-hand side edits WM, giving the next state</td></tr>
+    <tr><td>goal test</td><td>usually none: the program stops when the conflict set is empty (or a rule says halt)</td></tr>
+  </table></div>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p>The book calls this cycle <b>hill climbing in a dynamic state space</b> (p. 236): the engine commits to one move per cycle and never backtracks. Choosing "the first rule that matches, in the order written" is likened to depth-first search (p. 236–237).</p>
+    <p><b>The route through the chapter.</b> §6.4 shows the forward use of rules with a one-rule sorting program. §6.5 shows a famous real system (XCON). §6.6 opens the box: the language OPS5 (working memory elements, patterns, actions), the inference engine and its conflict-resolution strategies, then the efficiency problem (Match takes 80–90% of the time) and its solution, Forgy's <b>Rete</b> network, built by hand for four block-recognition rules. §6.7 asks when forward and when backward reasoning is the better choice, with evidence from human vision. For MoveGen and the search vocabulary see the <a href="week-02-state-space-search.html">Week 2 notes</a>; for hill climbing, the <a href="week-03-heuristic-search.html">Week 3 notes</a>; Chapter 7's planning operators (<a href="week-08-planning.html">Week 8 notes</a>) are rules of the same kind.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 0.5 -->
+<section id="ops">
+  <div class="eyebrow">Section 0½ · Notation · pp. 228, 232–238</div>
+  <h2>Reading OPS5 rules: every symbol in this half of the chapter</h2>
+  <p class="prose">The chapter's "pseudocode" is the rule language OPS5 (p. 228: Forgy 1981; footnote 3: "Official Production System", from Carnegie Mellon). Every notation that appears in its rules and in the engine's description, in the order you meet it. "Toolkit" links go to the shared Pseudocode Toolkit; operations it does not have yet link to its catch-all section.</p>
+  <div class="tablewrap"><table>
+    <tr><th>OPS5 notation</th><th>What it means</th><th>Tiny example</th><th>Toolkit</th></tr>
+    <tr><td class="mono">LHS → RHS</td><td>a production (rule): left-hand side, arrow, right-hand side. OPS5 also prints the arrow as <span class="mono">--&gt;</span></td><td class="mono">Dinner → Pizza Hut | Saravana Bhavan</td><td><a href="toolkit.html#notation">#notation</a></td></tr>
+    <tr><td class="mono">a | b</td><td>"or" between alternative right-hand sides (backward use, §6.4)</td><td class="mono">Pizza Hut | Saravana Bhavan</td><td><a href="toolkit.html#notation">#notation</a></td></tr>
+    <tr><td class="mono">( … )</td><td>a parenthesised list: a rule, a pattern, a WME, an action are all lists</td><td class="mono">(block ^name A)</td><td><a href="toolkit.html#lists">#lists</a></td></tr>
+    <tr><td class="mono">(p name LHS → RHS)</td><td>defines a rule called <i>name</i>; <span class="mono">p</span> stands for production</td><td class="mono">(p interchange …)</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">(literalize class a1 a2 …)</td><td>declares a WME class and its attribute names</td><td class="mono">(literalize card-rank suit card …)</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">; text</td><td>a comment, ignored by OPS5</td><td class="mono">; spades, hearts, …</td><td><a href="toolkit.html#notation">#notation</a></td></tr>
+    <tr><td class="mono">(class ^attr value …)</td><td>a working memory element (WME): a class name, then attribute–value pairs in any order. <span class="mono">^</span> marks an attribute name</td><td class="mono">(top ^block A ^surface point)</td><td><a href="toolkit.html#pairs">#pairs</a></td></tr>
+    <tr><td>time tag, recency number</td><td>the sequence number a WME gets when it is created; bigger = more recent</td><td>WME 13 is newer than WME 12</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono"><span class="mono">&lt;x&gt;</span></td><td>a variable: matches any value; every occurrence inside one rule must get the <b>same</b> value</td><td class="mono">(base ^block <span class="mono">&lt;x&gt;</span>) with (top ^block <span class="mono">&lt;x&gt;</span>)</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">^attr &gt; 1, &lt; , &lt;=, &gt;=, =, &lt;&gt;</td><td>a predicate test on the attribute's value (<span class="mono">&lt;&gt;</span> is "not equal")</td><td class="mono">^area &gt; 1, ^angle &lt; 90</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">^rank &lt; <span class="mono">&lt;r&gt;</span></td><td>compare with the value already bound to a variable</td><td class="mono">rank smaller than r</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono"><span class="mono">&lt;&lt; a b &gt;&gt;</span></td><td>disjunction: the value must be one of the listed constants</td><td class="mono">^player <span class="mono">&lt;&lt; south north &gt;&gt;</span></td><td><a href="toolkit.html#sets">#sets</a> (membership ∈)</td></tr>
+    <tr><td class="mono">{ t1 t2 … }</td><td>conjunction: all the tests in the braces apply to the same value; often names it with a variable first</td><td class="mono">^rank <span class="mono">{&lt;n&gt; &gt; 0 &lt; 5}</span></td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">-(pattern)</td><td>negated pattern: satisfied when <b>no</b> WME matches it. The first pattern may not be negated</td><td class="mono">-(bid)</td><td><a href="toolkit.html#op-null">#op-null</a> ("nothing there")</td></tr>
+    <tr><td class="mono"><span class="mono">{&lt;pc&gt; (pattern)}</span></td><td>gives a pattern a name, so the RHS can refer to the WME it matched</td><td class="mono">(remove <span class="mono">&lt;pc&gt;</span>)</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">(make class ^a v …)</td><td>create a new WME (with a new, highest time tag)</td><td class="mono">(make bid ^player south ^bidName pass)</td><td><a href="toolkit.html#op-cons">#op-cons</a> (add an element)</td></tr>
+    <tr><td class="mono">(modify n ^a v)</td><td>change attributes of the WME that matched pattern n. Footnote 11: same as removing it and making a new one, so it gets a <b>new time tag</b></td><td class="mono">(modify 2 ^played yes)</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">(remove n)</td><td>delete the WME that matched pattern n (or a named pattern)</td><td class="mono">(remove 3)</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">(bind <span class="mono">&lt;v&gt;</span> e), (compute e)</td><td>bind a variable to a computed value; arithmetic</td><td class="mono">(bind <span class="mono">&lt;diff&gt;</span> (compute <span class="mono">&lt;n&gt; - &lt;ir&gt;</span>))</td><td><a href="toolkit.html#notation">#notation</a> (←)</td></tr>
+    <tr><td class="mono">(write …), (crlf), (tabto n), (accept), (openfile), (closefile)</td><td>output text, newline, move to column n; read input; files</td><td class="mono">(write record (crlf))</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">(priority class v), (rule-priority rule class)</td><td>user-defined priority classes that override the built-in strategies</td><td class="mono">(rule-priority 1N-opening high)</td><td><a href="toolkit.html#priority-queue">#priority-queue</a></td></tr>
+    <tr><td>Conflict Set (CS), element <span class="mono">(rulename t1 t2 … tk)</span></td><td>the set of rule instances ready to fire; t<sub>i</sub> is the time tag of the WME matching pattern i</td><td class="mono">(cylinder-rule 12 2 9 10)</td><td><a href="toolkit.html#sets">#sets</a></td></tr>
+    <tr><td>Match, Resolve, Execute</td><td>the engine's cycle: MoveGen, choose, apply</td><td>p. 236</td><td><a href="toolkit.html#op-movegen">#op-movegen</a></td></tr>
+    <tr><td class="mono"><span class="mono">&lt;+WME&gt;</span>, <span class="mono">&lt;–WME&gt;</span></td><td>Rete tokens: "this WME was added" / "this WME was removed"</td><td class="mono"><span class="mono">&lt;+(card-rank ^player south)&gt;</span></td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">M·R·K</td><td>brute-force match cost: M WMEs × R rules × K patterns per rule</td><td>13 × 4 × 4 = 208</td><td><a href="toolkit.html#notation">#notation</a></td></tr>
+  </table></div>
+  <div class="callout">
+    <span class="tag">How to read any OPS5 rule in four passes <span class="chip mine">not from the book</span></span>
+    <ol>
+      <li><b>Name and shape.</b> <span class="mono">(p name</span>, then patterns until the arrow, then actions until the closing bracket.</li>
+      <li><b>Each pattern = "there is a WME of this class whose attributes pass these tests".</b> Read a constant as "equals", a predicate as itself, a variable as "call this value <span class="mono">&lt;x&gt;</span>".</li>
+      <li><b>Variables glue patterns together.</b> The same <span class="mono">&lt;x&gt;</span> in two patterns means "the same block in both". This is the join the Rete network will compute.</li>
+      <li><b>Negated pattern = "and there is no WME like this".</b> Then read the actions top to bottom; numbers in <span class="mono">modify</span>/<span class="mono">remove</span> count the LHS patterns from 1.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ 6.4 -->
+<section id="s64">
+  <div class="eyebrow">§6.4 · Rule based systems · pp. 227–230 <span class="chip beyond">beyond the weekly syllabus</span></div>
+  <h2>Rules used forward: a pattern in the data triggers an action</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>The problem this solves.</b> In Chapter 2 you had to write a MoveGen function for every new problem: code that, given a whole state, lists its successors. That is a lot of problem-specific programming. Rules offer another way: describe each kind of move by <i>what it needs to see</i> and <i>what it changes</i>, and let a general engine find where each rule applies.</p>
+    <p><b>Intuition.</b> Think of a kitchen with cooks who each know one trick. One shouts "two numbers in the wrong order? I swap them!" whenever she sees such a pair. Nobody tells her where to look; she watches the shared table (the working memory). The program is the set of cooks. The engine is the head chef who, each moment, lets exactly one cook who can act do so.</p>
+    <p><b>The book's version.</b> Rules or productions have the abstract form <span class="mono">Left-Hand Side → Right-Hand Side</span>, with computation flowing left to right (p. 227–228). The opening example of the chapter used them backward, goal → subgoals. Used <b>forward</b> (data-driven) a rule reads <span class="mono">Pattern → Action</span>: the pattern is looked for in the database, and the action changes the database. A rule therefore looks at a <i>part</i> of a state and makes a state transition that touches only that part (Fig 6.16, p. 228).</p>
+  </div>
+  <div class="panel diagram">
+    <svg viewBox="0 0 520 190" role="img" aria-label="Fig 6.16 redrawn: a rule's pattern looks at part of a state; the action changes that part, giving a new state">
+      <circle cx="110" cy="100" r="78" fill="var(--surface2)" stroke="var(--muted)" stroke-width="2"/>
+      <circle cx="400" cy="100" r="78" fill="var(--surface2)" stroke="var(--muted)" stroke-width="2"/>
+      <path d="M95 110 q15 -30 35 -10 q15 15 -5 28 q-25 10 -30 -18z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+      <path d="M395 105 q20 -25 35 -5 q5 20 -20 25 q-20 0 -15 -20z" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+      <path d="M135 105 C 220 40, 310 40, 395 100" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <path d="M130 125 C 220 165, 310 160, 400 125" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <polygon points="395,100 383,96 387,108" fill="var(--fg)"/>
+      <g font-size="13" fill="var(--fg)" text-anchor="middle">
+        <text x="110" y="16">state</text><text x="400" y="16">new state</text>
+        <text x="112" y="160">pattern matches here</text>
+        <text x="255" y="40">rule fires: action edits only this part</text>
+      </g>
+    </svg>
+    <p class="figcap">After Fig 6.16 (p. 228): a rule reads one part of a state and edits only that part, which gives the next state. Redrawn.</p>
+  </div>
+
+  <h3>The one-rule sorting program (p. 228)</h3>
+<pre class="code"><span class="ln">1</span> <span class="cm">; sort an array stored as one WME per cell</span>
+<span class="ln">2</span> (p interchange
+<span class="ln">3</span>     (array ^index &lt;i&gt; ^value &lt;N&gt;)                     <span class="cm">; some cell i holds N ...</span>
+<span class="ln">4</span>     (array ^index {&lt;j&gt; &gt; &lt;i&gt;} ^value {&lt;M&gt; &lt; &lt;N&gt;})     <span class="cm">; ... and a later cell j holds a smaller M</span>
+<span class="ln">5</span>   --&gt;
+<span class="ln">6</span>     (modify 1 ^value &lt;M&gt;)                             <span class="cm">; cell i takes the smaller value</span>
+<span class="ln">7</span>     (modify 2 ^value &lt;N&gt;))                            <span class="cm">; cell j takes the larger one</span></pre>
+  <p class="figcap">Our listing of the interchange rule — adapted from the rule on p. 228 (§6.4): the same two patterns and two actions, written in OPS5 notation with our comments and line numbers. The book reads it in English on p. 229: if one cell holds N and a later cell holds a smaller M, put M in the first cell and N in the second.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Line</th><th>What it says</th><th>Why it is there</th></tr>
+    <tr><td class="num">1</td><td>a comment (OPS5 ignores everything after <span class="mono">;</span>)</td><td>for the reader only</td></tr>
+    <tr><td class="num">2</td><td>a production named <span class="mono">interchange</span></td><td>the name is what appears in the conflict set</td></tr>
+    <tr><td class="num">3</td><td>pattern 1: some WME of class <span class="mono">array</span>; call its index i and its value N</td><td>binds i and N for the next pattern</td></tr>
+    <tr><td class="num">4</td><td>pattern 2: another <span class="mono">array</span> WME whose index j is bigger than i and whose value M is smaller than N</td><td>the two patterns together say "an out-of-order pair". Without <span class="mono">j &gt; i</span> it would also "fix" pairs that are already in order (swapping them back): the program would never stop</td></tr>
+    <tr><td class="num">5</td><td>the arrow (OPS5 writes <span class="mono">--&gt;</span>)</td><td>LHS above, RHS below</td></tr>
+    <tr><td class="num">6</td><td>change the WME matched by pattern 1 so it holds M</td><td>first half of the swap</td></tr>
+    <tr><td class="num">7</td><td>change the WME matched by pattern 2 so it holds N</td><td>second half; when no out-of-order pair is left, the conflict set is empty and the program stops sorted</td></tr>
+  </table></div>
+  <div class="callout">
+    <span class="tag">Notation slips in the book's version</span>
+    <p>OPS5 writes variables in angle brackets and tests on a value in braces, as in our line 4. The book prints bare letters (i, j, M, N) and the test on M in round brackets. The meaning is the same; see the misprints table.</p>
+  </div>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>What the book takes from this (p. 229).</b> The rule keeps firing while it sees two numbers in the wrong order, and stops only when every pair is in order, so it does sort. But nothing can be said about how <i>efficiently</i>, because which out-of-order pair it swaps next is decided by the engine's <b>conflict-resolution strategy</b>. And one rule applies to many different pieces of data: which data it matches is discovered at run time. So instead of writing a MoveGen function, you can let moves be <b>composed from rules</b>. Chapter 7's planning operators are exactly this kind of rule.</p>
+  </div>
+
+  <h3>Worked example: the same rule, two strategies <span class="chip mine">our example</span></h3>
+  <p class="prose">The book gives no data. Take the array <span class="mono">[3, 4, 1, 2]</span> as four WMEs, time tags 1–4: <span class="mono">(array ^index 1 ^value 3)</span>, <span class="mono">(array ^index 2 ^value 4)</span>, <span class="mono">(array ^index 3 ^value 1)</span>, <span class="mono">(array ^index 4 ^value 2)</span>. An instance is written by the time tags of the two WMEs it uses, e.g. (1 3) = positions 1 and 3. Each <span class="mono">modify</span> gives the changed WME a new time tag (footnote 11). Both traces are re-run by our script.</p>
+  <div class="cols2">
+    <div class="col">
+      <div class="minihead">Strategy: first instance found (rule order, then WM order)</div>
+      <div class="tablewrap"><table>
+        <tr><th>Cycle</th><th>Array</th><th>Conflict set</th><th>Fires</th></tr>
+        <tr><td class="num">1</td><td class="mono">3 4 1 2</td><td class="mono">(1 3) (1 4) (2 3) (2 4)</td><td class="mono">(1 3): swap pos 1, 3</td></tr>
+        <tr><td class="num">2</td><td class="mono">1 4 3 2</td><td class="mono">(2 4) (2 6) (6 4)</td><td class="mono">(2 4): swap pos 2, 4</td></tr>
+        <tr class="hl"><td class="num">3</td><td class="mono">1 2 3 4</td><td>empty</td><td>stop: <b>2 firings</b></td></tr>
+      </table></div>
+    </div>
+    <div class="col">
+      <div class="minihead">Strategy: recency (LEX)</div>
+      <div class="tablewrap"><table>
+        <tr><th>Cycle</th><th>Array</th><th>Conflict set (best first)</th><th>Fires</th></tr>
+        <tr><td class="num">1</td><td class="mono">3 4 1 2</td><td class="mono">(2 4) (1 4) (2 3) (1 3)</td><td class="mono">(2 4)</td></tr>
+        <tr><td class="num">2</td><td class="mono">3 2 1 4</td><td class="mono">(5 3) (1 5) (1 3)</td><td class="mono">(5 3)</td></tr>
+        <tr><td class="num">3</td><td class="mono">3 1 2 4</td><td class="mono">(1 8) (1 7)</td><td class="mono">(1 8)</td></tr>
+        <tr><td class="num">4</td><td class="mono">2 1 3 4</td><td class="mono">(9 7)</td><td class="mono">(9 7)</td></tr>
+        <tr class="hl"><td class="num">5</td><td class="mono">1 2 3 4</td><td>empty</td><td>stop: <b>4 firings</b></td></tr>
+      </table></div>
+    </div>
+  </div>
+  <p class="prose small">Same rule, same data, same answer, different amounts of work: exactly the book's point that efficiency is in the hands of conflict resolution. (Recency prefers the pair whose newest WME is newest, so it keeps working near the last change, like a bubble moving.) You can replay both in the <a href="#fcstep">stepper</a>, program "Sort".</p>
+
+  <h3>Forward/backward chaining vs forward/backward reasoning (p. 229)</h3>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>What it is about</th><th>Forward</th><th>Backward</th></tr>
+    <tr><td><b>Chaining</b></td><td>the <i>mechanism</i>: which side of the rule is matched</td><td>match the LHS, apply the RHS (both examples above)</td><td>match the RHS, the LHS is the effect</td></tr>
+    <tr><td><b>Reasoning</b></td><td>the <i>direction</i> relative to the goal</td><td>data-driven: rules triggered by patterns in the data (the sort rule). Such systems are also called <b>pattern-directed inference systems</b></td><td>goal-directed: from the goal back to subgoals (Dinner → Pizza Hut)</td></tr>
+  </table></div>
+  <p class="prose">Both of the book's examples are <i>implemented</i> with forward chaining, even though the Dinner rule reasons backward. All four combinations are possible; Chapter 12 does backward reasoning with backward chaining and forward reasoning with forward chaining in logic. The rest of Chapter 6 is about forward chaining systems, which became a platform where domain experts write knowledge as rules (the 1970s idea of <b>expert systems</b>) and an <b>inference engine</b>, also called an <b>expert system shell</b>, runs them (pp. 229–230).</p>
+  <div class="callout khemani">
+    <span class="tag">Khemani vs most textbooks</span>
+    <p>Many texts treat "forward chaining" and "data-driven reasoning" as synonyms. Khemani separates the mechanism (chaining) from the direction (reasoning) and stresses that a forward-chaining engine can do goal-directed reasoning (XCON's contexts in §6.5 are an example).</p>
+  </div>
+  <div class="callout flag">
+    <span class="tag">Traps</span>
+    <ul>
+      <li>"The Dinner rule is backward chaining." Not in the book's sense: it is <b>backward reasoning</b>, and in the book it was implemented by forward chaining (p. 229).</li>
+      <li>"A forward rule changes the whole state." No: it reads and edits only the part its pattern describes (Fig 6.16). Everything else in WM is untouched; that is why Rete can work incrementally later.</li>
+      <li>"The sort rule's speed is fixed." No: the number of firings depends on conflict resolution (2 vs 4 above).</li>
+    </ul>
+  </div>
+  <div class="callout print">
+    <span class="tag">In the book</span>
+    <p>p. 228: the Dinner production, Fig 6.16, the OPS5 rule. p. 229: its English version and the paragraph defining forward/backward chaining and reasoning (read it twice). p. 230 top: where expert systems and "expert system shell" come in.</p>
+  </div>
+  <h3>Check yourself</h3>
+  <details><summary>1. Why must line 4 of <span class="mono">interchange</span> say j &gt; i and not just j ≠ i?</summary><div class="ans"><p>With j ≠ i, a pair in the correct order (i after j, smaller value first) would also match with the roles reversed, the rule would swap it back, and the program would never terminate. j &gt; i with M &lt; N describes only out-of-order pairs, so every firing removes at least one inversion and the conflict set eventually empties.</p></div></details>
+  <details><summary>2. Is the Dinner rule forward or backward reasoning? Forward or backward chaining in the book's implementation?</summary><div class="ans"><p>Backward (goal-directed) reasoning: it reduces the goal "dinner" to subgoals. The book notes both examples are implemented with forward chaining: the LHS (the goal "Dinner", present as data) is matched and the RHS (the subgoals) is produced.</p></div></details>
+  <details><summary>3. On <span class="mono">[2, 1, 3]</span>, how many instances are in the first conflict set, and how many firings are needed whatever the strategy?</summary><div class="ans"><p>Only one out-of-order pair (positions 1, 2), so one instance, and after it fires the array is sorted: one firing under any strategy. Strategy only matters when the conflict set has a real choice.</p></div></details>
+</section>
+
+<!-- ============================================================ 6.5 -->
+<section id="s65">
+  <div class="eyebrow">§6.5 · XCON · pp. 230–231 <span class="chip beyond">beyond the weekly syllabus</span></div>
+  <h2>XCON: thousands of orders configured by forward chaining</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>What it was.</b> XCON (eXpert CONfigurer), originally called <b>R1</b>, configured computer systems for Digital Equipment Corporation: given a customer's order, it chose and arranged components for DEC's VAX machines (McDermott 1980). It was written in OPS5. By 1986 it had processed over <b>80,000 orders</b> with accuracy over <b>95%</b> (p. 230). Footnote 4: McDermott's 1980 R1 paper won the AAAI Classic Paper Award in 1999, with a legend that he joked about wanting to become a "knowledge engineer"; footnote 5: VAX stood for Virtual Address eXtension, a 32-bit extension of the 16-bit PDP-11.</p>
+    <p><b>How it reasoned.</b> Forward chaining from the requirements towards a configuration, <b>without backtracking</b>. It needed two kinds of knowledge (Jackson 1986): about <b>components</b> (voltage, amperage, pinning type, number of ports), kept in a separate database, and about <b>constraints</b>: rules for forming partial configurations and extending them. Here is a component record (p. 230):</p>
+  </div>
+<div class="tablewrap"><table>
+    <tr><th colspan="2">Component RK611* (p. 230)</th></tr>
+    <tr><td>class</td><td class="mono">UNIBUS MODULE</td></tr>
+    <tr><td>type</td><td class="mono">DISK DRIVE</td></tr>
+    <tr><td>supporter</td><td class="mono">YES</td></tr>
+    <tr><td>priority level</td><td class="mono">BUFFERED NPR</td></tr>
+    <tr><td>transfer rate</td><td class="mono">212 …</td></tr>
+  </table></div>
+  <p class="figcap">The component record on p. 230, laid out as a table (the book spells the last field "TRASFER"). The text calls it a record describing a disk controller.</p>
+  <p class="prose">A constraint rule's LHS describes a pattern in a partial configuration and its RHS extends the configuration. Fig 6.17 (p. 231) gives a real XCON rule in English. In our words:</p>
+<div class="tablewrap"><table>
+    <tr><th colspan="2">Rule DISTRIBUTE-MB-DEVICES-3</th></tr>
+    <tr><td>IF 1</td><td>the active context is "distribute the massbus devices"</td></tr>
+    <tr><td>and 2</td><td>some single-port disk drive is not yet assigned to a massbus</td></tr>
+    <tr><td>and 3</td><td>no dual-port disk drive is still unassigned</td></tr>
+    <tr><td>and 4</td><td>it is known how many devices each massbus should support</td></tr>
+    <tr><td>and 5</td><td>some massbus already has at least one disk drive and should take more</td></tr>
+    <tr><td>and 6</td><td>the cable type needed to join the drive to the device before it is known</td></tr>
+    <tr><td>THEN</td><td>assign that disk drive to that massbus</td></tr>
+  </table></div>
+  <p class="figcap">Our paraphrase of Fig 6.17 (p. 231), with the conditions numbered by us.</p>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>Reading the rule as OPS5 would.</b> Six conditions: five positive patterns and one negated one (condition 3, "there is <i>no</i> unassigned dual-port drive": do dual-port drives first). The first condition is special: it names the <b>context</b>, a WME that says which subtask is active.</p>
+    <p><b>Contexts: a relay baton.</b> XCON's rules were grouped into rule sets, one per subtask, and every rule's first condition names its context. Only the rules of the active context can match, so the matcher looks at a small subset at each stage. The subtasks formed a task hierarchy like the one in Fig 6.2 (first half of the chapter): with contexts (subgoals) stored as data, a forward-chaining system gains a <b>backward-reasoning flavour</b>. The top-level break-up (Jackson 1986, p. 231):</p>
+  </div>
+  <ol>
+    <li>Check the order, inserting omissions and correcting mistakes.</li>
+    <li>Configure the CPU: arrange components in the CPU and the CPU expansion cabinets.</li>
+    <li>Configure the unibus modules: put boxes into expansion cabinets, modules into the boxes.</li>
+    <li>Configure the panelling: assign panels to cabinets, associate panels with unibus modules and the devices they serve.</li>
+    <li>Generate a floor plan: group components that must be close, lay out the devices in order.</li>
+    <li>Do the cabling: choose the cables and work out distances between pairs of components.</li>
+  </ol>
+  <p class="prose">Rules fill in the low-level detail of each step; the sequence of steps is controlled by activating the contexts in order, like passing a baton in a relay race. McDermott justified working within contexts by saying this is how human experts approached the task (p. 231).</p>
+  <div class="callout">
+    <span class="tag">Why "without backtracking" matters <span class="chip mine">not from the book</span></span>
+    <p>The Match–Resolve–Execute cycle never undoes a firing (§6.6.3 calls it hill climbing). XCON could work this way because its knowledge was good enough that each local decision, taken in the right context and order, was safe. When knowledge is weaker you need search with backtracking, which is what the earlier chapters provide.</p>
+  </div>
+  <div class="callout print"><span class="tag">In the book</span><p>p. 230: the RK611* record and the two kinds of knowledge. p. 231: Fig 6.17 and the six-step task list. Footnotes 4–5 on p. 255.</p></div>
+  <h3>Check yourself</h3>
+  <details><summary>1. Which condition of Fig 6.17 would be a negated pattern in OPS5, and what does it achieve?</summary><div class="ans"><p>Condition 3, "no dual-port disk drive is still unassigned". It makes the rule wait until every dual-port drive has been placed: an ordering of work expressed as a condition on the data.</p></div></details>
+  <details><summary>2. How do contexts make matching cheaper, and how do they make XCON look goal-directed?</summary><div class="ans"><p>A rule whose context condition is not the active context cannot match, so only one rule set is live at a time. And the context is a subgoal written into working memory: the system works on "distribute massbus devices" until that context is replaced, which is the goal → subgoal structure of backward reasoning, run by a forward engine.</p></div></details>
+</section>
+
+<!-- ============================================================ 6.6 -->
+<section id="s66">
+  <div class="eyebrow">§6.6 · Rule based expert systems · pp. 231–232</div>
+  <h2>Three parts: rules (long-term memory), working memory (short-term), and the engine</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>The idea that caught on</b> (p. 231–232): domain experts hand their knowledge over as rules, and a general-purpose inference engine strings rule firings together to solve problems. This led to languages like OPS5 (see also Brownston et al. 1985). Traditionally an expert system has three components:</p>
+  </div>
+  <div class="cols2">
+    <div class="panel"><b>1. A set of rules</b><p class="small">Like the <b>long-term memory</b> (LTM) of a problem solver (Newell 1973): associations between patterns and actions. When data in the current problem matches a rule's pattern, the rule is ready to <b>fire</b> (execute).</p></div>
+    <div class="panel"><b>2. A working memory (WM)</b><p class="small">Like <b>short-term memory</b> (STM): the data of the current problem, as <b>working memory elements</b> (WMEs). Each WME carries a time stamp of when it was created, usually an implicit sequence number.</p></div>
+    <div class="panel"><b>3. The inference engine</b><p class="small">The same in every system and domain independent. It drives the processing with the cycle of §6.6.3: pick rules with matching data and execute them.</p></div>
+  </div>
+  <div class="panel diagram">
+    <svg viewBox="0 0 560 200" role="img" aria-label="Rules (LTM) and Working memory (STM) feed the Match step; Match produces the conflict set; Resolve picks one; Execute changes working memory">
+      <g font-size="13" text-anchor="middle" fill="var(--fg)">
+        <rect x="10" y="20" width="150" height="50" rx="8" fill="var(--surface2)" stroke="var(--border)"/><text x="85" y="42">Rules</text><text x="85" y="60" font-size="11" fill="var(--muted)">long-term memory</text>
+        <rect x="10" y="120" width="150" height="50" rx="8" fill="var(--surface2)" stroke="var(--border)"/><text x="85" y="142">Working memory</text><text x="85" y="160" font-size="11" fill="var(--muted)">short-term memory</text>
+        <rect x="220" y="70" width="90" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="265" y="100">Match</text>
+        <rect x="340" y="70" width="90" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="385" y="100">Resolve</text>
+        <rect x="460" y="70" width="90" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="505" y="100">Execute</text>
+        <text x="325" y="62" font-size="11" fill="var(--muted)">conflict set</text>
+        <text x="445" y="62" font-size="11" fill="var(--muted)">one instance</text>
+        <text x="330" y="190" font-size="11" fill="var(--muted)">changes to WM (make / modify / remove)</text>
+      </g>
+      <g stroke="var(--fg)" stroke-width="1.6" fill="none">
+        <path d="M160 45 L220 85"/><path d="M160 145 L220 105"/><path d="M310 95 L340 95"/><path d="M430 95 L460 95"/>
+        <path d="M505 120 L505 178 L85 178 L85 170"/>
+      </g>
+      <g fill="var(--fg)"><polygon points="220,85 208,82 213,74"/><polygon points="220,105 213,116 208,108"/><polygon points="340,95 330,90 330,100"/><polygon points="460,95 450,90 450,100"/><polygon points="85,170 80,180 90,180"/></g>
+    </svg>
+    <p class="figcap">The three components and the cycle that connects them (our drawing of §6.6 and §6.6.3).</p>
+  </div>
+  <div class="callout khemani"><span class="tag">The book's analogy</span><p>LTM / STM is cognitive psychology's vocabulary (Newell). Rules are the knowledge you carry for life; WM is what you are currently thinking about. The engine is the same for a bridge player and a computer configurer; only the rules differ.</p></div>
+</section>
+
+<!-- ============================================================ 6.6.1 -->
+<section id="s661">
+  <div class="eyebrow">§6.6.1 · Working memory · pp. 232–233</div>
+  <h2>Working memory: an ordered list of typed records</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>Classes.</b> WM is an ordered sequence of WMEs, and each WME is an instance of a <b>WME class</b>. A class is declared by its name and its attribute names (box, p. 232): <span class="mono">(classname attribute-name-1 attribute-name-2 … attribute-name-k)</span>. For a bridge program one might declare (p. 232–233):</p>
+  </div>
+<pre class="code"><span class="cm">; one WME of this class per playing card</span>
+(literalize card-rank
+    suit         <span class="cm">; spades | hearts | diamonds | clubs   (or s h d c)</span>
+    card         <span class="cm">; a  k  q  j  10 ... 2</span>
+    rank         <span class="cm">; 1 = highest card ... 13 = lowest</span>
+    int-rank     <span class="cm">; internal rank</span>
+    will-win     <span class="cm">; which winner it is, counting from the top</span>
+    tempo        <span class="cm">; losers above this card</span>
+    player       <span class="cm">; north | south | east | west   (or N S E W)</span>
+    points       <span class="cm">; high-card points, 0 to 4</span>
+    rankclass    <span class="cm">; rank by trick-taking value: a king with the ace above it is class 1</span>
+    played       <span class="cm">; yes | no</span>
+    updated)     <span class="cm">; yes | no | marked | ranked</span></pre>
+  <p class="figcap">Our listing of the card-rank class — adapted from pp. 232–233 (same attributes; comments ours). Text after ";" is a comment. Footnote 6: in bridge the four players are North, South, East and West.</p>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p>The class <span class="mono">card-rank</span> will have 52 instances, one per card. Its attributes track the card's name, current rank, holder, whether it has been played, and other features that change as the game proceeds. Note the convention: <b>rank 1 is the top card</b> (the ace); a smaller rank number means a higher card. You need this to read <span class="mono">top-card</span> below.</p>
+    <p><b>Instances.</b> A WME gives values to some of the attributes: <span class="mono">(classname ^attribute-name-1 value-1 … ^attribute-name-m value-m)</span> with m ≤ k. (The box printed on p. 233 repeats the class box; the sentence after it, about m ≤ k, shows what was meant: see the misprints table.) Three facts about WMEs (p. 233):</p>
+  </div>
+  <ul>
+    <li>not every attribute needs a value (m ≤ k);</li>
+    <li>the order of attribute–value pairs does not matter, and it does not make matching harder because OPS5 compiles the rules into a network (§6.6.6);</li>
+    <li>white space and indentation are for humans only.</li>
+  </ul>
+  <p class="prose">Two valid instances (the book's data, p. 233), used in all the pattern examples of §6.6.2:</p>
+<pre class="code">(card-rank ^card 9 ^suit spades ^player north ^played no)
+(card-rank ^player south ^card a ^suit spades ^rank 1)</pre>
+  <div class="callout flag"><span class="tag">Trap</span><p>The time tag is not an attribute you write: the engine assigns it when the WME is made. A <span class="mono">modify</span> gives a <b>new</b> time tag (footnote 11), so a modified WME counts as "recent" for conflict resolution.</p></div>
+  <h3>Check yourself</h3>
+  <details><summary>1. In WME 2 above, which attributes of card-rank have no value?</summary><div class="ans"><p>int-rank, will-win, tempo, points, rankclass, played, updated. Only player, card, suit and rank are given. That is allowed (m = 4 ≤ k = 12).</p></div></details>
+  <details><summary>2. Are <span class="mono">(card-rank ^card 9 ^suit spades)</span> and <span class="mono">(card-rank ^suit spades ^card 9)</span> different WMEs?</summary><div class="ans"><p>Same content (order of attributes does not matter). If both are made they are still two WMEs with two different time tags: WM is a sequence of elements, not a set of contents.</p></div></details>
+</section>
+
+<!-- ============================================================ 6.6.2 -->
+<section id="s662">
+  <div class="eyebrow">§6.6.2 · Rules · pp. 233–236</div>
+  <h2>Patterns, variables, negation, and the three actions</h2>
+  <p class="prose"><b>Structure of an OPS5 rule</b> (p. 233–234):</p>
+<pre class="code">(p rule-name          <span class="cm">; p = production</span>
+    pattern-1         <span class="cm">; left-hand side: one or more patterns;</span>
+    pattern-2         <span class="cm">;   any of them except the first may be negated with -</span>
+    ...
+    pattern-p
+  --&gt;                 <span class="cm">; right-hand side:</span>
+    action-1          <span class="cm">;   actions, run in order when the rule fires</span>
+    ...
+    action-r)</pre>
+  <p class="figcap">The shape of an OPS5 rule: our layout of the description on pp. 233–234.</p>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p>Each pattern is equal to, or a generalisation of, a WME it should match; it may be preceded by the negation sign "–", except the <b>first pattern, which cannot be negated</b>; and it may be given a name (p. 234).</p>
+    <p><b>Definition (p. 234).</b> Given a pattern p and a WME w, the match is <b>positive</b> if for every attribute of the pattern there is a matching attribute in the WME whose value satisfies the constraints written in that slot of the pattern. Attributes of the WME that the pattern does not mention are ignored.</p>
+  </div>
+  <h3>Pattern examples against the two WMEs (p. 234)</h3>
+  <p class="prose">WME 1 = <span class="mono">(card-rank ^card 9 ^suit spades ^player north ^played no)</span>, WME 2 = <span class="mono">(card-rank ^player south ^card a ^suit spades ^rank 1)</span>.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Pattern (p. 234; class written as card-rank)</th><th>New notation</th><th>WME 1</th><th>WME 2</th><th>Why</th></tr>
+    <tr><td class="mono">(card-rank ^suit spades)</td><td>constant</td><td class="c">✓</td><td class="c">✓</td><td>both are spades</td></tr>
+    <tr><td class="mono">(card-rank ^suit <span class="mono">&lt;x&gt;</span>)</td><td>variable</td><td class="c">✓</td><td class="c">✓</td><td><span class="mono">&lt;x&gt;</span> matches anything (here, spades). If <span class="mono">&lt;x&gt;</span> appeared in another pattern of the same rule, it would have to be the same value there</td></tr>
+    <tr><td class="mono">(card-rank ^suit spades ^player <span class="mono">&lt;&lt; south north &gt;&gt;</span>)</td><td>disjunction</td><td class="c">✓</td><td class="c">✓</td><td>player is north / south, both in the list</td></tr>
+    <tr><td class="mono">(card-rank ^player south ^rank <span class="mono">{&lt;n&gt; &gt; 0 &lt; 5}</span>)</td><td>conjunction</td><td class="c">✗</td><td class="c">✓</td><td>WME 1 has player north and no rank. WME 2: rank 1, called <span class="mono">&lt;n&gt;</span>, is &gt; 0 and &lt; 5</td></tr>
+    <tr><td class="mono">(card-rank ^player south ^rank <span class="mono">{&lt;n&gt; = 1}</span>)</td><td>conjunction</td><td class="c">✗</td><td class="c">✓</td><td>rank is 1</td></tr>
+    <tr><td class="mono">(card-rank ^player south ^rank &lt; 2)</td><td>predicate</td><td class="c">✗</td><td class="c">✓</td><td>1 &lt; 2</td></tr>
+  </table></div>
+  <p class="small muted">The book writes the class as <span class="mono">card</span> (once <span class="mono">cards</span>) though the WMEs are <span class="mono">card-rank</span>; we write card-rank (misprints table).</p>
+
+  <h3>Negation: "there is no such WME" (p. 234–235)</h3>
+  <p class="prose">A negated pattern –p is satisfied when there is <b>no</b> WME in WM matching p (with the variables bound so far). The book's example finds south's highest card in each suit that has not been played:</p>
+<pre class="code"><span class="ln">1</span> <span class="cm">; record south's highest unplayed card in each suit</span>
+<span class="ln">2</span> (p top-card
+<span class="ln">3</span>     (card-rank ^suit &lt;s&gt; ^player south ^rank &lt;r&gt; ^card &lt;c&gt; ^played no)    <span class="cm">; a candidate card ...</span>
+<span class="ln">4</span>    -(card-rank ^suit &lt;s&gt; ^player south ^rank &lt; &lt;r&gt; ^played no)            <span class="cm">; ... with no higher one left</span>
+<span class="ln">5</span>   --&gt;
+<span class="ln">6</span>     (make highest-card ^player south ^suit &lt;s&gt; ^card &lt;c&gt; ^rank &lt;r&gt;))</pre>
+  <p class="figcap">Our listing of top-card — adapted from p. 235: same patterns and action, our comments and line numbers.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Line</th><th>Reading</th><th>Why it is there</th></tr>
+    <tr><td class="num">3</td><td>an unplayed card of south's; call its suit <span class="mono">&lt;s&gt;</span>, rank <span class="mono">&lt;r&gt;</span>, name <span class="mono">&lt;c&gt;</span></td><td>the candidate "top card"</td></tr>
+    <tr><td class="num">4</td><td>and there is <b>no</b> unplayed card of south's in the same suit <span class="mono">&lt;s&gt;</span> with a rank number smaller than <span class="mono">&lt;r&gt;</span></td><td>smaller rank number = higher card, so "no higher card left": the candidate is the top. Delete this line and every unplayed card would fire</td></tr>
+    <tr><td class="num">6</td><td>make a WME recording south's highest card in that suit</td><td><span class="mono">make</span> creates a WME. It can also be typed at the OPS5 prompt or read from a file of initialising actions</td></tr>
+  </table></div>
+  <p class="prose">The book says the rule fires <b>four times</b> at the start of the game, once per suit (p. 235). With a variable <span class="mono">&lt;p&gt;</span> instead of the constant <span class="mono">south</span> it would fire for each of the four players (16 times). Why only once per suit and not again and again? Because of <b>refractoriness</b> (§6.6.3): the same rule may not fire twice on the same WMEs.</p>
+  <div class="panel">
+    <div class="minihead">Trace with a hand of our own <span class="chip mine">our example</span></div>
+    <p class="small">WM: 1 ♠7 (rank 8), 2 ♠K (rank 2), 3 ♥3 (rank 12), 4 ♥A (rank 1), 5 ♦Q (rank 3), 6 ♣2 (rank 13), 7 ♣9 (rank 6), all south and unplayed; 8 ♠A belongs to north.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Candidate (line 3)</th><th>Line 4: a south card, same suit, smaller rank?</th><th>Instance?</th></tr>
+      <tr><td>1 ♠7 rank 8</td><td>♠K rank 2 &lt; 8: yes</td><td class="c">✗</td></tr>
+      <tr><td>2 ♠K rank 2</td><td>none (north's ♠A is not south's)</td><td class="c">✓</td></tr>
+      <tr><td>3 ♥3 rank 12</td><td>♥A rank 1: yes</td><td class="c">✗</td></tr>
+      <tr><td>4 ♥A rank 1</td><td>none</td><td class="c">✓</td></tr>
+      <tr><td>5 ♦Q rank 3</td><td>none</td><td class="c">✓</td></tr>
+      <tr><td>6 ♣2 rank 13</td><td>♣9 rank 6: yes</td><td class="c">✗</td></tr>
+      <tr><td>7 ♣9 rank 6</td><td>none</td><td class="c">✓</td></tr>
+    </table></div>
+    <p class="small">Conflict set = 4 instances; with refractoriness the rule fires exactly four times (makes WMEs 9–12) and stops. Switch refractoriness off in the <a href="#fcstep">stepper</a> (program "top-card") and it fires the same instance for ever.</p>
+  </div>
+
+  <h3>modify and remove; naming patterns (p. 235–236)</h3>
+<pre class="code"><span class="ln">1</span> <span class="cm">; a card has been played: retire its highest-card record</span>
+<span class="ln">2</span> (p update-top-card
+<span class="ln">3</span>     (played ^card &lt;c&gt; ^player &lt;p&gt; ^suit &lt;s&gt;)           <span class="cm">; pattern 1: card &lt;c&gt; was just played</span>
+<span class="ln">4</span>     (card-rank ^card &lt;c&gt; ^player &lt;p&gt; ^suit &lt;s&gt;)        <span class="cm">; pattern 2: that card's own WME</span>
+<span class="ln">5</span>     (highest-card ^card &lt;c&gt; ^player &lt;p&gt; ^suit &lt;s&gt;)     <span class="cm">; pattern 3: it was the recorded top card</span>
+<span class="ln">6</span>   --&gt;
+<span class="ln">7</span>     (remove 3)                                         <span class="cm">; drop the stale highest-card record</span>
+<span class="ln">8</span>     (modify 2 ^played yes))                            <span class="cm">; and mark the card as played</span></pre>
+  <p class="figcap">Our listing of update-top-card — adapted from p. 235: same patterns and actions, our comments and line numbers.</p>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>Line by line.</b> Line 3: a card <span class="mono">&lt;c&gt;</span> of player <span class="mono">&lt;p&gt;</span> in suit <span class="mono">&lt;s&gt;</span> has just been played. Line 4: find that card's card-rank WME. Line 5: and it was the recorded highest card. Line 7: delete the WME that matched <b>pattern 3</b> (the highest-card record is now out of date). Line 8: in the WME that matched <b>pattern 2</b>, set played to yes (overwriting "no").</p>
+    <p><b>Why patterns can be so short.</b> The LHS only has to <i>identify</i> the WME and pick up the attributes the RHS needs; it need not mention every attribute (p. 235). Numbers in <span class="mono">remove</span>/<span class="mono">modify</span> count patterns from 1, negated ones included. Alternatively give a pattern a name (p. 236):</p>
+  </div>
+<pre class="code">(p update-top-card                                     <span class="cm">; the same rule, with named patterns</span>
+    (played ^card &lt;c&gt; ^player &lt;p&gt; ^suit &lt;s&gt;)
+    {&lt;pc&gt; (card-rank ^card &lt;c&gt; ^player &lt;p&gt; ^suit &lt;s&gt;)}
+    {&lt;hc&gt; (highest-card ^card &lt;c&gt; ^player &lt;p&gt; ^suit &lt;s&gt;)}
+  --&gt;
+    (remove &lt;hc&gt;)                                      <span class="cm">; = (remove 3)</span>
+    (modify &lt;pc&gt; ^played yes))                         <span class="cm">; = (modify 2 ^played yes)</span></pre>
+  <p class="figcap">Our listing of the named version — adapted from p. 236, with the two names used the right way round (see the next box).</p>
+  <div class="callout flag"><span class="tag">Misprint in the book: the names are swapped</span><p>The book says this is the same rule, but as printed it removes <span class="mono">&lt;pc&gt;</span> (the card-rank WME) and modifies <span class="mono">&lt;hc&gt;</span> (the highest-card record). The numbered version removes the highest-card record (pattern 3) and modifies the card-rank (pattern 2). The equivalent named version is <span class="mono">(remove <span class="mono">&lt;hc&gt;</span>) (modify <span class="mono">&lt;pc&gt;</span> ^played yes)</span>, which is what our listing uses.</p></div>
+  <p class="prose"><b>Other actions</b> (p. 236): besides make, modify and remove, OPS5 has <span class="mono">(compute …)</span> for arithmetic and the input/output actions <span class="mono">(openfile …)</span>, <span class="mono">(closefile …)</span>, <span class="mono">(write …)</span>, <span class="mono">(accept …)</span>, <span class="mono">(crlf)</span>; see Brownston et al. (1985).</p>
+  <h3>Check yourself</h3>
+  <details><summary>1. Does <span class="mono">(card-rank ^suit <span class="mono">&lt;x&gt;</span> ^player <span class="mono">&lt;x&gt;</span>)</span> match WME 2?</summary><div class="ans"><p>No. <span class="mono">&lt;x&gt;</span> would have to be "spades" (suit) and "south" (player) at once. A variable repeated within a rule, even within one pattern, must take one value.</p></div></details>
+  <details><summary>2. Why can't the first pattern be negated?</summary><div class="ans"><p>A rule instance is identified by the WMEs it matched; a negated pattern matches no WME, so it contributes nothing to bind. The engine needs at least one real WME to start building an instance from (and the time tag of the first pattern is what MEA uses). <span class="chip mine">our explanation</span></p></div></details>
+  <details><summary>3. After update-top-card fires for south's ♠K, will top-card fire again for spades?</summary><div class="ans"><p>Yes, if south still has an unplayed spade: ♠K now has played yes, so line 3 of top-card can match the next-highest unplayed spade, and line 4 no longer sees ♠K as an unplayed higher card. That is a new instance (different WMEs), so refractoriness does not block it. The highest-card record is kept up to date by the two rules together.</p></div></details>
+</section>
+
+<!-- ============================================================ 6.6.3 -->
+<section id="s663">
+  <div class="eyebrow">§6.6.3 · Inference engine · pp. 236–238</div>
+  <h2>Match, Resolve, Execute; and how to choose among matches</h2>
+<pre class="code"><span class="ln"> 1</span> ForwardChaining(Rules, WM)                 <span class="cm">// the inference engine's cycle</span>
+<span class="ln"> 2</span> loop
+<span class="ln"> 3</span>     <span class="cm">// Match</span>
+<span class="ln"> 4</span>     CS ← every instance (rule-name t1 t2 … tk) of a rule whose LHS is satisfied by WM
+<span class="ln"> 5</span>          <span class="cm">// ti = time tag of the WME that matched pattern i</span>
+<span class="ln"> 6</span>     if CS is empty
+<span class="ln"> 7</span>         stop
+<span class="ln"> 8</span>     <span class="cm">// Resolve</span>
+<span class="ln"> 9</span>     chosen ← the element of CS ranked first by the conflict-resolution strategy
+<span class="ln">10</span>     <span class="cm">// Execute</span>
+<span class="ln">11</span>     apply the RHS of chosen to WM (make / modify / remove) and do its input/output</pre>
+  <p class="figcap">Our pseudocode for the inference engine's cycle — follows Khemani §6.6.3 (p. 236), where it is given as three numbered steps (Match, Resolve, Execute).</p>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>What each step costs and decides.</b> Execute is easy: run the RHS. The other two need care (p. 236). <b>Match</b> is where the time goes (§6.6.5: 80–90%). <b>Resolve</b> is where the problem-solving <i>strategy</i> lives: it chooses which of the candidate moves to make. In t<sub>i</sub> (line 5), i is the pattern number: the CS element names the exact WMEs each pattern matched, so two instances of the same rule on different data are different elements.</p>
+  </div>
+
+  <h3>Conflict resolution in OPS5 (p. 237)</h3>
+  <p class="prose">A fixed strategy such as "the first rule, in the order written, that matches" is possible and is like depth-first search. OPS5 instead orders the conflict set by these criteria, applied in turn:</p>
+  <div class="lemmas">
+    <div class="lemma"><span class="id">1</span><div class="body"><span class="claim">Refractoriness</span><p>A rule fires only once with a given combination of data. Without it, a rule whose RHS does not destroy its own match (like top-card) would fire on the same data for ever. Footnote 7: the name comes from a neuron's refractory period, when it cannot fire again until it has relaxed.</p></div></div>
+    <div class="lemma"><span class="id">2</span><div class="body"><span class="claim">Recency</span><p>Prefer the instance that matches the most recently created data. It keeps a line of reasoning going: what you just produced gets used next.</p></div></div>
+    <div class="lemma"><span class="id">3</span><div class="body"><span class="claim">Specificity</span><p>Of two rules, prefer the one with the more specific LHS, measured by counting the attributes in its patterns.</p></div></div>
+  </div>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p>The combination is called <b>LEX</b>. A variation, <b>MEA</b> (means ends analysis, Ch 7), looks first at the recency of the <b>first pattern</b> of each instance; ties fall back on LEX. Since programmers usually put the context or goal WME first (XCON did), MEA means "work on the newest goal".</p>
+  </div>
+  <div class="callout">
+    <span class="tag">How recency is compared, exactly <span class="chip mine">from OPS5 practice; the book gives only the idea</span></span>
+    <p>Write each instance's time tags in decreasing order and compare them position by position, like words in a dictionary: the first position where they differ decides, the bigger tag wins. If one list runs out first, the longer one wins. Example: (12 10 9 2) beats (11 6 5 1) because 12 &gt; 11.</p>
+  </div>
+
+  <h3>Worked example: the book's block rules, four strategies (pp. 246–247)</h3>
+  <p class="prose">After the 13 WMEs of §6.6.8 are in WM, the conflict set has two instances (the book says so, p. 247; our script and the Rete stepper agree). Written in the book's form <span class="mono">(rulename t1 t2 t3 t4)</span>, one tag per pattern:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Instance</th><th>Tags (pattern order)</th><th>Tags, newest first</th><th>First pattern</th><th>Attributes in LHS</th></tr>
+    <tr><td><span class="mono">greenPyramid-rule</span>, <span class="mono">&lt;x&gt;</span> = A</td><td class="mono">11 1 5 6</td><td class="mono">11 6 5 1</td><td class="num">11</td><td class="num">1 + 3 + 4 + 2 = 10</td></tr>
+    <tr><td><span class="mono">cylinder-rule</span>, <span class="mono">&lt;x&gt;</span> = B</td><td class="mono">12 2 9 10</td><td class="mono">12 10 9 2</td><td class="num">12</td><td class="num">1 + 3 + 3 + 2 = 9</td></tr>
+  </table></div>
+  <div class="tablewrap"><table>
+    <tr><th>Strategy</th><th>Fires first</th><th>Reason</th></tr>
+    <tr><td>Rule order (first written)</td><td>greenPyramid</td><td>Rule 1 is written before Rule 2</td></tr>
+    <tr class="hl"><td>LEX</td><td>cylinder</td><td>refractoriness removes nothing; recency: 12 &gt; 11 decides</td></tr>
+    <tr><td>MEA</td><td>cylinder</td><td>first-pattern tags 12 &gt; 11</td></tr>
+    <tr><td>Specificity alone <span class="chip mine">not from the book</span></td><td>greenPyramid</td><td>10 attributes &gt; 9</td></tr>
+  </table></div>
+  <p class="prose small">Either way the fired rule makes a <span class="mono">(class ^block … ^type …)</span> WME that no rule mentions, so the next conflict set holds only the other instance (the fired one is blocked by refractoriness); it fires, and then the conflict set is empty and the program stops. Two firings, both blocks classified, in an order that depends on the strategy.</p>
+
+  <h3>Specificity gives default rules (p. 237)</h3>
+<pre class="code"><span class="cm">; the default: whoever is to bid, passes</span>
+(p pass-rule
+    (turn-to-bid ^player &lt;x&gt;)
+  --&gt;
+    (make bid ^player &lt;x&gt; ^bidName pass))
+
+<span class="cm">; open 1 no-trump: 15 to 17 points, balanced hand, and nobody has bid yet</span>
+(p 1N-opening
+    (turn-to-bid ^player &lt;x&gt;)
+    (hand ^player &lt;x&gt; ^points &lt;&lt; 15 16 17 &gt;&gt; ^shape balanced)
+   -(bid)
+  --&gt;
+    (make bid ^player &lt;x&gt; ^round 1 ^type opening ^bidName notrump ^denomination 1))</pre>
+  <p class="figcap">Our listing of the two bidding rules — adapted from p. 237: same patterns and actions, written in OPS5 form with our comments (the book leaves the first rule's bracket unclosed).</p>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>The intent.</b> If it is your turn and you hold a balanced hand with 15–17 points and no one has bid yet (<span class="mono">-(bid)</span>: there is no bid WME at all), open 1 no trump. Otherwise pass. Whenever 1N-opening matches, pass-rule matches too; specificity (4 attributes vs 1) makes the more specific rule win, so pass-rule acts as a <b>default</b> that fires only when nothing more specific applies. Footnote 8: the author strongly advises learning contract bridge. A real bidding system has hundreds of such rules.</p>
+  </div>
+  <div class="panel">
+    <div class="minihead">Trace <span class="chip mine">our WMEs</span>: 1 (turn-to-bid ^player south), 2 (hand ^player south ^points 16 ^shape balanced)</div>
+    <div class="tablewrap"><table>
+      <tr><th>Strategy</th><th>Cycle 1 CS</th><th>Fires</th><th>Cycle 2</th><th>Result</th></tr>
+      <tr><td>Rule order</td><td class="mono">(pass-rule 1) (1N-opening 1 2)</td><td>pass-rule</td><td>1N-opening now fails its <span class="mono">-(bid)</span>; CS empty</td><td class="mono">south passes (wrong)</td></tr>
+      <tr><td>LEX (or MEA, or specificity)</td><td class="mono">(1N-opening 1 2) (pass-rule 1)</td><td>1N-opening</td><td>pass-rule still matches and has never fired: it fires</td><td class="mono">south bids 1NT, then also passes</td></tr>
+    </table></div>
+    <p class="small"><b>What the trace teaches</b> <span class="chip mine">not from the book</span>: (1) rule order gets the default wrong, which is why OPS5 uses specificity; (2) specificity only decides <i>which fires first</i>. The default is still in the conflict set afterwards, and refractoriness does not block it (it never fired). A real program makes the default disappear, e.g. by having 1N-opening <span class="mono">remove</span> the turn-to-bid WME, or by giving pass-rule a <span class="mono">-(bid ^player <span class="mono">&lt;x&gt;</span>)</span> condition. Try it in the <a href="#fcstep">stepper</a>, program "Bidding".</p>
+  </div>
+
+  <h3>User-defined priorities (p. 238)</h3>
+<pre class="code"><span class="cm">; (priority &lt;class-name&gt; &lt;value&gt;)          a bigger value wins</span>
+(priority top-level-rule   120)
+(priority higher            60)
+(priority high              50)
+(priority low              -50)
+(priority lower            -60)
+(priority lowest          -100)
+
+<span class="cm">; (rule-priority &lt;rule-name&gt; &lt;class-name&gt;)</span>
+(rule-priority 1N-opening          high)
+(rule-priority Minor-suit-opening  low)</pre>
+  <p class="figcap">Priority declarations — adapted from p. 238 (layout and comments ours).</p>
+  <p class="prose">If both 1N-opening and Minor-suit-opening are in the conflict set, 1N-opening is preferred <b>whatever</b> the built-in strategies say (p. 238). Priority is applied before LEX: it is the programmer's override.</p>
+  <div class="callout khemani"><span class="tag">The search view, stated by the book (p. 236)</span><p>The Match–Resolve–Execute cycle is hill climbing in a dynamic state space: Match is MoveGen, Resolve is the strategy, and once a rule fires there is no going back. The "first rule in order" strategy is likened to depth-first search. So everything you know about greedy local search applies: the outcome can depend on the order of choices, and nothing guarantees an optimal or even successful end unless the rules are written so that every firing is safe.</p></div>
+  <div class="callout flag">
+    <span class="tag">Traps</span>
+    <ul>
+      <li>Refractoriness is about the same rule <b>and the same WMEs</b>. A different combination of data (a new instance) can fire, and so can the same rule after one of its WMEs is modified (the modified WME has a new time tag).</li>
+      <li>Recency compares <b>time tags</b>, not rule numbers or the order of patterns. A <span class="mono">modify</span> makes a WME recent.</li>
+      <li>MEA looks only at the first pattern's tag first. In the block rules the first pattern is the <span class="mono">(block ^name <span class="mono">&lt;x&gt;</span>)</span> WME.</li>
+      <li>Specificity counts attributes in the LHS (book, p. 237), so a rule with more conditions usually wins; it does not mean "fewer matches".</li>
+    </ul>
+  </div>
+  <div class="callout print"><span class="tag">In the book</span><p>p. 236: the cycle and the paragraph equating Match with moveGen. p. 237: the three criteria, LEX, MEA, and the bidding rules. p. 238: priorities.</p></div>
+  <h3>Check yourself</h3>
+  <details><summary>1. Instances P with tags (14 3 2) and Q with tags (14 7). Which wins under recency?</summary><div class="ans"><p>Newest first: P = (14 3 2), Q = (14 7). First position equal (14); second: 7 &gt; 3, so Q wins. The length of P does not matter because a difference was found first.</p></div></details>
+  <details><summary>2. Under MEA, cylinder (first tag 12) vs greenPyramid (first tag 11). Suppose instead both had first tag 12. What decides?</summary><div class="ans"><p>The tie falls back on LEX: full recency comparison, then specificity.</p></div></details>
+  <details><summary>3. Why does top-card need refractoriness but interchange does not?</summary><div class="ans"><p>interchange's RHS modifies both WMEs it matched, so its own instance disappears (the pair is now in order and the WMEs have new tags). top-card only makes a new WME; its LHS still matches afterwards, so without refractoriness the same instance stays at the top of the conflict set for ever.</p></div></details>
+</section>
+
+<!-- ============================================================ FC STEPPER -->
+<section id="fcstep">
+  <div class="eyebrow">Interactive · forward chaining</div>
+  <h2>Stepper: the Match–Resolve–Execute cycle</h2>
+  <p class="prose">Pick a program and a strategy. Each press of Next performs one phase: <b>Match</b> (build the conflict set, best first), <b>Resolve</b> (pick the top instance, with the reason), <b>Execute</b> (apply the RHS; new WMEs green, removed ones struck out). The engine is the same code our verification script runs. "Blocks" is the book's example (rules and data from pp. 246–247); the others use the book's rules with our data <span class="chip mine">our data</span>.</p>
+  <div class="panel">
+    <div class="controls">
+      <label class="inline">Program <select id="fc-prog">
+        <option value="blocks">Blocks (book, pp. 246–247)</option>
+        <option value="sort">Sort: interchange on [3 4 1 2]</option>
+        <option value="bid">Bidding: pass-rule vs 1N-opening</option>
+        <option value="top">top-card on a hand</option>
+      </select></label>
+      <label class="inline">Strategy <select id="fc-strat">
+        <option value="lex">LEX (refractoriness, recency, specificity)</option>
+        <option value="mea">MEA (first pattern's recency, then LEX)</option>
+        <option value="order">Rule order (first written, first found)</option>
+        <option value="spec">Specificity first (our variant)</option>
+      </select></label>
+      <label class="inline"><input type="checkbox" id="fc-refr" checked> refractoriness</label>
+    </div>
+    <div class="controls">
+      <button id="fc-prev">Prev</button><button id="fc-next" class="primary">Next</button><button id="fc-reset">Reset</button>
+      <span class="phase" id="fc-phase"><span>Match</span><span>Resolve</span><span>Execute</span></span>
+      <span class="stepinfo" id="fc-info"></span>
+    </div>
+    <div class="stepper">
+      <div class="col">
+        <div class="minihead">Conflict set (best first)</div>
+        <div class="tablewrap"><table class="cs" id="fc-cs"></table></div>
+        <div class="why" id="fc-why"></div>
+        <div class="minihead">Rules of this program</div>
+        <pre class="tracebox" id="fc-rules"></pre>
+      </div>
+      <div class="col">
+        <div class="minihead">Working memory (time tag, WME)</div>
+        <ul class="wmlist" id="fc-wm"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 6.6.4 -->
+<section id="s664">
+  <div class="eyebrow">§6.6.4 · Some sample rules · pp. 238–241 <span class="chip beyond">beyond the weekly syllabus</span></div>
+  <h2>Real rules from a bridge-playing program</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>Why the book shows them.</b> They come from the author's own knowledge-based program for declarer play in bridge (Khemani 1989) and show that rules in one program do very different jobs: encoding <b>expert plays</b> and when they apply, <b>recognising patterns</b>, and plain <b>book-keeping</b> (updating data, computing). You do not need bridge to follow them: read each with the four-pass method from §0½. Each rule is followed by a <span class="mono">(rule-priority …)</span> line putting it into a priority class (opponents-card, pick-patterns, trick-accounting).</p>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Rule (page)</th><th>Kind</th><th>What it says, in English</th><th>OPS5 features it shows</th></tr>
+    <tr><td class="mono">could-be-fourth-best (239)</td><td>inference from a convention</td><td>If West led card <span class="mono">&lt;c&gt;</span> (rank <span class="mono">&lt;r&gt;</span>) and the cards higher than it that are not visible to us fit with a "fourth best" lead (convention: lead your fourth-highest card; footnote 9: conventions inform the opponents too), then infer that East holds <span class="mono">&lt;diff&gt;</span> cards above <span class="mono">&lt;c&gt;</span>, West holds 3, and how the suit breaks</td><td>named pattern <span class="mono">&lt;oc&gt;</span> removed by the RHS; negated pattern ("no card of ours between <span class="mono">&lt;rc&gt;</span> and <span class="mono">&lt;r&gt;</span>"); <span class="mono">bind</span>, <span class="mono">compute</span>, <span class="mono">write</span>; several <span class="mono">make</span>s</td></tr>
+    <tr><td class="mono">honour-led (239)</td><td>pattern recognition</td><td>If West led an honour (a, k, q or j) and the next two ranks below it are both with East–West, record the lead as an honour lead and infer that West has those two cards too (the second inference marked "weaker ??")</td><td>disjunction <span class="mono">&lt;&lt; a k q j &gt;&gt;</span>; helper WMEs <span class="mono">(one ^plus r ^is r+1)</span> to do arithmetic by matching</td></tr>
+    <tr><td class="mono">constructing-entry-map (240)</td><td>planning survey</td><td>For a suit being examined, if North or South holds a top-class card <span class="mono">&lt;card&gt;</span> and the partner holds a lower card <span class="mono">&lt;entry&gt;</span> in the same suit, and no such entry is recorded yet, record an "entry" from <span class="mono">&lt;entry&gt;</span> to <span class="mono">&lt;card&gt;</span> (a way to get the lead into the other hand)</td><td>conjunction <span class="mono">{&lt;player&gt; &lt;&lt; north south &gt;&gt;}</span>; negated pattern to avoid recording twice</td></tr>
+    <tr><td class="mono">try-bath-coup (240)</td><td>expert play</td><td>If West leads a king-ranked card (rank 2) and the specific holding conditions hold (solidity, length &gt; 2, South holds the jack-ranked card, at least one trick of leeway), try a Bath coup: duck one round of the suit</td><td>nine conditions, one negated; <span class="mono">^length &gt; 2</span>, <span class="mono">^leeway &gt;= 1</span></td></tr>
+    <tr><td class="mono">deciding-winner (240–241)</td><td>book-keeping</td><td>When four cards have been played in the playing context, the card of the led suit with no higher card of that suit in the trick wins; record the winner, print "TRICK n WAS WON BY …", remove the follow-suit WME</td><td>negated pattern as "maximum"; <span class="mono">write</span> with <span class="mono">(crlf)</span>, <span class="mono">(tabto 20)</span>; <span class="mono">remove <span class="mono">&lt;f&gt;</span></span></td></tr>
+  </table></div>
+  <details><summary>The five rules in full (adapted from pp. 239–241)</summary><div class="ans">
+<pre class="code"><span class="cm">; ---- could-be-fourth-best (p. 239): an inference from a leading convention</span>
+(p could-be-fourth-best
+    {&lt;oc&gt; (outstanding-cards &lt;n&gt;)}                       <span class="cm">; how many cards are still out</span>
+    (card-rank ^card &lt;c&gt; ^played lead ^player &lt;west&gt; ^rank &lt;r&gt; ^suit &lt;suit&gt;)   <span class="cm">; the card led</span>
+    (partner ^of &lt;west&gt; ^is &lt;east&gt;)
+    (card-rank ^player &lt;&lt; north south &gt;&gt; ^suit &lt;suit&gt; ^played no
+               ^rank {&lt;rc&gt; &lt; &lt;r&gt;}                        <span class="cm">; one of our unplayed cards above &lt;c&gt;</span>
+               ^int-rank {&lt;ir&gt; &lt;= &lt;n&gt;})                  <span class="cm">;   whose internal rank is at most &lt;n&gt;</span>
+   -(card-rank ^player &lt;&lt; north south &gt;&gt; ^suit &lt;suit&gt; ^played no
+               ^rank {&lt; &lt;r&gt; &gt; &lt;rc&gt;})                     <span class="cm">; and none of ours ranks between the two</span>
+    (opponents ^hold {&lt;kk&gt; &gt;= 3} ^cards-of &lt;suit&gt;)       <span class="cm">; opponents hold 3 or more of the suit</span>
+  --&gt;
+    (remove &lt;oc&gt;)
+    (bind &lt;diff&gt; (compute &lt;n&gt; - &lt;ir&gt;))
+    (write record ..could be fourth best..)
+    (make inference ^player &lt;east&gt; ^has-cards &lt;diff&gt; ^above &lt;c&gt; ^rank &lt;r&gt; ^suit &lt;suit&gt;)
+    (make inference ^player &lt;west&gt; ^has-cards 3 ^above &lt;c&gt; ^rank &lt;r&gt; ^suit &lt;suit&gt;)
+    (make inference ^suit &lt;suit&gt; ^breaks (compute 1 + &lt;kk&gt; - &lt;diff&gt;) ^and &lt;diff&gt; ^or better)
+    (make type-of ^lead fourth-best))
+(rule-priority could-be-fourth-best opponents-card)
+
+<span class="cm">; ---- honour-led (p. 239): recognising the shape of the opening lead</span>
+(p honour-led
+    (card-rank ^card &lt;&lt; a k q j &gt;&gt; ^played lead ^player &lt;west&gt; ^suit &lt;suit&gt; ^rank &lt;rank&gt;)
+    (one ^plus &lt;rank&gt; ^is &lt;second&gt;)                      <span class="cm">; &lt;second&gt; = &lt;rank&gt; + 1, by lookup</span>
+    (card-rank ^player ew ^rank &lt;second&gt; ^suit &lt;suit&gt; ^card &lt;jack&gt;)
+    (one ^plus &lt;second&gt; ^is &lt;third&gt;)                     <span class="cm">; &lt;third&gt; = &lt;second&gt; + 1</span>
+    (card-rank ^player ew ^rank &lt;third&gt; ^suit &lt;suit&gt; ^card &lt;ten&gt;)
+  --&gt;
+    (make type-of ^lead honour)
+    (write record ..an honour lead.. &lt;west&gt; should have the &lt;jack&gt; and &lt;ten&gt; as well..)
+    (make inference ^player &lt;west&gt; ^has &lt;ten&gt; ^suit &lt;suit&gt; ^rank &lt;third&gt;)     <span class="cm">; the weaker inference</span>
+    (make inference ^player &lt;west&gt; ^has &lt;jack&gt; ^suit &lt;suit&gt; ^rank &lt;second&gt;))
+(rule-priority honour-led opponents-card)
+
+<span class="cm">; ---- constructing-entry-map (p. 240): surveying entries between the two hands</span>
+(p constructing-entry-map
+    (pick ^patterns &lt;suit&gt;)                              <span class="cm">; the suit being surveyed</span>
+    (card-rank ^player {&lt;player&gt; &lt;&lt; north south &gt;&gt;} ^rankclass 1 ^rank &lt;rank&gt;
+               ^card &lt;card&gt; ^suit &lt;suit&gt; ^played no)     <span class="cm">; a top-class card in one hand ...</span>
+    (partner ^of &lt;player&gt; ^is &lt;partner&gt;)
+    (card-rank ^player &lt;partner&gt; ^card &lt;entry&gt; ^played no
+               ^suit &lt;suit&gt; ^rank {&lt;r&gt; &gt; &lt;rank&gt;})        <span class="cm">; ... and a lower card in the other</span>
+   -(entry ^from &lt;entry&gt; ^to &lt;card&gt; ^of &lt;suit&gt;)          <span class="cm">; not recorded yet</span>
+  --&gt;
+    (make entry ^from &lt;entry&gt; ^to &lt;card&gt; ^of &lt;suit&gt; ^hand &lt;player&gt; ^rank &lt;r&gt; ^used no ^played no))
+(rule-priority constructing-entry-map pick-patterns)
+
+<span class="cm">; ---- try-bath-coup (p. 240): an expert play</span>
+(p try-bath-coup
+    (card-rank ^played lead ^player &lt;west&gt; ^suit &lt;suit&gt; ^rank 2)    <span class="cm">; the king-rank card is led</span>
+   -(lead-trick ^of &lt;suit&gt;)
+    (solidity ^suit &lt;suit&gt; ^rankclass 1 ^cards 1)
+    (solidity ^suit &lt;suit&gt; ^rankclass 4 ^cards 1)
+    (sequence-is ^plays &lt;west&gt; ^after &lt;south&gt;)
+    (card-rank ^suit &lt;suit&gt; ^player &lt;south&gt; ^rank 4 ^played no)     <span class="cm">; South holds the jack-rank card</span>
+    (holding ^suit &lt;suit&gt; ^hrc 1 ^length &gt; 2)
+    (holding ^player &lt;south&gt; ^suit &lt;suit&gt; ^length &gt; 2)
+    (tricks ^leeway &gt;= 1)                                           <span class="cm">; a trick to spare</span>
+  --&gt;
+    (write record ..let me try a bath coup..)
+    (make encourage &lt;suit&gt;)
+    (make lead-trick ^of &lt;suit&gt;)
+    (make duck ^rounds 1 ^of &lt;suit&gt;))
+(rule-priority try-bath-coup opponents-card)
+
+<span class="cm">; ---- deciding-winner (pp. 240-241): book-keeping at the end of a trick</span>
+(p deciding-winner
+    (context ^for playing)
+    (four cards over)
+    {&lt;f&gt; (follow-suit ^to {&lt;suit&gt; &lt;&lt; spades hearts diamonds clubs &gt;&gt;})}
+    (current-trick ^suit {&lt;suit&gt; &lt;&lt; spades hearts diamonds clubs &gt;&gt;}
+                   ^card &lt;card&gt; ^rank &lt;rank&gt; ^player &lt;winner&gt;)
+   -(current-trick ^suit &lt;suit&gt; ^rank &lt; &lt;rank&gt;)          <span class="cm">; no higher card of the suit in the trick</span>
+    (trick ^number &lt;n&gt;)
+  --&gt;
+    (make winner ^of-trick &lt;n&gt; ^player &lt;winner&gt; ^card &lt;card&gt; ^suit &lt;suit&gt;)
+    (write record (crlf) (tabto 20) TRICK &lt;n&gt; WAS WON BY &lt;winner&gt; (crlf)
+                         (tabto 20) WITH THE &lt;card&gt; OF &lt;suit&gt; (crlf))
+    (remove &lt;f&gt;))
+(rule-priority deciding-winner trick-accounting)</pre>
+  <p class="figcap">Our listing of the five rules — adapted from pp. 239–241: the same patterns, tests and actions (and the same output text), with our layout and comments. Pattern names and value conjunctions are written uniformly with braces, as in §6.6.2; the book mixes <span class="mono">{ }</span> and <span class="mono">( )</span> for them.</p>
+  </div></details>
+  <div class="callout"><span class="tag">Patterns worth stealing <span class="chip mine">not from the book</span></span>
+    <ul>
+      <li><b>"Maximum" by negation</b>: deciding-winner and top-card both say "this one, and no other with a smaller rank number". That is how rule languages compute a maximum without loops.</li>
+      <li><b>"Don't do it twice" by negation</b>: constructing-entry-map refuses to fire if the entry it would make already exists (more robust than relying on refractoriness, which is lost when a WME is modified).</li>
+      <li><b>Arithmetic by matching</b>: honour-led uses <span class="mono">(one ^plus <span class="mono">&lt;rank&gt;</span> ^is <span class="mono">&lt;second&gt;</span>)</span> facts as a lookup table for "rank + 1".</li>
+    </ul>
+  </div>
+  <h3>Check yourself</h3>
+  <details><summary>1. In deciding-winner, which line makes sure the winner is the highest card of the suit, and how?</summary><div class="ans"><p><span class="mono">-(current-trick ^suit <span class="mono">&lt;suit&gt;</span> ^rank &lt; <span class="mono">&lt;rank&gt;</span>)</span>: there is no card of the same suit in the trick with a smaller rank number (a higher card). The same idea as top-card.</p></div></details>
+  <details><summary>2. Why does could-be-fourth-best start by matching and then removing <span class="mono">(outstanding-cards <span class="mono">&lt;n&gt;</span>)</span>?</summary><div class="ans"><p>The <span class="mono">&lt;n&gt;</span> value is needed in the tests, and removing that WME after use stops the rule (and other rules waiting on it) from firing again on stale data: it is consumed, like a token in a relay.</p></div></details>
+</section>
+
+<!-- ============================================================ 6.6.5 -->
+<section id="s665">
+  <div class="eyebrow">§6.6.5 · Matching rules with data · p. 241</div>
+  <h2>Why Match is the bottleneck: M · R · K comparisons, every cycle</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>Completeness forces a lot of work.</b> The conflict set must contain every matching rule with every matching combination of data. The book's example (p. 241):</p>
+  </div>
+<pre class="code">(p some-rule
+    (card-rank ^rank &gt; 1)        <span class="cm">; any card except an ace</span>
+  --&gt;
+    ...some actions...)</pre>
+  <p class="figcap">Our sketch of the example rule on p. 241.</p>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p>With a pack of 52 cards this matches every card that is not an ace: <b>48 instances</b> go into the conflict set. To find them the matcher tried the rule on all 52 card WMEs (and, in brute force, on every other WME in memory too).</p>
+    <p><b>The general count.</b> If a rule has K patterns, each pattern must be tried against each WME. With R rules of K patterns and M WMEs, brute-force matching makes <b>M · R · K</b> pattern comparisons. And it has to do this in <b>every</b> Match–Resolve–Execute cycle, because the fired rule changed WM.</p>
+    <p><b>Measured cost.</b> Empirically, Match takes 80–90 percent of the run time of a production system (p. 241). So Forgy, implementing OPS5, designed a better matcher: the <b>Rete network</b>.</p>
+  </div>
+  <div class="panel">
+    <div class="minihead">The count on the book's block example <span class="chip mine">our arithmetic</span></div>
+    <p class="small">R = 4 rules, K = 4 patterns each, M = 13 WMEs: brute force = 13 × 4 × 4 = <b>208</b> pattern comparisons in the first cycle (and each comparison is itself several attribute tests). After the first firing adds one WME, the second cycle repeats everything: 14 × 4 × 4 = <b>224</b>. Rete's numbers for the same data are in <a href="#s668">§6.6.8</a>: 101 single-attribute tests in total to absorb all 13 WMEs, and just 4 tests for the new WME.</p>
+  </div>
+  <div class="callout flag"><span class="tag">Trap</span><p>The brute-force cost is per <b>cycle</b>. The waste is not the first match but re-matching everything after a rule has changed one or two WMEs; Rete's main saving is to avoid exactly that.</p></div>
+</section>
+
+<!-- ============================================================ 6.6.6 -->
+<section id="s666">
+  <div class="eyebrow">§6.6.6 · The Rete algorithm · pp. 242–245</div>
+  <h2>Rete: compile the rules into a network that remembers partial matches</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>The problem.</b> Brute force (Fig 6.18, p. 242) is a box with two separate inputs, the rules and WM, and one output, the conflict set; every cycle it recomputes everything.</p>
+    <p><b>Two observations</b> behind Rete (Forgy 1982; footnote 10: <i>rete</i> is Latin for net), p. 242:</p>
+  </div>
+  <ol>
+    <li><b>Patterns share tests.</b> The same pattern occurs in different rules, and different patterns share some tests. <span class="mono">(card-rank ^suit spades ^player south ^rank 1)</span> and <span class="mono">(card-rank ^suit spades ^player south ^rank 3)</span> share the first two attribute tests. Do each test <b>once</b> and let all rules use the result.</li>
+    <li><b>Firing changes little.</b> A rule removes a few WMEs and adds a few (footnote 11: a modify is a remove plus an add). Most of the conflict set stays the same, so <b>carry the previous conflict set forward</b> and only change it.</li>
+  </ol>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>Intuition: a sorting office with pigeonholes</b> <span class="chip mine">not from the book</span>. Letters (WMEs) enter at the top. Sorting machines (alpha nodes) read one field each and route the letter on. Where a rule needs letters from two streams that agree on a name, a clerk (beta node) keeps the letters that have arrived so far in two trays and, whenever a new letter comes, checks it only against the other tray. Letters stay in the trays between cycles, so next cycle only the <i>new</i> letters are processed.</p>
+    <p><b>The book's description</b> (pp. 242–245). The Rete network is a compilation of the rules that also serves as a distributed memory for WMEs: each WME resides at the nodes it has reached, depending on the tests it passed and the matches it made. One WME can be copied to several nodes, so Rete uses <b>more space</b> than brute force; the time saved more than makes up for it.</p>
+  </div>
+  <h3>Tokens: changes in, changes out (p. 243, Fig 6.19)</h3>
+  <div class="cols2">
+    <div class="panel"><p>Input: changes in WM, as tokens <span class="mono"><span class="mono">&lt;+WME&gt;</span></span> (a WME was created) and <span class="mono"><span class="mono">&lt;–WME&gt;</span></span> (a WME was removed): the only two kinds of change a RHS can make.</p><p>Output: changes in the conflict set (an instance added or removed). Fig 6.19: Changes in WM → Rete net → Changes in CS.</p></div>
+    <div class="panel"><p>A positive token travels down and may combine with stored tokens until a rule's whole LHS is satisfied: the rule instance is <b>added</b> to the CS. A negative token cancels stored tokens and may <b>remove</b> an instance.</p><p>For a <b>negated</b> pattern the effect is reversed: a positive token may remove an instance, a negative one may insert one.</p></div>
+  </div>
+  <h3>Alpha nodes: the discrimination net (p. 243–244, Fig 6.20)</h3>
+  <p class="prose">The top half switches each token towards the rules it can match. Each <b>alpha node</b> tests the value of <b>one attribute</b> and accepts tokens that pass. A token resides at the node before the test that it fails (the predecessor may be an alpha node or the root). Different alpha children of a node test different conditions.</p>
+  <div class="panel diagram">
+    <svg viewBox="0 0 520 200" role="img" aria-label="Fig 6.20 redrawn: token in, class = card-rank, then Player = south and Player = north. Token card-rank player east stops at the class node; token player north reaches Player = north">
+      <g stroke="var(--fg)" stroke-width="1.5" fill="none"><path d="M260 38 L260 70"/><path d="M230 100 L150 140"/><path d="M290 100 L370 140"/></g>
+      <g font-size="13" text-anchor="middle" fill="var(--fg)">
+        <rect x="215" y="10" width="90" height="28" rx="4" fill="var(--surface)" stroke="var(--fg)"/><text x="260" y="29">token in</text>
+        <rect x="190" y="70" width="140" height="30" rx="4" fill="var(--surface)" stroke="var(--fg)"/><text x="260" y="90">class = card-rank</text>
+        <rect x="90" y="140" width="120" height="30" rx="4" fill="var(--surface)" stroke="var(--fg)"/><text x="150" y="160">Player = south</text>
+        <rect x="310" y="140" width="120" height="30" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="370" y="160">Player = north</text>
+      </g>
+      <g font-size="11" fill="var(--fg)" font-family="IBM Plex Mono, monospace">
+        <rect x="335" y="64" width="180" height="22" rx="4" fill="var(--bad-soft)" stroke="var(--bad)" stroke-dasharray="4 3"/><text x="342" y="79">&lt;+(card-rank ^player east …)&gt;</text>
+        <rect x="320" y="176" width="195" height="22" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-dasharray="4 3"/><text x="327" y="191">&lt;+(card-rank ^player north …)&gt;</text>
+      </g>
+    </svg>
+    <p class="figcap">After Fig 6.20 (p. 244). The east token passes the class test but neither child, so it stays at the class node and never matches any rule in this net. The north token passes two tests; if its other attributes matched further children it would travel on.</p>
+  </div>
+  <h3>Beta nodes: the assimilative net (p. 244–245, Fig 6.21)</h3>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p>The lower half is made of <b>beta</b> (join) nodes, drawn as circles. A beta node pulls tokens from its two parents without testing them. (If a node has several beta children, each gets a <b>copy</b>.) It lets a token go on only when it can <b>pair</b> it with a token from the other branch, and two tokens pair if the variables shared by their patterns have the same values. The paired tokens travel on as one compound token.</p>
+    <p><b>Wiring rules</b> (p. 244): an alpha node has one parent (alpha node or root) and possibly many children (alpha or beta). A beta node has two parents (footnote 12: easily generalised to more), alpha or beta, and one or more children, which are beta nodes or <b>rule nodes</b>. When a beta node has the tokens for a whole LHS it passes them to the rule node, which creates the instance for the conflict set.</p>
+  </div>
+  <div class="panel diagram">
+    <svg viewBox="0 0 560 270" role="img" aria-label="Fig 6.21 redrawn: alpha nodes player = var and of = var feed beta node B1 which tests var = var; B1 feeds B4. player = var also feeds B3, whose other parent is B2; B3 feeds the rule node">
+      <g stroke="var(--fg)" stroke-width="1.4" fill="none">
+        <path d="M90 52 L165 118"/><path d="M230 52 L180 118"/><path d="M120 52 L395 150"/><path d="M420 50 L420 140"/>
+        <path d="M172 148 L172 200"/><path d="M40 160 L160 205"/><path d="M420 170 L470 250"/>
+      </g>
+      <g font-size="12" text-anchor="middle" fill="var(--fg)">
+        <rect x="30" y="24" width="120" height="28" rx="4" fill="var(--surface)" stroke="var(--fg)"/><text x="90" y="43">player = &lt;var&gt;</text>
+        <rect x="180" y="24" width="110" height="28" rx="4" fill="var(--surface)" stroke="var(--fg)"/><text x="235" y="43">of = &lt;var&gt;</text>
+        <circle cx="420" cy="36" r="15" fill="var(--closed-fill)" stroke="var(--muted)"/><text x="450" y="40">B2</text>
+        <circle cx="172" cy="133" r="15" fill="var(--closed-fill)" stroke="var(--muted)"/><text x="200" y="137">B1</text>
+        <circle cx="420" cy="155" r="15" fill="var(--closed-fill)" stroke="var(--muted)"/><text x="448" y="159">B3</text>
+        <circle cx="172" cy="215" r="15" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/><text x="146" y="219">B4</text>
+        <text x="480" y="264" font-weight="600">Rule name</text>
+        <text x="100" y="137" font-size="11" fill="var(--muted)">&lt;var&gt; = &lt;var&gt; ?</text>
+        <text x="345" y="185" font-size="11" fill="var(--muted)">&lt;var&gt; = &lt;var&gt; ?</text>
+      </g>
+      <g font-size="10.5" fill="var(--fg)" font-family="IBM Plex Mono, monospace">
+        <rect x="440" y="98" width="115" height="34" rx="4" fill="var(--goal-soft)" stroke="var(--goal)" stroke-dasharray="4 3"/><text x="446" y="112">&lt;+(card-rank</text><text x="446" y="126"> ^player south)&gt;</text>
+        <rect x="200" y="200" width="215" height="34" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-dasharray="4 3"/><text x="206" y="214">&lt;+(card-rank ^player south)</text><text x="206" y="228"> AND &lt;+(turn ^of south)&gt;</text>
+      </g>
+    </svg>
+    <p class="figcap">After Fig 6.21 (p. 245). B1 joins the card-rank token with the turn token because <span class="mono">&lt;var&gt;</span> is south in both; the compound token moves to B4, which waits for a token from its left branch. A copy of the card-rank token also sits at B3, waiting for its other parent B2. Two copies of the same WME, at B3 and B4.</p>
+  </div>
+  <p class="prose"><b>Summary (p. 245).</b> The top half <b>classifies</b> tokens by the test patterns and routes them towards their rules; the bottom half <b>assimilates</b> the tokens a rule needs and hands them to the rule node.</p>
+  <div class="callout">
+    <span class="tag">Build a Rete net by hand: a recipe <span class="chip mine">ours, from the book's description</span></span>
+    <ol>
+      <li><b>Alpha part.</b> For every pattern, list its constant tests (class first, then each attribute test that does not involve another pattern's variable). Build one tree from the root: class tests as children of the root, then the other tests one per node. Whenever two patterns start with the same tests, <b>share</b> the path; split where they differ. End each path in a node that stores the WMEs that passed (an alpha memory; in Fig 6.22 these are the <span class="mono">block = <span class="mono">&lt;x&gt;</span></span> boxes, which bind <span class="mono">&lt;x&gt;</span>).</li>
+      <li><b>Beta part.</b> For each rule, join its patterns' alpha memories pairwise on the shared variables (here always <span class="mono">&lt;x&gt;</span>). If two rules need the same join (same two patterns), build it once and give it two children.</li>
+      <li><b>Rule nodes.</b> The last join of each rule feeds a rule node; whatever arrives there is a conflict-set instance.</li>
+      <li><b>Run.</b> Drop each WME in at the root. At each node, test every child; follow those that pass. At a memory, store it. At a join, store it in that input's memory, compare it with every token stored at the other input, and send each successful pair down.</li>
+    </ol>
+  </div>
+  <div class="callout flag">
+    <span class="tag">Traps</span>
+    <ul>
+      <li>Alpha nodes test <b>one attribute of one WME</b> against a constant. Tests between patterns (same <span class="mono">&lt;x&gt;</span>, or <span class="mono">&lt;ageY&gt; &gt; &lt;ageX&gt;</span>) belong in beta nodes.</li>
+      <li>Beta nodes do not discard tokens that fail to pair: they <b>keep</b> them, waiting for a partner that may arrive in a later cycle. That memory is the whole point.</li>
+      <li>Rete is not unique: different test orders and join orders give different nets for the same rules (p. 247).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ 6.6.7 -->
+<section id="s667">
+  <div class="eyebrow">§6.6.7 · Execution · pp. 245–246</div>
+  <h2>The engine's cycle when Match is done by Rete</h2>
+<pre class="code"><span class="ln"> 1</span> ForwardChainingWithRete(Rules, WM)
+<span class="ln"> 2</span> net ← compile Rules into a Rete network                  <span class="cm">// done once, before any cycle</span>
+<span class="ln"> 3</span> tokens ← a token &lt;+w&gt; for every WME w in WM
+<span class="ln"> 4</span> loop
+<span class="ln"> 5</span>     <span class="cm">// Match, incrementally: only the new tokens are pushed through the net</span>
+<span class="ln"> 6</span>     for each token in tokens
+<span class="ln"> 7</span>         pass it from the root down every alpha node whose test it passes
+<span class="ln"> 8</span>         at a beta node, store it (a copy for each beta node that wants it) to wait for a partner;
+<span class="ln"> 9</span>             when the partner arrives, the two travel on together as one compound token
+<span class="ln">10</span>         a compound token that reaches a rule node adds an instance to CS (or removes one)
+<span class="ln">11</span>     <span class="cm">// Resolve</span>
+<span class="ln">12</span>     if CS is empty
+<span class="ln">13</span>         stop
+<span class="ln">14</span>     chosen ← the element of CS picked by the conflict-resolution strategy
+<span class="ln">15</span>     <span class="cm">// Execute</span>
+<span class="ln">16</span>     fire chosen;  tokens ← the &lt;+w&gt; and &lt;–w&gt; tokens made by its RHS</pre>
+  <p class="figcap">Our pseudocode for the engine when Match is done by Rete — follows Khemani §6.6.7 (pp. 245–246), where it is given as three numbered steps.</p>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>What changed from §6.6.3.</b> The Match phase (lines 5–10) no longer finds all matching instances: it only pushes the <i>new</i> tokens through, and the conflict set is updated in place. In the very first cycle the tokens are the whole initial WM (line 3); afterwards they are just what the last RHS made or removed (line 16).</p>
+    <p><b>Negative tokens are left as an exercise</b> by the book. A sketch <span class="chip mine">not from the book</span>: a <span class="mono"><span class="mono">&lt;–WME&gt;</span></span> token follows the same alpha path as the WME did when it was added, deletes the WME from that alpha memory, deletes every stored compound token containing it in the joins below, and removes every conflict-set instance that used it. (For a negated pattern, removing the last WME that blocked a rule <i>creates</i> instances.) The Rete stepper below shows a removal at step 15.</p>
+    <p><b>History.</b> Footnote 13: Forgy later developed versions said to be orders of magnitude faster, not published, apparently for commercial reasons. The data-driven processing on a network of nodes also made Rete a candidate for parallel implementations of OPS5 (Gupta et al. 1986, 1989).</p>
+  </div>
+</section>
+
+<!-- ============================================================ 6.6.8 -->
+<section id="s668">
+  <div class="eyebrow">§6.6.8 · An example · pp. 246–248</div>
+  <h2>The blocks example: four rules, 13 WMEs, one Rete net (Fig 6.22)</h2>
+  <p class="prose">Objects of the blocks world are described by the shape, size and colour of their base, side and top. Four rules recognise green pyramids, cylinders, wands and domes. The book also states the wand rule in English (p. 246; footnote 14 jokes that it comes from a secret rule book at Hogwarts): a named block <span class="mono">&lt;x&gt;</span> with a round base of area 1, a black side that is curved and tapers, and a pointed top is a wand.</p>
+<pre class="code"><span class="cm">; Rule 1: square base larger than 1, green sloping plane sides, pointed top</span>
+(p greenPyramid-rule
+    (block ^name &lt;x&gt;)
+    (base ^block &lt;x&gt; ^shape square ^area &gt; 1)
+    (side ^block &lt;x&gt; ^angle &lt; 90 ^surface plane ^colour green)
+    (top  ^block &lt;x&gt; ^surface point)
+  --&gt;
+    (make class ^block &lt;x&gt; ^type greenPyramid))
+
+<span class="cm">; Rule 2: round base larger than 1, vertical curved side, flat top</span>
+(p cylinder-rule
+    (block ^name &lt;x&gt;)
+    (base ^block &lt;x&gt; ^shape circle ^area &gt; 1)
+    (side ^block &lt;x&gt; ^angle 90 ^surface curved)
+    (top  ^block &lt;x&gt; ^surface flat)
+  --&gt;
+    (make class ^block &lt;x&gt; ^type cylinder))
+
+<span class="cm">; Rule 3: round base of area 1, black tapering curved side, pointed top</span>
+(p wand-rule
+    (block ^name &lt;x&gt;)
+    (base ^block &lt;x&gt; ^shape circle ^area 1)
+    (side ^block &lt;x&gt; ^angle &lt; 90 ^surface curved ^colour black)
+    (top  ^block &lt;x&gt; ^surface point)
+  --&gt;
+    (make class ^block &lt;x&gt; ^type wand))
+
+<span class="cm">; Rule 4: round base larger than 1, vertical curved side, spherical top</span>
+(p dome-rule
+    (block ^name &lt;x&gt;)
+    (base ^block &lt;x&gt; ^shape circle ^area &gt; 1)
+    (side ^block &lt;x&gt; ^angle 90 ^surface curved)
+    (top  ^block &lt;x&gt; ^surface spherical)
+  --&gt;
+    (make class ^block &lt;x&gt; ^type dome))</pre>
+  <p class="figcap">Our listing of the four block rules — adapted from pp. 246–247: exactly the book's patterns, tests and actions (the Rete net of Fig 6.22 and the traces below depend on them), with our comments; <span class="mono">make</span> written in OPS5 form. Every rule has the same four-pattern skeleton (name, base, side, top) joined on <span class="mono">&lt;x&gt;</span>.</p>
+  <div class="tablewrap"><table>
+    <tr><th class="num">t</th><th>WME (p. 247)</th><th class="num">t</th><th>WME</th></tr>
+    <tr><td class="num">1</td><td class="mono">(base ^block A ^shape square ^area 20)</td><td class="num">8</td><td class="mono">(top ^block D ^surface point)</td></tr>
+    <tr><td class="num">2</td><td class="mono">(base ^block B ^shape circle ^area 20)</td><td class="num">9</td><td class="mono">(side ^block B ^angle 90 ^surface curved)</td></tr>
+    <tr><td class="num">3</td><td class="mono">(base ^block C ^shape circle ^area 1)</td><td class="num">10</td><td class="mono">(top ^block B ^surface flat)</td></tr>
+    <tr><td class="num">4</td><td class="mono">(side ^block C ^angle 85 ^surface curved ^colour black)</td><td class="num">11</td><td class="mono">(block ^name A)</td></tr>
+    <tr><td class="num">5</td><td class="mono">(side ^block A ^angle 45 ^surface plane ^colour green)</td><td class="num">12</td><td class="mono">(block ^name B)</td></tr>
+    <tr><td class="num">6</td><td class="mono">(top ^block A ^surface point)</td><td class="num">13</td><td class="mono">(block ^name D)</td></tr>
+    <tr><td class="num">7</td><td class="mono">(top ^block C ^surface point)</td><td></td><td></td></tr>
+  </table></div>
+  <p class="prose">The numbers are <b>recency numbers</b>: the order of creation, and the WMEs' names inside the net. Before looking at the net, check by hand which blocks are complete: A has name, square base area 20, side 45° plane green, pointed top → <b>green pyramid</b>. B has name, circle base 20, side 90° curved, flat top → <b>cylinder</b>. C has base, side and top of a wand but <b>no name WME</b>, so no rule can fire for it. D has a name and a pointed top only. So the conflict set has <b>two</b> instances, as the book says.</p>
+
+  <h3>The network (Fig 6.22, p. 248)</h3>
+  <p class="prose">The book stresses there is no unique Rete net for a rule set; the aim is to share as many attribute–value tests as possible. In Fig 6.22 (all joins on equality of <span class="mono">&lt;x&gt;</span>):</p>
+  <div class="tablewrap"><table>
+    <tr><th>Part</th><th>Nodes (shared tests in bold)</th></tr>
+    <tr><td>class = base</td><td><b>area &gt; 1</b> (Rules 1, 2, 4) → shape = square → block = <span class="mono">&lt;x&gt;</span> [Rule 1]; area &gt; 1 → <b>shape = circle</b> → block = <span class="mono">&lt;x&gt;</span> [Rules 2 and 4 share it]; area = 1 → shape = circle → block = <span class="mono">&lt;x&gt;</span> [Rule 3]</td></tr>
+    <tr><td>class = side</td><td><b>angle &lt; 90</b> (Rules 1, 3) → surface = curved → colour = black → block = <span class="mono">&lt;x&gt;</span> [Rule 3]; angle &lt; 90 → surface = plane → colour = green → block = <span class="mono">&lt;x&gt;</span> [Rule 1]; angle = 90 → <b>surface = curved</b> → block = <span class="mono">&lt;x&gt;</span> [Rules 2 and 4 share it]</td></tr>
+    <tr><td>class = block</td><td><b>name = <span class="mono">&lt;x&gt;</span></b>: one memory feeding all four rules</td></tr>
+    <tr><td>class = top</td><td><b>surface = point</b> (Rules 1, 3) → block = <span class="mono">&lt;x&gt;</span>; surface = spherical → block = <span class="mono">&lt;x&gt;</span> [Rule 4]; surface = flat → block = <span class="mono">&lt;x&gt;</span> [Rule 2]</td></tr>
+    <tr><td>joins</td><td>name ⋈ top-point (shared by Rules 1 and 3); name ⋈ top-spherical; name ⋈ top-flat; base(area 1, circle) ⋈ side(curved, black); <b>base(area &gt; 1, circle) ⋈ side(90, curved)</b> (shared by Rules 2 and 4); then one final join per rule: greenPyramid (three parents: the square base, the green side and name ⋈ top-point), wand, dome, cylinder</td></tr>
+  </table></div>
+  <p class="prose">The <a href="#retestep">Rete stepper</a> below draws the whole net and lets you push the 13 WMEs in one at a time. Its node layout is ours; the nodes, tests and joins are the book's.</p>
+
+  <h3>Worked trace: where each token goes (our script, checked against Fig 6.22)</h3>
+  <div class="tablewrap"><table>
+    <tr><th class="num">+t</th><th>Alpha path (tests passed)</th><th class="num">tests</th><th>Beta events</th><th>Conflict set change</th></tr>
+    <tr><td class="num">1</td><td>class = base › area &gt; 1 › shape = square › block</td><td class="num">9</td><td>waits at greenPyramid join</td><td></td></tr>
+    <tr><td class="num">2</td><td>class = base › area &gt; 1 › shape = circle › block</td><td class="num">9</td><td>waits at base⋈side90 join</td><td></td></tr>
+    <tr><td class="num">3</td><td>class = base › area = 1 › shape = circle › block</td><td class="num">8</td><td>waits at base1⋈black join</td><td></td></tr>
+    <tr><td class="num">4</td><td>class = side › angle &lt; 90 › curved › black › block</td><td class="num">10</td><td>pairs with 3: <b>(4 3) <span class="mono">&lt;x&gt;</span>=C</b> → waits at wand join</td><td></td></tr>
+    <tr><td class="num">5</td><td>class = side › angle &lt; 90 › plane › green › block</td><td class="num">10</td><td>waits at greenPyramid join</td><td></td></tr>
+    <tr><td class="num">6</td><td>class = top › surface = point › block</td><td class="num">8</td><td>waits at name⋈point (no name yet)</td><td></td></tr>
+    <tr><td class="num">7</td><td>same as 6</td><td class="num">8</td><td>waits at name⋈point</td><td></td></tr>
+    <tr><td class="num">8</td><td>same as 6</td><td class="num">8</td><td>waits at name⋈point</td><td></td></tr>
+    <tr><td class="num">9</td><td>class = side › angle = 90 › surface = curved › block</td><td class="num">8</td><td>pairs with 2: <b>(9 2) <span class="mono">&lt;x&gt;</span>=B</b> → copies wait at dome join and cylinder join</td><td></td></tr>
+    <tr><td class="num">10</td><td>class = top › surface = flat › block</td><td class="num">8</td><td>waits at name⋈flat</td><td></td></tr>
+    <tr class="hl"><td class="num">11</td><td>class = block › name</td><td class="num">5</td><td>name⋈point: <b>(11 6) A</b> → greenPyramid join completes <b>(11 6 1 5) A</b>; copy waits at wand join (needs C). Also waits at name⋈spherical and name⋈flat</td><td>+ greenPyramid-rule, <span class="mono">&lt;x&gt;</span> = A</td></tr>
+    <tr class="hl"><td class="num">12</td><td>class = block › name</td><td class="num">5</td><td>name⋈flat: <b>(12 10) B</b> → cylinder join completes <b>(9 2 10 12) B</b>; waits at name⋈point and name⋈spherical</td><td>+ cylinder-rule, <span class="mono">&lt;x&gt;</span> = B</td></tr>
+    <tr><td class="num">13</td><td>class = block › name</td><td class="num">5</td><td>name⋈point: <b>(13 8) D</b> → waits at greenPyramid and wand joins; waits at name⋈spherical, name⋈flat</td><td></td></tr>
+  </table></div>
+  <p class="small muted">"tests" counts every alpha test tried: at each node all children are tested (4 class tests at the root, then the children of the node passed, and so on). Total: <b>101</b> tests for all 13 WMEs.</p>
+  <div class="panel">
+    <div class="minihead">What each memory holds at the end (compare with the grey labels in Fig 6.22)</div>
+    <div class="tablewrap"><table>
+      <tr><th>Node</th><th>Stored</th><th>In Fig 6.22</th></tr>
+      <tr><td>alpha: name = <span class="mono">&lt;x&gt;</span></td><td class="mono">11 12 13</td><td>arrows from it to three joins</td></tr>
+      <tr><td>alpha: top point</td><td class="mono">6 7 8</td><td>"7" shown (6 and 8 are drawn further down, already paired)</td></tr>
+      <tr><td>alpha: top flat</td><td class="mono">10</td><td>shown paired</td></tr>
+      <tr><td>name ⋈ top-point</td><td class="mono">out: (11 6) A, (13 8) D; unpaired names 12</td><td>"12", "13" beside it; "11 6 <span class="mono">&lt;x&gt;</span>=A" on its output</td></tr>
+      <tr><td>name ⋈ top-spherical</td><td class="mono">names 11 12 13 waiting, no tops</td><td>"11", "12", "13"</td></tr>
+      <tr><td>name ⋈ top-flat</td><td class="mono">out: (12 10) B; names 11, 13 unpaired</td><td>"11", "13"</td></tr>
+      <tr><td>base1 ⋈ black</td><td class="mono">out: (4 3) C</td><td>"4 3 <span class="mono">&lt;x&gt;</span>=C"</td></tr>
+      <tr><td>base&gt;1 ⋈ side90</td><td class="mono">out: (9 2) B</td><td>"9 2 <span class="mono">&lt;x&gt;</span>=B" at dome join</td></tr>
+      <tr><td>greenPyramid join</td><td class="mono">(11 6 1 5) A complete; (13 8) D waiting</td><td>"11 6 1 5 <span class="mono">&lt;x&gt;</span>=A" (CS); "4 13 <span class="mono">&lt;x&gt;</span>=D" — should read 8 13</td></tr>
+      <tr><td>wand join</td><td class="mono">(4 3) C waiting; (11 6) A, (13 8) D waiting</td><td>"4 3", "11 6", "8 13"</td></tr>
+      <tr><td>dome join</td><td class="mono">(9 2) B waiting, nothing spherical</td><td>"9 2 <span class="mono">&lt;x&gt;</span>=B"</td></tr>
+      <tr><td>cylinder join</td><td class="mono">(9 2 10 12) B complete</td><td>"9 2 10 12 <span class="mono">&lt;x&gt;</span>=B" (CS)</td></tr>
+    </table></div>
+    <p class="small"><b>Conflict set</b>: greenPyramid-rule with <span class="mono">&lt;x&gt;</span> = A (WMEs 11, 1, 5, 6) and cylinder-rule with <span class="mono">&lt;x&gt;</span> = B (WMEs 12, 2, 9, 10). The figure lists the tags in the order the tokens were combined (11 6 1 5; 9 2 10 12); in the book's CS notation, one tag per pattern, they are (greenPyramid-rule 11 1 5 6) and (cylinder-rule 12 2 9 10).</p>
+  </div>
+  <div class="panel">
+    <div class="minihead">Why Rete wins here, with a count <span class="chip mine">not from the book</span></div>
+    <ul class="small">
+      <li><b>Absorbing the initial WM:</b> Rete 101 single-attribute tests in total; brute force 208 pattern comparisons (each of several attribute tests) for the first cycle alone.</li>
+      <li><b>Next cycle:</b> firing cylinder-rule adds one WME <span class="mono">(class ^block B ^type cylinder)</span>. Rete tests it against the 4 class nodes, it fails all 4 and stops at the root: <b>4 tests</b>, conflict set unchanged except that the fired instance is now refractory. Brute force redoes everything: 14 × 4 × 4 = <b>224</b> comparisons.</li>
+      <li><b>Adding a missing fact</b> <span class="chip mine">our step 14</span>: <span class="mono">(block ^name C)</span> costs 5 tests and one new pairing (14 with 7 at name⋈point) completes the waiting <span class="mono">(4 3) C</span> at the wand join: wand-rule enters the CS. Nothing else is recomputed.</li>
+      <li><b>Removing a fact</b> <span class="chip mine">our step 15</span>: <span class="mono"><span class="mono">&lt;–10&gt;</span></span> follows the flat-top path (8 tests), deletes (12 10) and (9 2 10 12), and cylinder-rule leaves the CS.</li>
+      <li><b>The price:</b> memory. WME 11 now sits in the name memory and inside four stored compound tokens; WME 6 in two. That is the extra space the book warns about (p. 243).</li>
+    </ul>
+  </div>
+  <div class="callout flag">
+    <span class="tag">Traps</span>
+    <ul>
+      <li>C looks like a wand (WMEs 3, 4, 7) but has no <span class="mono">(block ^name C)</span>, so <b>no</b> wand instance. The tokens wait in the joins, ready for the day the name arrives.</li>
+      <li>D's name and pointed top join (13 8) and then wait for ever: no base or side for D.</li>
+      <li>"Shared" means one node used by several rules, not one rule using a node twice. area &gt; 1 is shared by Rules 1, 2, 4; the base⋈side90 join is shared by Rules 2 and 4.</li>
+    </ul>
+  </div>
+  <div class="callout print"><span class="tag">In the book</span><p>p. 246–247: the four rules and the 13 WMEs. p. 248, Fig 6.22: trace every WME along its path with a pencil, then check the grey labels against the table above. Note "4 13 <span class="mono">&lt;x&gt;</span>=D" next to the greenPyramid join (should be 8 13).</p></div>
+  <h3>Check yourself</h3>
+  <details><summary>1. A new WME <span class="mono">(top ^block B ^surface spherical)</span> arrives. Trace it and give the CS change.</summary><div class="ans"><p>class = top (4 class tests) › surface = spherical (3 surface tests) › block = <span class="mono">&lt;x&gt;</span> (1): 8 tests. At name⋈spherical it pairs with name 12 (B). The compound goes to the dome join, which holds (9 2) B: dome-rule enters the CS with <span class="mono">&lt;x&gt;</span> = B. Now B is both a cylinder and a dome instance: the rules disagree, and conflict resolution picks which fires first.</p></div></details>
+  <details><summary>2. Which alpha memory does WME 4 end in, and through how many tests?</summary><div class="ans"><p>class = side (4 tests at the root) › angle &lt; 90 (2 tests: &lt; 90 and = 90) › surface = curved (2 tests: curved, plane) › colour = black (1) › block = <span class="mono">&lt;x&gt;</span> (1): 10 tests, memory "side curved black".</p></div></details>
+  <details><summary>3. Brute force on 13 WMEs, 4 rules, 4 patterns: how many pattern comparisons per cycle? Why is Rete's per-cycle cost so much smaller after the first cycle?</summary><div class="ans"><p>13 × 4 × 4 = 208. Rete keeps every partial match in its memories, so a later cycle processes only the one or two WMEs the RHS changed (4 tests for a <span class="mono">class</span> WME here).</p></div></details>
+</section>
+
+<!-- ============================================================ RETE STEPPER -->
+<section id="retestep">
+  <div class="eyebrow">Interactive · Rete</div>
+  <h2>Stepper: tokens flowing through the Fig 6.22 network</h2>
+  <p class="prose">Steps 1–13 add the book's WMEs in recency order. Steps 14–16 are ours: add <span class="mono">(block ^name C)</span>, remove WME 10, and add the <span class="mono">(class …)</span> WME a firing would make. Blue boxes: alpha tests the token passed. Red box: where it stopped. Green circle: a join that produced a new compound token. Amber circle: a join where the token is stored waiting for a partner. Numbers by each node: what it holds now. The network logic is the engine our script tests (Rete conflict set = brute-force conflict set after every step).</p>
+  <div class="panel">
+    <div class="controls">
+      <button id="rt-prev">Prev</button><button id="rt-next" class="primary">Next</button><button id="rt-reset">Reset</button>
+      <span class="stepinfo" id="rt-info"></span>
+    </div>
+    <div class="why" id="rt-why"></div>
+    <div class="diagram rete wide" id="rt-svg"></div>
+    <div class="cols2">
+      <div class="col"><div class="minihead">Beta events this step</div><ul class="events" id="rt-events"></ul></div>
+      <div class="col"><div class="minihead">Conflict set</div><ul class="events" id="rt-cs"></ul>
+        <div class="minihead">Tests so far: Rete vs brute force (one cycle)</div><p class="small mono" id="rt-count"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 6.7 -->
+<section id="s67">
+  <div class="eyebrow">§6.7 · Discussion · pp. 247–251 <span class="chip beyond">beyond the weekly syllabus</span></div>
+  <h2>Forward or backward? Rules, expert systems, and how we see</h2>
+  <div class="prose" style="display:flex;flex-direction:column;gap:12px">
+    <p><b>Looking back at the whole chapter</b> (p. 247–248). Problem decomposition breaks a problem into parts. Backward, goal-directed reasoning breaks a goal into subgoals and leads to And/Or search (first half of the chapter; again in Ch 7 planning and Ch 12 logic). The mechanism used was production systems, which follow the arrow from left to right, i.e. forward; so forward chaining can implement goal-directed reasoning when goal → subgoal relations are written as rules. Backward chaining proper returns in planning and theorem proving.</p>
+    <p><b>Data-driven reasoning</b> goes from the given situation towards the desired one. Systems that do it are also called <b>pattern-directed inference systems</b> (Waterman and Hayes-Roth 1978), and in many situations, as XCON showed, it is the more appropriate choice. OPS5 and its descendants <b>OPS83</b> and <b>SOAR</b> (Laird et al. 1987) use forward chaining as a programming language: fixed syntax, very varied uses, from expert knowledge to mundane data processing, even backward reasoning. After Dendral, XCON and <b>MYCIN</b> (Shortliffe 1976) came a flurry of expert-system building (Buchanan and Shortliffe 1984; Jackson 1986).</p>
+    <p><b>The lure</b> (p. 249): the work divides. Computing people build the inference engine; domain people write the "business logic" as rules. Compare Fig 2.2, where the user had to implement the domain functions (MoveGen, GoalTest); here the user encodes the problem-solving strategy itself.</p>
+    <p><b>Which direction to reason in?</b> Abstractly, look at the search graph: if a lot of data narrows down to a few goals, reason forward; if the number of possible goals is very large, start from the goal you actually have. Many, including Robert Kowalski (who formalised knowledge-based systems, 1979), have observed that humans very often reason backward.</p>
+    <p><b>Evidence from vision</b> (pp. 249–250). The book quotes neuroscientist V.S. Ramachandran (2003) on how effortless perception feels although the eye delivers two small, upside-down, distorted images. About a third of the brain, some thirty areas of visual cortex, works on vision, with separate areas for colour, motion and faces (damage can take away one ability alone: one patient cannot recognise his mother's face but knows her voice; another can read a car's number plate but not judge its speed). There seem to be two pathways from the retina. The evolutionarily <b>old</b> one works forward, collecting and assimilating signals and acting on them. The <b>new</b> one goes to the visual cortex, where symbolic knowledge lives, and seems to work <b>backward</b>: it hypothesises what we are seeing (footnote 15: "you see only what you want to see" is probably right) and looks for confirmation in the data.</p>
+    <p><b>Illusions</b> are a stark example of backward reasoning in vision: Fig 6.23 (p. 250), the young woman / old woman picture, from an anonymous German postcard of 1888, its earliest known form (footnote 16). A patient whose second pathway (to the right visual cortex) was damaged said he could not see a point, yet pointed at it correctly 99% of the time when asked to try: the old, forward pathway still worked. Simpler animals do much forward processing: a frog's visual system is tuned to flying insects and sees an insect only when it moves.</p>
+    <p>With the neocortex and a vast number of concepts, the book argues, perception becomes goal-directed: we hypothesise and use the input to check. A BBC programme on vision (footnote 17) showed a shopper giving directions to a stranger who was swapped for another person mid-conversation; most people did not notice (Richard Wiseman explains they were attending to the directions, not the asker). We see what our brains expect to see.</p>
+    <p><b>The closing point</b> (p. 250–251): knowledge is the key to solving large problems; we use it both to understand what we see and to solve problems, and later chapters develop both.</p>
+  </div>
+  <div class="callout khemani"><span class="tag">Why the book ends a search chapter with brains</span><p>The choice between forward and backward reasoning is a search-design choice (branching factor forward vs backward), and the book's point is that nature uses both, combined: fast data-driven processing plus slower hypothesis-driven checking. Rule-based systems let you build either with the same engine.</p></div>
+  <h3>Check yourself</h3>
+  <details><summary>1. A diagnosis system with 3 symptoms observed and 5,000 possible diseases. Which direction would the book's rule of thumb suggest?</summary><div class="ans"><p>The book: many possible goals → reason backward from goals; lots of data narrowing to few goals → forward. Here the data are few and the goals many, which argues for forward reasoning from the 3 symptoms to the diseases they point to, then backward to confirm a hypothesis (as MYCIN-style systems ask questions to check). The point is to compare branching in the two directions. <span class="chip mine">our application</span></p></div></details>
+  <details><summary>2. What role did the "old" visual pathway play in the book's argument?</summary><div class="ans"><p>It is the evidence for forward (data-driven) processing in the brain: the patient with the cortical pathway damaged could still point at what he "could not see", so some processing goes forward from the retina without hypotheses.</p></div></details>
+</section>
+
+<!-- ============================================================ ONE PAGE -->
+<section id="onepage">
+  <div class="eyebrow">Summary</div>
+  <h2>The chapter (second half) in one page</h2>
+  <ul class="prose">
+    <li><b>Rules forward</b> (§6.4): <span class="mono">Pattern → Action</span>. A rule reads part of the state (working memory) and edits that part. One rule applies to whatever data matches at run time, so rules replace a hand-written MoveGen. Chaining (which side is matched) and reasoning (towards or away from the goal) are separate choices; all four combinations exist.</li>
+    <li><b>XCON</b> (§6.5): R1/XCON configured DEC VAX orders in OPS5, forward chaining without backtracking; &gt;80,000 orders, &gt;95% accuracy by 1986. Component records + constraint rules; rule sets per <b>context</b> give a goal-directed flavour and cheaper matching.</li>
+    <li><b>Expert system</b> (§6.6) = rules (LTM) + working memory of time-stamped WMEs (STM) + a domain-independent inference engine.</li>
+    <li><b>OPS5</b> (§6.6.1–6.6.2): WME <span class="mono">(class ^attr value …)</span>; patterns with constants, variables <span class="mono">&lt;x&gt;</span> (same value everywhere in a rule), predicates, <span class="mono">&lt;&lt; &gt;&gt;</span> disjunction, <span class="mono">{ }</span> conjunction, negation <span class="mono">-( )</span> = "no such WME" (never first). Actions make, modify (= remove + make, new time tag), remove, plus compute and I/O.</li>
+    <li><b>Engine</b> (§6.6.3): Match (all instances → conflict set) → Resolve (choose one) → Execute; stop when the CS is empty. It is hill climbing in a dynamic state space: Match = MoveGen, Resolve = strategy. OPS5's LEX = refractoriness, recency, specificity; MEA = recency of the first pattern first; priorities override both. Specificity gives default rules.</li>
+    <li><b>Cost</b> (§6.6.5): brute force M · R · K pattern comparisons per cycle; Match takes 80–90% of the time.</li>
+    <li><b>Rete</b> (§6.6.6–6.6.7): compile rules into a net. Alpha nodes test one attribute each and are shared between rules; beta nodes join tokens from two parents on shared variables and <b>remember</b> partial matches. Input: <span class="mono"><span class="mono">&lt;+WME&gt;</span>/<span class="mono">&lt;–WME&gt;</span></span> tokens; output: changes to the CS. More space, much less time.</li>
+    <li><b>Example</b> (§6.6.8): four block rules, 13 WMEs, Fig 6.22: CS = greenPyramid(A: 11 1 5 6) and cylinder(B: 12 2 9 10); C lacks a name, D lacks base and side.</li>
+    <li><b>Discussion</b> (§6.7): forward when data narrow to few goals, backward when goals are many; humans do both (vision: an old forward pathway and a newer hypothesis-driven one; illusions).</li>
+  </ul>
+</section>
+
+<!-- ============================================================ PROPS -->
+<section id="props">
+  <div class="eyebrow">Reference</div>
+  <h2>Properties of every method in this half</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Method</th><th>What it guarantees / costs</th><th>Conditions, caveats</th><th>Page</th></tr>
+    <tr><td>Forward chaining engine (Match–Resolve–Execute)</td><td>one rule firing per cycle; stops when CS is empty</td><td>no backtracking (hill climbing); termination depends on the rules (and on refractoriness)</td><td>236</td></tr>
+    <tr><td>interchange rule</td><td>terminates with a sorted array</td><td>number of firings depends on conflict resolution (2 vs 4 in our example)</td><td>229</td></tr>
+    <tr><td>Rule-order strategy</td><td>simple, predictable</td><td>akin to depth-first search; wrong for default rules</td><td>236–237</td></tr>
+    <tr><td>Refractoriness</td><td>an instance fires at most once</td><td>a modified WME makes a new instance</td><td>237</td></tr>
+    <tr><td>Recency</td><td>keeps a line of reasoning going</td><td>compare time tags newest first</td><td>237</td></tr>
+    <tr><td>Specificity</td><td>more specific rule first; default rules</td><td>count attributes in the LHS</td><td>237</td></tr>
+    <tr><td>LEX / MEA</td><td>OPS5's built-in orderings</td><td>MEA: first pattern's recency, ties → LEX</td><td>237</td></tr>
+    <tr><td>Priorities</td><td>programmer override</td><td>applied irrespective of built-in strategies</td><td>238</td></tr>
+    <tr><td>Brute-force match</td><td>complete CS</td><td>M · R · K comparisons every cycle</td><td>241</td></tr>
+    <tr><td>Rete</td><td>same CS, computed incrementally</td><td>extra space for copies of WMEs; net not unique; negative tokens left as exercise</td><td>242–247</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ R&N -->
+<section id="rn">
+  <div class="eyebrow">Conventions</div>
+  <h2>Khemani vs Russell &amp; Norvig (and most slides)</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Topic</th><th>Khemani (this chapter)</th><th>Russell &amp; Norvig / common usage</th></tr>
+    <tr><td>Forward / backward chaining</td><td>chaining = mechanism (match LHS or RHS); reasoning = direction (data-driven or goal-directed); all four combinations possible</td><td>forward chaining and data-driven reasoning are usually treated as one thing, backward chaining as goal-directed inference over definite clauses (R&amp;N 3e §9.3–9.4)</td></tr>
+    <tr><td>Rules</td><td>OPS5 productions over attribute–value WMEs, with actions that also delete and modify</td><td>logical implications (definite clauses) that only add facts; production systems mentioned as the practical form</td></tr>
+    <tr><td>Conflict resolution</td><td>refractoriness, recency, specificity (LEX), MEA, priorities: spelled out</td><td>mentioned briefly for production systems</td></tr>
+    <tr><td>Rete vocabulary</td><td>alpha nodes (one attribute test), beta nodes (joins), tokens <span class="mono">&lt;+WME&gt;</span> / <span class="mono">&lt;–WME&gt;</span> that "reside" at nodes</td><td>alpha and beta <i>memories</i> (Doorenbos's terms), "partial matches" stored at joins; same idea</td></tr>
+    <tr><td>Search view</td><td>Match = MoveGen, Resolve = strategy; the cycle is hill climbing</td><td>forward chaining presented as inference, not explicitly as local search</td></tr>
+  </table></div>
+  <p class="small muted">The R&amp;N column is a general characterisation <span class="chip mine">not from the book</span>; for anything you write in this course, use the book's terms.</p>
+</section>
+
+<!-- ============================================================ ERRATA -->
+<section id="errata">
+  <div class="eyebrow">Checked against the page images</div>
+  <h2>Misprints and doubtful readings in §6.4–§6.7</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Page</th><th>Printed</th><th>Meant</th><th>Confidence</th><th>How verified (on the page)</th></tr>
+    <tr><td>228</td><td class="mono">^ index i … ^ index {j &gt; i} ^ value (M &lt; N)</td><td>OPS5 form <span class="mono">{&lt;j&gt; &gt; &lt;i&gt;} … {&lt;M&gt; &lt; &lt;N&gt;}</span>; variables need angle brackets, tests need braces</td><td>high (notation only)</td><td>250 dpi crop</td></tr>
+    <tr><td>230</td><td class="mono">TRASFER RATE</td><td>TRANSFER RATE</td><td>high</td><td>220 dpi crop</td></tr>
+    <tr><td>233</td><td>WME box repeats the class box <span class="mono">(classname attribute-name-1 … attribute-name-k)</span></td><td><span class="mono">(classname ^attribute-name-1 value-1 … ^attribute-name-m value-m)</span>, m ≤ k, as the next sentence says</td><td>high</td><td>220 dpi crops of both boxes</td></tr>
+    <tr><td>234</td><td>patterns of class <span class="mono">card</span> / <span class="mono">cards</span></td><td><span class="mono">card-rank</span> (the WMEs' class); as written they would match nothing</td><td>high</td><td>200 dpi crop</td></tr>
+    <tr><td>236</td><td>named update-top-card: <span class="mono">(remove <span class="mono">&lt;pc&gt;</span>) (modify <span class="mono">&lt;hc&gt;</span> ^played yes)</span></td><td><span class="mono">(remove <span class="mono">&lt;hc&gt;</span>) (modify <span class="mono">&lt;pc&gt;</span> ^played yes)</span>, to equal the numbered version (remove 3, modify 2)</td><td>high</td><td>220 dpi crops of both versions</td></tr>
+    <tr><td>237</td><td>pass-rule ends <span class="mono">^bidName pass))</span></td><td>one more <span class="mono">)</span> to close <span class="mono">(p</span></td><td>high (cosmetic)</td><td>220 dpi crop</td></tr>
+    <tr><td>246–247, 235</td><td class="mono">(make (class ^block <span class="mono">&lt;x&gt;</span> …))</td><td>OPS5 writes <span class="mono">(make class ^block <span class="mono">&lt;x&gt;</span> …)</span>; extra brackets are notation only</td><td>medium</td><td>220 dpi crop</td></tr>
+    <tr><td>248, Fig 6.22</td><td>"4 13 <span class="mono">&lt;x&gt;</span>=D" at the greenPyramid join</td><td>"8 13 <span class="mono">&lt;x&gt;</span>=D" (WME 4 is C's side; D's tokens are 8 and 13, as labelled at the wand join)</td><td>medium-high</td><td>600 dpi crop; script reproduces (13 8) D waiting there</td></tr>
+    <tr><td>248, Fig 6.22</td><td>name ⋈ top-point labelled "12", "13"</td><td>by the figure's own convention (show unpaired names) only "12"; 13 has paired with 8</td><td>medium</td><td>600 dpi crop; other two name joins show exactly the unpaired names</td></tr>
+    <tr><td>254, Ex 12</td><td>rule list starts mid-rule; "Rule 3" only; <span class="mono">age of <span class="mono">&lt;x&gt;</span> is</span>; tokens 2 and 5 lack a <span class="mono">^</span></td><td>Rules 1 and 2 lost in printing; <span class="mono">^</span> missing before of/is</td><td>high</td><td>200 dpi crop</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ EXERCISES -->
+<section id="ex">
+  <div class="eyebrow">pp. 251–255</div>
+  <h2>Exercises guide: what each one tests, and how to start</h2>
+  <p class="prose">Exercises 1–6 are about And/Or graphs and AO* (§6.1–6.3): they are covered on the <a href="week-09-goal-trees.html#ex">Week 9 page</a>. None of them spans both halves. Exercises 7–16 test this half. All answers below are <b>derived by us</b>; the book gives none.</p>
+  <div class="tablewrap"><table>
+    <tr><th>#</th><th>Tests</th><th>How to start</th></tr>
+    <tr><td>1–6</td><td>And/Or modelling, heuristics, AO* traces on Figs 6.24–6.27</td><td>see the <a href="week-09-goal-trees.html#ex">Week 9 page</a></td></tr>
+    <tr><td>7 (p. 253)</td><td>building a Rete net from rules; node memories; querying instances</td><td>use the recipe in §6.6.6; one object per node with a list of stored tokens</td></tr>
+    <tr><td>8 (p. 253)</td><td>a full forward-chaining engine: (run N), (run), Read/Print/Halt actions, debug display of the CS, two strategies</td><td>Match–Resolve–Execute loop around the Rete of Ex 7</td></tr>
+    <tr><td>9 (p. 253)</td><td>negation as "minimum"</td><td>read the LHS in English</td></tr>
+    <tr><td>10 (pp. 253–254)</td><td>programming with rules: summing, ranking, negation, contexts</td><td>one rule to total, one to rank by "largest unranked"</td></tr>
+    <tr><td>11 (p. 254)</td><td>reading rules; sharing in a Rete net</td><td>list every constant test per pattern, then share common prefixes</td></tr>
+    <tr><td>12 (p. 254)</td><td>token placement and the CS</td><td>work with Rule 3 (the only complete rule)</td></tr>
+    <tr><td>13 (p. 255)</td><td>recursive relation via rules; negation to stop duplicates</td><td>two younger facts chained</td></tr>
+    <tr><td>14–16 (p. 255)</td><td>knowledge engineering: choosing attributes and writing rules</td><td>first list WME classes, then a few rules, then priorities</td></tr>
+  </table></div>
+  <details><summary>Exercises 7 and 8 (p. 253): building a Rete net and a forward-chaining engine — outline of a solution</summary><div class="ans"><p>Data structures: alpha nodes {test, children, memory}, beta nodes {parents, per-parent token lists, children or rule}, a conflict set list, a WM list with a time-tag counter. Add(WME): walk from the root as in the recipe. Remove(WME): walk the same path, delete the WME and every compound token containing it, and drop CS entries that use it. The engine: <span class="mono">run N</span> = repeat N times {if CS empty halt; order CS by the strategy (e.g. LEX and MEA as in §6.6.3, minus refractory instances); fire the top; turn its make/modify/remove into +/− tokens}. The page's stepper code (search the source for <span class="mono">RB.run</span> and <span class="mono">Rete.prototype.add</span>) is a 300-line example of both.</p></div></details>
+  <details><summary>Exercise 9 (p. 253): choosing a right-hand side for a rule with a negated pattern</summary><div class="ans">
+<pre class="code">(p what-does-this-rule-do
+    (inst ^number &lt;n&gt;)
+   -(inst ^number {&lt;m&gt; &lt; &lt;n&gt;})
+  --&gt;
+    (assert ...))                <span class="cm">; the right-hand side the exercise asks for</span></pre>
+    <p class="figcap">The exercise's rule, adapted (layout ours; the negated test written with braces).</p>
+    <p>It matches the <b>smallest</b> number: an inst <span class="mono">&lt;n&gt;</span> such that no inst has a number smaller than <span class="mono">&lt;n&gt;</span>. A natural RHS: <span class="mono">(make minimum ^number <span class="mono">&lt;n&gt;</span>)</span>. A nicer one: <span class="mono">(write <span class="mono">&lt;n&gt;</span>) (remove 1)</span>: it prints the smallest number and deletes it, so next cycle the next smallest matches, and the rule prints all the numbers in increasing order (selection sort by rules). (In the negated pattern <span class="mono">&lt;m&gt;</span> is unused, a "don't care".)</p></div></details>
+  <details><summary>Exercise 10 (pp. 253–254): totalling and ranking students' marks with rules <span class="chip mine">our rules</span></summary><div class="ans">
+<pre class="code">(p total-marks
+   (Total ^name &lt;s&gt; ^totalMarks -1)
+   (Marks ^subject physics   ^student &lt;s&gt; ^scored &lt;p&gt;)
+   (Marks ^subject chemistry ^student &lt;s&gt; ^scored &lt;c&gt;)
+   (Marks ^subject math      ^student &lt;s&gt; ^scored &lt;m&gt;)
+→
+   (modify 1 ^totalMarks (compute &lt;p&gt; + &lt;c&gt; + &lt;m&gt;)))
+
+(p start-ranking
+   (Total ^totalMarks &gt; -1)
+  -(Total ^totalMarks -1)
+  -(ranker)
+→
+   (make ranker ^next 1))
+
+(p rank-best-unranked
+   (ranker ^next &lt;k&gt;)
+   (Total ^name &lt;s&gt; ^rank 0 ^totalMarks &lt;t&gt;)
+  -(Total ^rank 0 ^totalMarks &gt; &lt;t&gt;)
+→
+   (modify 2 ^rank &lt;k&gt;)
+   (modify 1 ^next (compute &lt;k&gt; + 1)))</pre>
+    <p>total-marks fires once per student (its RHS changes totalMarks, so it cannot match again). start-ranking waits until no total is still −1 (negation) and creates a counter once. rank-best-unranked gives the next rank to an unranked student with no unranked student above them; equal totals are ranked arbitrarily (whichever instance conflict resolution picks), as the exercise allows. It stops when no student has rank 0. The book's "attr:" notation is written here in OPS5 form.</p></div></details>
+  <details><summary>Exercise 11 (p. 254): five fare rules in English, and their shared tests</summary><div class="ans">
+    <ul>
+      <li><b>fare-infant</b>: x is a child under 5 travelling with a different person y who is at least 5, to any destination.</li>
+      <li><b>fare-child</b>: x is a child aged 5 to 11, travelling anywhere.</li>
+      <li><b>fare-student</b>: x is a student under 25 travelling to home or school.</li>
+      <li><b>fare-games</b>: x is a sportsman travelling to games.</li>
+      <li><b>fare-arjuna</b>: x is a sportsman with the Arjuna award, travelling anywhere.</li>
+    </ul>
+    <p>Alpha net (share prefixes): class = inst → type = child [R1, R2 share], type = student [R3], type = sportsman [R4, R5 share], and inst with any type for R1's <span class="mono">&lt;y&gt;</span>; class = age → is &lt; 5 [R1], is &gt;= 5 [R1's y and R2 share], is &lt; 12 [R2], is &lt; 25 [R3]; class = traveling → to ∈ {home, school} [R3], to = games [R4], any [R1 with ^with, R2, R5]; class = awardee → award = Arjuna [R5]. Beta: joins on <span class="mono">&lt;x&gt;</span> (person = of = person); R1 also joins on <span class="mono">&lt;y&gt;</span> with the test <span class="mono">&lt;y&gt; &lt;&gt; &lt;x&gt;</span> (an inter-pattern test, so it belongs in a beta node); the join inst-sportsman ⋈ traveling is shared by R4 only if built before the to = games filter, a design choice. Note the book's own remark: the net is not unique.</p></div></details>
+  <details><summary>Exercise 12 (p. 254): where the tokens go, and the conflict set</summary><div class="ans">
+    <p>Only Rule 3 survives in print; in OPS5 form it reads <span class="mono">(p younger-Than (age ^of <span class="mono">&lt;x&gt;</span> ^is <span class="mono">&lt;ageX&gt;</span>) (age ^of <span class="mono">&lt;y&gt;</span> ^is <span class="mono">{&lt;ageY&gt; &gt; &lt;ageX&gt;}</span>) → (make younger ^than <span class="mono">&lt;y&gt;</span> ^is <span class="mono">&lt;x&gt;</span>))</span>. Net: root → class = age → one alpha memory (both patterns have only the class as a constant test, so they share it) → one beta node joining the memory with itself under the test <span class="mono">&lt;ageY&gt; &gt; &lt;ageX&gt;</span>.</p>
+    <p>Tokens 1 (Ramu 17) and 2 (Ramesh 36) reside in the age memory. At the join the pairs (x, y) are tested: (Ramu, Ramesh): 36 &gt; 17 ✓; (Ramesh, Ramu) ✗; (Ramu, Ramu) and (Ramesh, Ramesh) ✗. <b>CS = {(younger-Than 1 2)}</b>, which would make <span class="mono">(younger ^than Ramesh ^is Ramu)</span>. Tokens 3–5 (brother, son) fail the class test at the root in Rule 3's net; in the full exercise they would go to the alpha nodes of the missing Rules 1–2. <span class="chip mine">our guess</span> The surviving fragment makes <span class="mono">(tau ^of <span class="mono">&lt;z&gt;</span> ^is <span class="mono">&lt;y&gt;</span>)</span>: tau is Hindi for father's elder brother, so Rule 2 probably reads "y is the brother of x, y is older than x, z is a son of x". With the given data (Ramesh is Mahesh's brother, Ramu is Mahesh's son) it would need Mahesh's age, which is not given.</p></div></details>
+  <details><summary>Exercise 13 (p. 255): transitivity of "younger"</summary><div class="ans">
+<pre class="code">(p younger-transitive
+   (younger ^than &lt;y&gt; ^is &lt;x&gt;)
+   (younger ^than &lt;z&gt; ^is &lt;y&gt;)
+  -(younger ^than &lt;z&gt; ^is &lt;x&gt;)
+→
+   (make younger ^than &lt;z&gt; ^is &lt;x&gt;))</pre>
+    <p>x is younger than y and y younger than z, so x is younger than z. The negated pattern stops the rule from making the same fact again (refractoriness alone would not, since each new fact makes new instances).</p></div></details>
+  <details><summary>Exercises 14–16 (p. 255): how to approach the design exercises</summary><div class="ans">
+    <p><b>14 (loan):</b> classes such as <span class="mono">(applicant ^name ^salary ^job-type ^years-in-job ^credit-score ^existing-loans ^income-source)</span> and <span class="mono">(loan-request ^name ^amount)</span>. Rules: reject if credit score below a threshold; approve if salary × k ≥ amount and existing loans small; refer to manager otherwise (a low-priority default rule, as in pass-rule).</p>
+    <p><b>15 (tic-tac-toe):</b> one rule per tactic, ordered by priority: win if you have two in a line with the third empty; else block the opponent's two; else take the centre; else a corner; else a side. Use <span class="mono">(priority …)</span> or specificity so that winning beats blocking beats the defaults.</p>
+    <p><b>16 (medical emergency):</b> classes for symptoms and observations; rules whose RHS are advice (immediate first aid) and a high-priority rule "if unconscious or not breathing, call for hospital transfer" that overrides everything. Mark rules that must never be blocked by refractoriness (e.g. re-check every few minutes) and handle them with modify (new time tag).</p></div></details>
+</section>
+
+<!-- ============================================================ WEB -->
+<section id="web">
+  <div class="eyebrow">Further reading</div>
+  <h2>Web resources (each link checked)</h2>
+  <ul class="prose">
+    <li><a href="https://en.wikipedia.org/wiki/Rete_algorithm" target="_blank" rel="noopener">Rete algorithm (Wikipedia)</a>: alpha and beta networks, memories, history (first used in OPS5, then R1).</li>
+    <li><a href="https://en.wikipedia.org/wiki/OPS5" target="_blank" rel="noopener">OPS5 (Wikipedia)</a>: the language of this chapter; forward chaining on Rete.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Xcon" target="_blank" rel="noopener">R1 / XCON (Wikipedia)</a>: the system of §6.5, written in OPS5 for DEC VAX configuration.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Production_system_(computer_science)" target="_blank" rel="noopener">Production system (Wikipedia)</a>: rules, working memory, interpreter, conflict resolution.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Forward_chaining" target="_blank" rel="noopener">Forward chaining (Wikipedia)</a>: a short worked example.</li>
+    <li><a href="https://nptel.ac.in/courses/106106226" target="_blank" rel="noopener">NPTEL course 106106226</a> (Prof. Deepak Khemani, AI: Search Methods for Problem Solving): the course page, with Prof. Khemani's lectures; use its week list to find the lectures on rule-based systems.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ GLOSSARY -->
+<section id="gloss">
+  <div class="eyebrow">Glossary</div>
+  <h2>Terms</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Term</th><th>Meaning (page)</th></tr>
+    <tr><td>production, rule</td><td>LHS → RHS; here Pattern → Action (227–228)</td></tr>
+    <tr><td>forward / backward chaining</td><td>match the LHS / match the RHS (229)</td></tr>
+    <tr><td>forward / backward reasoning</td><td>data-driven / goal-directed (229)</td></tr>
+    <tr><td>pattern-directed inference system</td><td>a data-driven rule system (229, 248)</td></tr>
+    <tr><td>expert system, inference engine, expert system shell</td><td>rules from experts run by a domain-independent engine (230–232)</td></tr>
+    <tr><td>context</td><td>a WME naming the current subtask; first condition of XCON's rules (231)</td></tr>
+    <tr><td>working memory (WM), WME, WME class</td><td>the current data; its elements; their declared types (232)</td></tr>
+    <tr><td>time stamp, time tag, recency number</td><td>a WME's creation sequence number (232, 247)</td></tr>
+    <tr><td>literalize</td><td>OPS5 declaration of a class and its attributes (232)</td></tr>
+    <tr><td>variable, disjunction, conjunction, negated pattern</td><td><span class="mono">&lt;x&gt;</span>, <span class="mono">&lt;&lt; &gt;&gt;</span>, <span class="mono">{ }</span>, <span class="mono">-( )</span> (234)</td></tr>
+    <tr><td>make, modify, remove</td><td>the three RHS actions on WM (235)</td></tr>
+    <tr><td>Match, Resolve, Execute</td><td>the engine's cycle (236)</td></tr>
+    <tr><td>conflict set (CS)</td><td>all rule instances ready to fire, as (rulename t1 … tk) (236)</td></tr>
+    <tr><td>instance, instantiation</td><td>a rule with a particular set of matching WMEs</td></tr>
+    <tr><td>refractoriness, recency, specificity</td><td>OPS5's three ordering criteria (237)</td></tr>
+    <tr><td>LEX, MEA</td><td>the combined strategy; its first-pattern-recency variant (237)</td></tr>
+    <tr><td>default rule</td><td>a general rule that fires only when no more specific one does (237)</td></tr>
+    <tr><td>priority class</td><td>user-defined override of conflict resolution (238)</td></tr>
+    <tr><td>Rete network</td><td>compiled matcher storing partial matches (242)</td></tr>
+    <tr><td>token <span class="mono">&lt;+WME&gt;</span> / <span class="mono">&lt;–WME&gt;</span></td><td>a WM change entering the net (243)</td></tr>
+    <tr><td>alpha node</td><td>tests one attribute; discrimination net; one parent (243–244)</td></tr>
+    <tr><td>beta node, join node</td><td>combines tokens from two (or more) parents on shared variables (244)</td></tr>
+    <tr><td>rule node</td><td>end of the net; creates CS instances (244)</td></tr>
+  </table></div>
+</section>
+
+<footer>
+  Week 10 notes for Khemani, <i>A First Course in Artificial Intelligence</i> (2013), Ch 6 §6.4–§6.7, pp. 227–256. Prose, rule listings and pseudocode in our own words and layout (rules adapted from the book, same semantics); WME data and figure numbers from the book. Traces and both steppers run on one engine, verified by script (Rete conflict set = brute-force conflict set at every step). Companion pages: <a href="week-09-goal-trees.html">Week 9: Goal Trees and AO*</a>, <a href="toolkit.html">Pseudocode Toolkit</a>.
+</footer>
+<a class="backtop" href="#top">↑ top</a>
+</main>
+<footer class="sitefoot"><p>Unofficial study notes for the NPTEL course <i>AI: Search Methods for Problem Solving</i> (Prof. Deepak Khemani) and the textbook Deepak Khemani, <i>A First Course in Artificial Intelligence</i> (McGraw Hill Education, 2013). Not affiliated with NPTEL, IIT Madras or the publisher. Algorithms are presented in our own words; figure, section and page references point to the book so you can read along. Found a mistake? <a href="https://github.com/LeeJSC/ai-search-methods-notes/issues">Open an issue</a>.</p></footer>
+<script>
+/* Mini OPS5 engine + Rete for the Week 10 notes: the same code the verification scripts (test.js) run. */
+var RB = (function () {
+  /* ---------- patterns ----------
+     pattern = {neg:false, cls:'base', tests:[ {attr, kind, ...} ]}
+     kinds: 'eq' {val}, 'var' {v}  (bind or check), 'cmp' {op, val|v}, 'any' {vals}
+  */
+  function cmpOK(op, a, b) {
+    if (a === undefined || b === undefined) return false;
+    switch (op) {
+      case '=': return a === b;
+      case '<>': return a !== b;
+      case '<': return a < b;
+      case '>': return a > b;
+      case '<=': return a <= b;
+      case '>=': return a >= b;
+    }
+    return false;
+  }
+  // try to match one pattern against one wme with bindings b; returns new bindings or null
+  function matchPat(p, w, b) {
+    if (w.cls !== p.cls) return null;
+    var nb = Object.assign({}, b);
+    for (var i = 0; i < p.tests.length; i++) {
+      var t = p.tests[i], v = w.a[t.attr];
+      if (v === undefined) return null;
+      if (t.kind === 'eq') { if (v !== t.val) return null; }
+      else if (t.kind === 'var') {
+        if (nb[t.v] === undefined) nb[t.v] = v; else if (nb[t.v] !== v) return null;
+      } else if (t.kind === 'cmp') {
+        var rhs = (t.v !== undefined) ? nb[t.v] : t.val;
+        if (!cmpOK(t.op, v, rhs)) return null;
+      } else if (t.kind === 'any') { if (t.vals.indexOf(v) < 0) return null; }
+    }
+    return nb;
+  }
+  // all instantiations of a rule: list of {rule, wmes:[wme per positive pattern, null for negated], b}
+  function instances(rule, wm) {
+    var out = [];
+    function rec(k, b, used) {
+      if (k === rule.lhs.length) { out.push({ rule: rule, wmes: used.slice(), b: b }); return; }
+      var p = rule.lhs[k];
+      if (p.neg) {
+        for (var j = 0; j < wm.length; j++) if (matchPat(p, wm[j], b)) return;
+        used.push(null); rec(k + 1, b, used); used.pop(); return;
+      }
+      for (var i = 0; i < wm.length; i++) {
+        var nb = matchPat(p, wm[i], b);
+        if (nb) { used.push(wm[i]); rec(k + 1, nb, used); used.pop(); }
+      }
+    }
+    rec(0, {}, []);
+    return out;
+  }
+  function tags(inst) { return inst.wmes.filter(function (w) { return w; }).map(function (w) { return w.t; }); }
+  function key(inst) { return inst.rule.name + '|' + tags(inst).join(','); }
+  function specificity(rule) { // book p.237: count the attributes in the LHS patterns (all patterns; our choice: negated ones included)
+    var n = 0; rule.lhs.forEach(function (p) { var s = {}; p.tests.forEach(function (t) { s[t.attr] = 1; }); n += Object.keys(s).length; });
+    return n;
+  }
+  function recencyCmp(a, b) { // >0 if a more recent than b (OPS5 LEX: sort tags descending, compare in turn; longer wins)
+    var x = tags(a).slice().sort(function (p, q) { return q - p; }), y = tags(b).slice().sort(function (p, q) { return q - p; });
+    for (var i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] - y[i];
+    return x.length - y.length;
+  }
+  function firstTag(inst) { return inst.wmes[0] ? inst.wmes[0].t : 0; }
+  // order the conflict set: best first. strategy: 'order' | 'lex' | 'mea' | 'spec'
+  function orderCS(cs, strategy, rules) {
+    var idx = function (i) { return rules.indexOf(i.rule); };
+    var c = cs.slice();
+    var lex = function (a, b) {
+      var r = recencyCmp(b, a); if (r) return r;
+      var s = specificity(b.rule) - specificity(a.rule); if (s) return s;
+      return idx(a) - idx(b);
+    };
+    if (strategy === 'order') c.sort(function (a, b) { return idx(a) - idx(b); }); // stable: generation order inside a rule
+    else if (strategy === 'lex') c.sort(lex);
+    else if (strategy === 'mea') c.sort(function (a, b) { var r = firstTag(b) - firstTag(a); return r || lex(a, b); });
+    else if (strategy === 'spec') c.sort(function (a, b) { var s = specificity(b.rule) - specificity(a.rule); return s || lex(a, b); });
+    return c;
+  }
+  function val(x, b) { if (x && typeof x === 'object' && x.fn) return x.fn(b); return (x && typeof x === 'object' && x.v !== undefined) ? b[x.v] : x; }
+  function wmeText(w) {
+    var s = '(' + w.cls; for (var k in w.a) s += ' ^' + k + ' ' + w.a[k]; return s + ')';
+  }
+  // run program. prog = {rules, wm:[{cls,a}]}, opts = {strategy, refractory:true, maxCycles}
+  function run(prog, opts) {
+    var strategy = opts.strategy || 'lex', refr = opts.refractory !== false, maxC = opts.maxCycles || 40;
+    var t = 0, wm = prog.wm.map(function (w) { t++; return { t: t, cls: w.cls, a: Object.assign({}, w.a) }; });
+    var fired = {}, steps = [];
+    for (var cyc = 1; cyc <= maxC; cyc++) {
+      var all = [];
+      prog.rules.forEach(function (r) { all = all.concat(instances(r, wm)); });
+      var cs = refr ? all.filter(function (i) { return !fired[key(i)]; }) : all;
+      var ordered = orderCS(cs, strategy, prog.rules);
+      var step = { cycle: cyc, wm: wm.map(function (w) { return { t: w.t, text: wmeText(w) }; }),
+        cs: ordered.map(function (i) { return { key: key(i), rule: i.rule.name, tags: tags(i), spec: specificity(i.rule), b: i.b }; }),
+        blocked: refr ? all.length - cs.length : 0, chosen: null, changes: [] };
+      if (!ordered.length) { step.halt = 'Conflict set empty: stop.'; steps.push(step); break; }
+      var ch = ordered[0]; step.chosen = key(ch); fired[key(ch)] = true;
+      // execute RHS
+      var acts = ch.rule.rhs, b = ch.b, posW = ch.wmes;
+      acts.forEach(function (a) {
+        if (a.make) {
+          var na = {}; for (var k in a.a) na[k] = val(a.a[k], b);
+          t++; var nw = { t: t, cls: a.make, a: na }; wm.push(nw); step.changes.push('+' + t + ' ' + wmeText(nw));
+        } else if (a.remove) {
+          var w = posW[a.remove - 1]; var ix = wm.indexOf(w);
+          if (ix >= 0) { wm.splice(ix, 1); step.changes.push('−' + w.t + ' ' + wmeText(w)); }
+        } else if (a.modify) {
+          var w2 = posW[a.modify - 1]; var ix2 = wm.indexOf(w2);
+          if (ix2 >= 0) {
+            wm.splice(ix2, 1); step.changes.push('−' + w2.t + ' ' + wmeText(w2));
+            var na2 = Object.assign({}, w2.a); for (var k2 in a.a) na2[k2] = val(a.a[k2], b);
+            t++; var nw2 = { t: t, cls: w2.cls, a: na2 }; wm.push(nw2); posW[a.modify - 1] = nw2;
+            step.changes.push('+' + t + ' ' + wmeText(nw2));
+          }
+        }
+      });
+      steps.push(step);
+      if (cyc === maxC) step.halt = 'Stopped after ' + maxC + ' cycles (would go on).';
+    }
+    return { steps: steps, wm: wm };
+  }
+
+  /* ---------- helpers to write patterns compactly ---------- */
+  function P(cls, tests, neg) { return { cls: cls, tests: tests, neg: !!neg }; }
+  function EQ(attr, val) { return { attr: attr, kind: 'eq', val: val }; }
+  function V(attr, v) { return { attr: attr, kind: 'var', v: v }; }
+  function C(attr, op, val) { return { attr: attr, kind: 'cmp', op: op, val: val }; }
+  function CV(attr, op, v) { return { attr: attr, kind: 'cmp', op: op, v: v }; }
+  function ANY(attr, vals) { return { attr: attr, kind: 'any', vals: vals }; }
+
+  /* ---------- the programs ---------- */
+  var X = { v: 'x' };
+  var BLOCKS = {
+    name: 'blocks',
+    rules: [
+      { name: 'greenPyramid-rule', lhs: [P('block', [V('name', 'x')]), P('base', [V('block', 'x'), EQ('shape', 'square'), C('area', '>', 1)]),
+        P('side', [V('block', 'x'), C('angle', '<', 90), EQ('surface', 'plane'), EQ('colour', 'green')]), P('top', [V('block', 'x'), EQ('surface', 'point')])],
+        rhs: [{ make: 'class', a: { block: X, type: 'greenPyramid' } }] },
+      { name: 'cylinder-rule', lhs: [P('block', [V('name', 'x')]), P('base', [V('block', 'x'), EQ('shape', 'circle'), C('area', '>', 1)]),
+        P('side', [V('block', 'x'), EQ('angle', 90), EQ('surface', 'curved')]), P('top', [V('block', 'x'), EQ('surface', 'flat')])],
+        rhs: [{ make: 'class', a: { block: X, type: 'cylinder' } }] },
+      { name: 'wand-rule', lhs: [P('block', [V('name', 'x')]), P('base', [V('block', 'x'), EQ('shape', 'circle'), EQ('area', 1)]),
+        P('side', [V('block', 'x'), C('angle', '<', 90), EQ('surface', 'curved'), EQ('colour', 'black')]), P('top', [V('block', 'x'), EQ('surface', 'point')])],
+        rhs: [{ make: 'class', a: { block: X, type: 'wand' } }] },
+      { name: 'dome-rule', lhs: [P('block', [V('name', 'x')]), P('base', [V('block', 'x'), EQ('shape', 'circle'), C('area', '>', 1)]),
+        P('side', [V('block', 'x'), EQ('angle', 90), EQ('surface', 'curved')]), P('top', [V('block', 'x'), EQ('surface', 'spherical')])],
+        rhs: [{ make: 'class', a: { block: X, type: 'dome' } }] }
+    ],
+    wm: [
+      { cls: 'base', a: { block: 'A', shape: 'square', area: 20 } },
+      { cls: 'base', a: { block: 'B', shape: 'circle', area: 20 } },
+      { cls: 'base', a: { block: 'C', shape: 'circle', area: 1 } },
+      { cls: 'side', a: { block: 'C', angle: 85, surface: 'curved', colour: 'black' } },
+      { cls: 'side', a: { block: 'A', angle: 45, surface: 'plane', colour: 'green' } },
+      { cls: 'top', a: { block: 'A', surface: 'point' } },
+      { cls: 'top', a: { block: 'C', surface: 'point' } },
+      { cls: 'top', a: { block: 'D', surface: 'point' } },
+      { cls: 'side', a: { block: 'B', angle: 90, surface: 'curved' } },
+      { cls: 'top', a: { block: 'B', surface: 'flat' } },
+      { cls: 'block', a: { name: 'A' } },
+      { cls: 'block', a: { name: 'B' } },
+      { cls: 'block', a: { name: 'D' } }
+    ]
+  };
+  var SORT = {
+    name: 'sort',
+    rules: [{ name: 'interchange', lhs: [P('array', [V('index', 'i'), V('value', 'N')]), P('array', [CV('index', '>', 'i'), { attr: 'index', kind: 'var', v: 'j' }, CV('value', '<', 'N'), { attr: 'value', kind: 'var', v: 'M' }])],
+      rhs: [{ modify: 1, a: { value: { v: 'M' } } }, { modify: 2, a: { value: { v: 'N' } } }] }],
+    wm: [3, 4, 1, 2].map(function (v, i) { return { cls: 'array', a: { index: i + 1, value: v } }; })
+  };
+  var BID = {
+    name: 'bid',
+    rules: [
+      { name: 'pass-rule', lhs: [P('turn-to-bid', [V('player', 'x')])], rhs: [{ make: 'bid', a: { player: X, bidName: 'pass' } }] },
+      { name: '1N-opening', lhs: [P('turn-to-bid', [V('player', 'x')]), P('hand', [V('player', 'x'), ANY('points', [15, 16, 17]), EQ('shape', 'balanced')]), P('bid', [], true)],
+        rhs: [{ make: 'bid', a: { player: X, round: 1, type: 'opening', bidName: 'notrump', denomination: 1 } }] }
+    ],
+    wm: [{ cls: 'turn-to-bid', a: { player: 'south' } }, { cls: 'hand', a: { player: 'south', points: 16, shape: 'balanced' } }]
+  };
+  var TOP = {
+    name: 'top',
+    rules: [{ name: 'top-card', lhs: [P('card-rank', [V('suit', 's'), EQ('player', 'south'), V('rank', 'r'), V('card', 'c'), EQ('played', 'no')]),
+      P('card-rank', [V('suit', 's'), EQ('player', 'south'), CV('rank', '<', 'r'), EQ('played', 'no')], true)],
+      rhs: [{ make: 'highest-card', a: { player: 'south', suit: { v: 's' }, card: { v: 'c' }, rank: { v: 'r' } } }] }],
+    wm: [
+      ['spades', 'south', 8, '7'], ['spades', 'south', 2, 'k'], ['hearts', 'south', 12, '3'], ['hearts', 'south', 1, 'a'],
+      ['diamonds', 'south', 3, 'q'], ['clubs', 'south', 13, '2'], ['clubs', 'south', 6, '9'], ['spades', 'north', 1, 'a']
+    ].map(function (r) { return { cls: 'card-rank', a: { suit: r[0], player: r[1], rank: r[2], card: r[3], played: 'no' } }; })
+  };
+
+  /* ---------- Rete for the blocks example, topology of Fig 6.22 ---------- */
+  // alpha tree: node {id, label, test(w) , kids:[...], mem:true if it stores WMEs (the block=<x>/name=<x> leaves)}
+  function A(id, label, test, kids, mem) { return { id: id, label: label, test: test, kids: kids || [], mem: mem }; }
+  function at(attr, op, v) { return function (w) { var x = w.a[attr]; return x !== undefined && cmpOK(op, x, v); }; }
+  function has(attr) { return function (w) { return w.a[attr] !== undefined; }; }
+  function cls(c) { return function (w) { return w.cls === c; }; }
+  function makeAlpha() {
+    return A('root', 'token in', null, [
+      A('c-base', 'class = base', cls('base'), [
+        A('b-ar>1', 'area > 1', at('area', '>', 1), [
+          A('b-sq', 'shape = square', at('shape', '=', 'square'), [A('aBsq', 'block = <x>', has('block'), [], true)]),
+          A('b-ci', 'shape = circle', at('shape', '=', 'circle'), [A('aBci', 'block = <x>', has('block'), [], true)])]),
+        A('b-ar=1', 'area = 1', at('area', '=', 1), [
+          A('b-ci1', 'shape = circle', at('shape', '=', 'circle'), [A('aBci1', 'block = <x>', has('block'), [], true)])])]),
+      A('c-side', 'class = side', cls('side'), [
+        A('s-an<90', 'angle < 90', at('angle', '<', 90), [
+          A('s-cu', 'surface = curved', at('surface', '=', 'curved'), [A('s-bl', 'colour = black', at('colour', '=', 'black'), [A('aScb', 'block = <x>', has('block'), [], true)])]),
+          A('s-pl', 'surface = plane', at('surface', '=', 'plane'), [A('s-gr', 'colour = green', at('colour', '=', 'green'), [A('aSpg', 'block = <x>', has('block'), [], true)])])]),
+        A('s-an=90', 'angle = 90', at('angle', '=', 90), [
+          A('s-cu90', 'surface = curved', at('surface', '=', 'curved'), [A('aS90', 'block = <x>', has('block'), [], true)])])]),
+      A('c-block', 'class = block', cls('block'), [A('aN', 'name = <x>', has('name'), [], true)]),
+      A('c-top', 'class = top', cls('top'), [
+        A('t-pt', 'surface = point', at('surface', '=', 'point'), [A('aTp', 'block = <x>', has('block'), [], true)]),
+        A('t-sp', 'surface = spherical', at('surface', '=', 'spherical'), [A('aTs', 'block = <x>', has('block'), [], true)]),
+        A('t-fl', 'surface = flat', at('surface', '=', 'flat'), [A('aTf', 'block = <x>', has('block'), [], true)])])
+    ]);
+  }
+  // beta nodes: parents in order; children; rule (if it feeds a rule node). order = order of the rule's patterns for CS display
+  var BETA = [
+    { id: 'J1', label: 'name ⋈ top-point', parents: ['aN', 'aTp'] },
+    { id: 'J2', label: 'name ⋈ top-spherical', parents: ['aN', 'aTs'] },
+    { id: 'J3', label: 'name ⋈ top-flat', parents: ['aN', 'aTf'] },
+    { id: 'J4', label: 'base(area 1, circle) ⋈ side(curved, black)', parents: ['aBci1', 'aScb'] },
+    { id: 'J5', label: 'base(area>1, circle) ⋈ side(90, curved)', parents: ['aBci', 'aS90'] },
+    { id: 'GP', label: 'greenPyramid join', parents: ['J1', 'aBsq', 'aSpg'], rule: 'greenPyramid-rule' },
+    { id: 'W', label: 'wand join', parents: ['J4', 'J1'], rule: 'wand-rule' },
+    { id: 'DM', label: 'dome join', parents: ['J5', 'J2'], rule: 'dome-rule' },
+    { id: 'CY', label: 'cylinder join', parents: ['J5', 'J3'], rule: 'cylinder-rule' }
+  ];
+  var CLS_ORDER = { block: 0, base: 1, side: 2, top: 3 }; // pattern order in every blocks rule
+  function xOf(w) { return w.cls === 'block' ? w.a.name : w.a.block; }
+  function Rete() {
+    this.alpha = makeAlpha(); this.amem = {}; this.bmem = {}; this.cs = []; this.wm = []; this.t = 0;
+    var self = this;
+    (function walk(n) { if (n.mem) self.amem[n.id] = []; n.kids.forEach(walk); })(this.alpha);
+    BETA.forEach(function (b) { self.bmem[b.id] = { inputs: b.parents.map(function () { return []; }), out: [] }; });
+  }
+  // a token = {x, ws:[wme...]}
+  Rete.prototype.childrenOf = function (id) { return BETA.filter(function (b) { return b.parents.indexOf(id) >= 0; }); };
+  Rete.prototype.add = function (w) {
+    // w: {cls,a} or with t. returns log
+    if (w.t === undefined) { this.t++; w = { t: this.t, cls: w.cls, a: w.a }; } else this.t = Math.max(this.t, w.t);
+    this.wm.push(w);
+    var log = { sign: '+', wme: w, tests: 0, path: [], stoppedAt: null, alphaMem: null, beta: [], csAdd: [], csDel: [] };
+    var self = this;
+    // discrimination: at each node try every child test
+    var node = this.alpha;
+    while (true) {
+      var passed = null;
+      for (var i = 0; i < node.kids.length; i++) {
+        var k = node.kids[i]; log.tests++;           // every child's test is tried
+        if (k.test(w) && !passed) passed = k;        // in this net at most one child passes
+      }
+      if (!passed) { log.stoppedAt = node.label; break; }
+      log.path.push(passed.label); node = passed;
+      if (node.mem) { log.alphaMem = node.id; break; }
+    }
+    if (!log.alphaMem) return log;
+    this.amem[log.alphaMem].push(w);
+    this.push(log.alphaMem, { x: xOf(w), ws: [w] }, log);
+    return log;
+  };
+  Rete.prototype.push = function (fromId, tok, log) {
+    var self = this;
+    this.childrenOf(fromId).forEach(function (b) {
+      var m = self.bmem[b.id], pi = b.parents.indexOf(fromId);
+      m.inputs[pi].push(tok);
+      // combine with tokens on the other inputs having the same x
+      var combos = [[tok]];
+      for (var j = 0; j < b.parents.length; j++) {
+        if (j === pi) continue;
+        var nc = [];
+        combos.forEach(function (c) {
+          m.inputs[j].forEach(function (o) { if (o.x === tok.x) nc.push(c.concat([o])); });
+        });
+        combos = nc;
+      }
+      if (!combos.length) { log.beta.push({ node: b.id, label: b.label, waits: tok.ws.map(function (w) { return w.t; }), x: tok.x }); }
+      combos.forEach(function (c) {
+        var ws = []; c.forEach(function (tk) { ws = ws.concat(tk.ws); });
+        var nt = { x: tok.x, ws: ws };
+        m.out.push(nt);
+        log.beta.push({ node: b.id, label: b.label, joined: ws.map(function (w) { return w.t; }), x: tok.x });
+        if (b.rule) {
+          var ord = ws.slice().sort(function (p, q) { return CLS_ORDER[p.cls] - CLS_ORDER[q.cls]; });
+          var e = { rule: b.rule, x: tok.x, tags: ord.map(function (w) { return w.t; }) };
+          self.cs.push(e); log.csAdd.push(e);
+        } else self.push(b.id, nt, log);
+      });
+    });
+  };
+  Rete.prototype.remove = function (tag) {
+    var w = null, self = this;
+    this.wm = this.wm.filter(function (x) { if (x.t === tag) { w = x; return false; } return true; });
+    var log = { sign: '−', wme: w, tests: 0, path: [], beta: [], csAdd: [], csDel: [], dropped: [] };
+    if (!w) return log;
+    // the token follows the same path (same tests)
+    var node = this.alpha;
+    while (true) {
+      var passed = null;
+      for (var i = 0; i < node.kids.length; i++) { var k = node.kids[i]; log.tests++; if (k.test(w) && !passed) passed = k; }
+      if (!passed) break;
+      log.path.push(passed.label); node = passed; if (node.mem) break;
+    }
+    var hasW = function (tk) { return tk.ws.indexOf(w) >= 0; };
+    if (node.mem) this.amem[node.id] = this.amem[node.id].filter(function (x) { return x !== w; });
+    BETA.forEach(function (b) {
+      var m = self.bmem[b.id];
+      m.inputs = m.inputs.map(function (inp) {
+        var keep = inp.filter(function (tk) { return !hasW(tk); });
+        if (keep.length < inp.length) log.dropped.push(b.id);
+        return keep;
+      });
+      m.out = m.out.filter(function (tk) { return !hasW(tk); });
+    });
+    this.cs = this.cs.filter(function (e) { if (e.tags.indexOf(tag) >= 0) { log.csDel.push(e); return false; } return true; });
+    return log;
+  };
+
+  return { run: run, instances: instances, specificity: specificity, orderCS: orderCS, wmeText: wmeText, key: key, tags: tags,
+    programs: { blocks: BLOCKS, sort: SORT, bid: BID, top: TOP }, Rete: Rete, BETA: BETA };
+})();
+if (typeof module !== 'undefined') module.exports = RB;
+
+/* ---------- UI for the two steppers (engine above is shared with test.js) ---------- */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* ===== forward-chaining stepper ===== */
+  var RULETEXT = {
+    blocks: 'greenPyramid-rule: name, base square area>1, side angle<90 plane green, top point\ncylinder-rule:     name, base circle area>1, side angle 90 curved, top flat\nwand-rule:         name, base circle area 1, side angle<90 curved black, top point\ndome-rule:         name, base circle area>1, side angle 90 curved, top spherical\nRHS of each: (make class ^block <x> ^type ...)',
+    sort: "; sort an array stored as one WME per cell\n(p interchange\n    (array ^index <i> ^value <N>)                     ; some cell i holds N ...\n    (array ^index {<j> > <i>} ^value {<M> < <N>})     ; ... and a later cell j holds a smaller M\n  -->\n    (modify 1 ^value <M>)                             ; cell i takes the smaller value\n    (modify 2 ^value <N>))                            ; cell j takes the larger one",
+    bid: "; the default: whoever is to bid, passes\n(p pass-rule\n    (turn-to-bid ^player <x>)\n  -->\n    (make bid ^player <x> ^bidName pass))\n\n; open 1 no-trump: 15 to 17 points, balanced hand, and nobody has bid yet\n(p 1N-opening\n    (turn-to-bid ^player <x>)\n    (hand ^player <x> ^points << 15 16 17 >> ^shape balanced)\n   -(bid)\n  -->\n    (make bid ^player <x> ^round 1 ^type opening ^bidName notrump ^denomination 1))",
+    top: "; record south's highest unplayed card in each suit\n(p top-card\n    (card-rank ^suit <s> ^player south ^rank <r> ^card <c> ^played no)    ; a candidate card ...\n   -(card-rank ^suit <s> ^player south ^rank < <r> ^played no)            ; ... with no higher one left\n  -->\n    (make highest-card ^player south ^suit <s> ^card <c> ^rank <r>))"
+  };
+  var fc = { res: null, i: 0, frames: [] };
+  function why(step, strat) {
+    var cs = step.cs; if (!cs.length) return '';
+    var a = cs[0], b = cs[1];
+    var nm = { lex: 'LEX', mea: 'MEA', order: 'Rule order', spec: 'Specificity first' }[strat];
+    if (!b) return nm + ': only one instance, so it fires.';
+    var da = a.tags.slice().sort(function (p, q) { return q - p; }), db = b.tags.slice().sort(function (p, q) { return q - p; });
+    var s = nm + ': ' + a.rule + ' (' + a.tags.join(' ') + ') beats ' + b.rule + ' (' + b.tags.join(' ') + ')';
+    if (strat === 'order') return s + ' because it comes first in rule order / was found first.';
+    if (strat === 'mea' && a.tags[0] !== b.tags[0]) return s + ': first-pattern time tag ' + a.tags[0] + ' > ' + b.tags[0] + '.';
+    if (strat === 'spec' && a.spec !== b.spec) return s + ': ' + a.spec + ' attributes in its LHS > ' + b.spec + '.';
+    for (var k = 0; k < Math.min(da.length, db.length); k++) if (da[k] !== db[k]) return s + ': recency, tags newest first (' + da.join(' ') + ') vs (' + db.join(' ') + '), ' + da[k] + ' > ' + db[k] + '.';
+    if (da.length !== db.length) return s + ': recency, equal prefix, the longer list wins.';
+    if (a.spec !== b.spec) return s + ': equal recency; specificity ' + a.spec + ' > ' + b.spec + '.';
+    return s + ': a tie broken by rule order.';
+  }
+  function fcBuild() {
+    var prog = $('fc-prog').value, st = $('fc-strat').value, refr = $('fc-refr').checked;
+    fc.res = RB.run(RB.programs[prog], { strategy: st, refractory: refr, maxCycles: 12 });
+    fc.frames = [];
+    fc.res.steps.forEach(function (s, ix) {
+      var prevWm = ix > 0 ? fc.res.steps[ix - 1] : null;
+      fc.frames.push({ s: s, ph: 0 });
+      if (s.chosen) { fc.frames.push({ s: s, ph: 1 }); fc.frames.push({ s: s, ph: 2, next: fc.res.steps[ix + 1] }); }
+    });
+    fc.i = 0; $('fc-rules').textContent = RULETEXT[prog]; fcShow();
+  }
+  function fcShow() {
+    var f = fc.frames[fc.i], s = f.s, st = $('fc-strat').value;
+    var ph = $('fc-phase').children; for (var k = 0; k < 3; k++) ph[k].className = k === f.ph ? 'on' : '';
+    $('fc-info').textContent = 'cycle ' + s.cycle + ' · frame ' + (fc.i + 1) + ' / ' + fc.frames.length;
+    var chosenTags = [];
+    var h = '<tr><th>#</th><th>Instance</th><th>Time tags</th><th>Bindings</th><th class="num">Spec.</th></tr>';
+    s.cs.forEach(function (c, j) {
+      var pick = f.ph >= 1 && c.key === s.chosen; if (pick) chosenTags = c.tags;
+      var b = Object.keys(c.b).map(function (k) { return k + '=' + c.b[k]; }).join(' ');
+      h += '<tr class="' + (pick ? 'pick' : '') + '"><td class="num">' + (j + 1) + '</td><td class="mono">' + esc(c.rule) + '</td><td class="mono">' + c.tags.join(' ') + '</td><td class="mono">' + esc(b) + '</td><td class="num">' + c.spec + '</td></tr>';
+    });
+    if (!s.cs.length) h += '<tr><td colspan="5">empty</td></tr>';
+    $('fc-cs').innerHTML = h;
+    var w = '';
+    if (f.ph === 0) w = 'Match: ' + s.cs.length + ' instance(s) in the conflict set' + (s.blocked ? ' (' + s.blocked + ' more blocked by refractoriness: already fired on the same WMEs)' : '') + '. ' + (s.halt || 'Press Next to resolve.');
+    else if (f.ph === 1) w = 'Resolve. ' + why(s, st);
+    else w = 'Execute ' + s.chosen.split('|')[0] + ': ' + s.changes.join('; ') + (s.halt ? ' ' + s.halt : '');
+    $('fc-why').textContent = w;
+    // working memory
+    var wm = f.ph === 2 && f.next ? f.next.wm : s.wm, added = {}, gone = {};
+    if (f.ph === 2) s.changes.forEach(function (c) { var t = parseInt(c.slice(1), 10); if (c[0] === '+') added[t] = 1; else gone[t] = c.slice(c.indexOf(' ') + 1); });
+    var out = '';
+    wm.forEach(function (x) { var cl = added[x.t] ? 'new' : (f.ph === 1 && chosenTags.indexOf(x.t) >= 0 ? 'used' : ''); out += '<li class="' + cl + '"><span class="tt">' + x.t + '</span>' + esc(x.text) + '</li>'; });
+    if (f.ph === 2 && !f.next) { /* last cycle: wm after execute = final */ }
+    Object.keys(gone).forEach(function (t) { out += '<li class="gone"><span class="tt">' + t + '</span>' + esc(gone[t]) + '</li>'; });
+    $('fc-wm').innerHTML = out;
+    $('fc-prev').disabled = fc.i === 0; $('fc-next').disabled = fc.i === fc.frames.length - 1;
+  }
+  ['fc-prog', 'fc-strat', 'fc-refr'].forEach(function (id) { $(id).addEventListener('change', fcBuild); });
+  $('fc-next').addEventListener('click', function () { if (fc.i < fc.frames.length - 1) { fc.i++; fcShow(); } });
+  $('fc-prev').addEventListener('click', function () { if (fc.i > 0) { fc.i--; fcShow(); } });
+  $('fc-reset').addEventListener('click', function () { fc.i = 0; fcShow(); });
+  fcBuild();
+
+  /* ===== Rete stepper ===== */
+  var POS = { root: [620, 22], 'c-base': [170, 80], 'b-ar>1': [115, 135], 'b-ar=1': [280, 135], 'b-sq': [60, 190], 'b-ci': [170, 190], 'b-ci1': [280, 190],
+    aBsq: [60, 245], aBci: [170, 245], aBci1: [280, 245], 'c-side': [500, 80], 's-an<90': [445, 135], 's-an=90': [610, 135], 's-cu': [390, 190], 's-pl': [500, 190],
+    's-cu90': [610, 190], 's-bl': [390, 245], 's-gr': [500, 245], aS90: [610, 245], aScb: [390, 300], aSpg: [500, 300], 'c-block': [740, 80], aN: [740, 135],
+    'c-top': [970, 80], 't-pt': [860, 135], 't-sp': [970, 135], 't-fl': [1080, 135], aTp: [860, 190], aTs: [970, 190], aTf: [1080, 190],
+    J1: [830, 300], J2: [950, 300], J3: [1070, 300], J4: [340, 380], J5: [600, 380], GP: [130, 460], W: [430, 460], DM: [760, 460], CY: [1000, 460] };
+  var RULELBL = { GP: 'greenPyramid rule', W: 'wand rule', DM: 'dome rule', CY: 'cylinder rule' };
+  var EXTRA = [{ add: { cls: 'block', a: { name: 'C' } }, note: 'our step: add (block ^name C)' }, { remove: 10, note: 'our step: remove WME 10' },
+    { add: { cls: 'class', a: { block: 'A', type: 'greenPyramid' } }, note: 'our step: the WME that firing greenPyramid-rule makes' }];
+  var STEPS = RB.programs.blocks.wm.map(function (w) { return { add: w }; }).concat(EXTRA);
+  var rt = { i: 0 };
+  function alphaList(n, out, parent) { out.push({ n: n, parent: parent }); n.kids.forEach(function (k) { alphaList(k, out, n); }); return out; }
+  function replay(k) { // state after k steps
+    var R = new RB.Rete(), log = null, tests = 0, brute = 0;
+    for (var j = 0; j < k; j++) {
+      var s = STEPS[j];
+      log = s.add ? R.add({ cls: s.add.cls, a: s.add.a }) : R.remove(s.remove);
+      tests += log.tests;
+    }
+    return { R: R, log: log, tests: tests };
+  }
+  function rtShow() {
+    var st = replay(rt.i), R = st.R, L = st.log;
+    var nodes = alphaList(R.alpha, [], null);
+    var pathSet = {}, stopId = null;
+    if (L) {
+      var cur = R.alpha; L.path.forEach(function (lbl) { cur = cur.kids.filter(function (k) { return k.label === lbl && k.test(L.wme); })[0]; if (cur) pathSet[cur.id] = 1; });
+      if (L.sign === '+' && !L.alphaMem) stopId = cur ? cur.id : 'root';
+    }
+    var joinSet = {}, waitSet = {}, dropSet = {};
+    if (L) { L.beta.forEach(function (e) { if (e.joined) joinSet[e.node] = 1; else waitSet[e.node] = 1; }); (L.dropped || []).forEach(function (d) { dropSet[d] = 1; }); }
+    var svg = '<svg viewBox="0 0 1140 540" role="img" aria-label="Rete network of Fig 6.22 with the current token highlighted">';
+    // edges
+    nodes.forEach(function (o) { if (!o.parent) return; var a = POS[o.parent.id], b = POS[o.n.id];
+      svg += '<line class="edge' + (pathSet[o.n.id] ? ' hot' : '') + '" x1="' + a[0] + '" y1="' + (a[1] + 13) + '" x2="' + b[0] + '" y2="' + (b[1] - 13) + '"/>'; });
+    RB.BETA.forEach(function (b) { b.parents.forEach(function (p) { var a = POS[p], c = POS[b.id];
+      svg += '<line class="edge" x1="' + a[0] + '" y1="' + (a[1] + (p[0] === 'J' ? 15 : 13)) + '" x2="' + c[0] + '" y2="' + (c[1] - 15) + '"/>'; });
+      if (b.rule) { var c2 = POS[b.id]; svg += '<line class="edge" x1="' + c2[0] + '" y1="' + (c2[1] + 15) + '" x2="' + c2[0] + '" y2="' + (c2[1] + 40) + '"/>'; } });
+    // alpha nodes
+    nodes.forEach(function (o) { var p = POS[o.n.id], cls = 'anode' + (o.n.mem ? ' mem' : '') + (pathSet[o.n.id] ? ' path' : '') + (stopId === o.n.id ? ' stop' : '');
+      svg += '<g class="' + cls + '"><rect x="' + (p[0] - 52) + '" y="' + (p[1] - 13) + '" width="104" height="26" rx="4"/><text x="' + p[0] + '" y="' + (p[1] + 4) + '" font-size="10.5" text-anchor="middle" fill="var(--fg)">' + esc(o.n.label) + '</text></g>';
+      if (o.n.mem && R.amem[o.n.id].length) { var t = R.amem[o.n.id].map(function (w) { return w.t; }).join(' ');
+        svg += '<rect class="badgebg" x="' + (p[0] - 50) + '" y="' + (p[1] + 14) + '" width="' + (t.length * 6.4 + 8) + '" height="14" rx="3"/><text class="badge" x="' + (p[0] - 46) + '" y="' + (p[1] + 25) + '">' + t + '</text>'; } });
+    // beta nodes
+    RB.BETA.forEach(function (b) { var p = POS[b.id], m = R.bmem[b.id];
+      var cls = 'bnode' + (joinSet[b.id] ? ' join' : waitSet[b.id] ? ' wait' : '') + (dropSet[b.id] ? ' drop' : '');
+      svg += '<g class="' + cls + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="15"/><text x="' + p[0] + '" y="' + (p[1] + 4) + '" font-size="9.5" text-anchor="middle" fill="var(--fg)">' + b.id + '</text></g>';
+      var held = m.inputs.map(function (inp) { return inp.map(function (tk) { return tk.ws.map(function (w) { return w.t; }).join('.'); }).join(','); }).filter(function (x) { return x; }).join(' | ');
+      if (held) svg += '<rect class="badgebg" x="' + (p[0] + 18) + '" y="' + (p[1] - 7) + '" width="' + (held.length * 6.1 + 8) + '" height="14" rx="3"/><text class="badge" x="' + (p[0] + 22) + '" y="' + (p[1] + 4) + '">' + esc(held) + '</text>';
+      if (b.rule) { var inCS = R.cs.some(function (e) { return e.rule === b.rule; });
+        svg += '<text class="rulelbl' + (inCS ? ' incs' : '') + '" x="' + p[0] + '" y="' + (p[1] + 54) + '" text-anchor="middle">' + RULELBL[b.id] + (inCS ? ' ✓ CS' : '') + '</text>'; } });
+    svg += '</svg>';
+    $('rt-svg').innerHTML = svg;
+    // text
+    var step = STEPS[rt.i - 1];
+    $('rt-info').textContent = 'step ' + rt.i + ' / ' + STEPS.length;
+    if (!L) $('rt-why').textContent = 'The compiled network, empty. Press Next to drop WME 1 in at "token in". Badges by memory nodes list the time tags stored there; badges by joins list tokens held at each input (a | b = left input | right input).';
+    else if (L.sign === '+') $('rt-why').textContent = '<+' + L.wme.t + ' ' + RB.wmeText(L.wme) + '> ' + (step.note ? '(' + step.note + ') ' : '') + '· ' + L.tests + ' alpha tests · path: token in › ' + (L.path.join(' › ') || '(none)') + (L.alphaMem ? ' · stored in that memory.' : ' · fails every child test: it stays at "' + L.stoppedAt + '" and can match no rule.');
+    else $('rt-why').textContent = '<–' + L.wme.t + ' ' + RB.wmeText(L.wme) + '> (' + step.note + ') · ' + L.tests + ' alpha tests along the same path · deletes the WME from its memory and every stored token containing it.';
+    var ev = '';
+    if (L) {
+      L.beta.forEach(function (e) { ev += '<li class="' + (e.joined ? 'pick' : '') + '">' + e.node + ' (' + esc(e.label) + '): ' + (e.joined ? 'pairs → (' + e.joined.join(' ') + ') x=' + e.x : 'stores (' + e.waits.join(' ') + ') x=' + e.x + ', no partner yet') + '</li>'; });
+      (L.dropped || []).forEach(function (d) { ev += '<li class="upd">' + d + ': stored tokens containing ' + L.wme.t + ' deleted</li>'; });
+      L.csAdd.forEach(function (e) { ev += '<li class="done">CS + (' + e.rule + ' ' + e.tags.join(' ') + ') x=' + e.x + '</li>'; });
+      L.csDel.forEach(function (e) { ev += '<li class="done">CS − (' + e.rule + ' ' + e.tags.join(' ') + ') x=' + e.x + '</li>'; });
+    }
+    $('rt-events').innerHTML = ev || '<li>none</li>';
+    $('rt-cs').innerHTML = R.cs.length ? R.cs.map(function (e) { return '<li class="done">(' + e.rule + ' ' + e.tags.join(' ') + ') x=' + e.x + '</li>'; }).join('') : '<li>empty</li>';
+    var M = R.wm.length; $('rt-count').textContent = 'Rete alpha tests so far: ' + st.tests + ' · brute force for one Match over the current WM: M·R·K = ' + M + '·4·4 = ' + (M * 16);
+    $('rt-prev').disabled = rt.i === 0; $('rt-next').disabled = rt.i === STEPS.length;
+  }
+  $('rt-next').addEventListener('click', function () { if (rt.i < STEPS.length) { rt.i++; rtShow(); } });
+  $('rt-prev').addEventListener('click', function () { if (rt.i > 0) { rt.i--; rtShow(); } });
+  $('rt-reset').addEventListener('click', function () { rt.i = 0; rtShow(); });
+  rtShow();
+})();
+</script>
+</body>
+</html>
