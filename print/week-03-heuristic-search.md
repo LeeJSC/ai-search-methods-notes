@@ -260,6 +260,47 @@ Traps: HC is not complete even on finite spaces; constant ≠ one node; linear i
 
 **Box 3.1 SAT.** `F = ((a ∨ ¬e) ∧ (e ∨ ¬c)) ⊃ (¬c ∨ ¬d)`, satisfied by {a=T, c=T, d=F, e=F}; CNF = `(¬a ∨ ¬c ∨ ¬d ∨ ¬e)` (verified over 16 assignments **[ours]**). NP-complete (Cook 1971); 2^100 ≈ 10^30; ~3×10^14 centuries at 10^6/s. 3-SAT NP-complete, 2-SAT polynomial. Believed: no NP-complete problem has better than exponential worst-case time. k-SAT complexity is measured in formula size (at most polynomial in the number of variables).
 
+### Logic primer: Boolean operators behind Box 3.1
+
+| Symbol | Name | Read as | True when |
+|---|---|---|---|
+| `¬x` | NOT | "not x" | x is false |
+| `x ∧ y` | AND | "x and y" | both true |
+| `x ∨ y` | OR (inclusive) | "x or y" | at least one true |
+| `x ⊃ y` | IMPLIES (→, ⇒) | "if x then y" | every case except x=1, y=0 |
+
+| x | y | ¬x | x∧y | x∨y | x⊃y |
+|---|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 0 | 1 |
+| 0 | 1 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | **0** |
+| 1 | 1 | 0 | 1 | 1 | 1 |
+
+- **⊃ as a promise:** "if it rains, I bring an umbrella" is broken only by rain without an umbrella. So **x ⊃ y ≡ ¬x ∨ y**.
+- **Binding order:** ¬, then ∧, then ∨, then ⊃.
+- **Rules:**
+  - ¬(x∧y) ≡ ¬x∨¬y and ¬(x∨y) ≡ ¬x∧¬y (De Morgan: move the NOT inside and flip the operator).
+  - ¬¬x ≡ x.
+  - x∨(y∧z) ≡ (x∨y)∧(x∨z).
+  - x∨¬x ≡ 1.
+- **Reading F:** "if (a or ¬e) and (e or ¬c), then (¬c or ¬d)". The part before ⊃ is the premise; the part after is the conclusion.
+- **Route 1, where F fails:** the premise must be 1 and the conclusion 0. Conclusion 0 needs c=d=1. Then e∨¬c needs e=1, and a∨¬e needs a=1. So F fails only at a=c=d=e=1, which gives `(¬a ∨ ¬c ∨ ¬d ∨ ¬e)`.
+- **Route 2, algebra **[ours]**:**
+  ```
+  F = ¬[(a∨¬e)∧(e∨¬c)] ∨ ¬c ∨ ¬d     x⊃y ≡ ¬x∨y
+    = ¬(a∨¬e) ∨ ¬(e∨¬c) ∨ ¬c ∨ ¬d    De Morgan on ∧
+    = (¬a∧e) ∨ (¬e∧c) ∨ ¬c ∨ ¬d      De Morgan on ∨, ¬¬e = e
+    = (¬a∧e) ∨ ¬e ∨ ¬c ∨ ¬d          (p∧c)∨¬c ≡ p∨¬c
+    = ¬a ∨ ¬e ∨ ¬c ∨ ¬d              (¬a∧e)∨¬e ≡ ¬a∨¬e
+  ```
+  The trick is **(p∧q)∨¬q ≡ p∨¬q**: if q is false, ¬q already wins. Every line was checked by script to have the same truth table. 15 of the 16 assignments to a, c, d, e satisfy F; only 1111 fails.
+- **The SAT skill you need:**
+  - A clause is true if *any* literal is true.
+  - A CNF formula is true only if *every* clause is.
+  - So e(n) = the number of clauses with at least one true literal.
+  - (x∨y) ≡ (¬x⊃y): a 2-clause is an implication, which is why 2-SAT is easy.
+- ⊃ appears again in Week 10 (rules vs logical implications). Further reading: Wikipedia "Truth table", "Material conditional", "De Morgan's laws", "Conjunctive normal form".
+
 **Instance (p. 108):** `(b∨¬c)(c∨¬d)(¬b)(¬a∨¬e)(e∨¬c)(¬c∨¬d)`, bits a b c d e.
 - 1-flip of 01010: 11010 (4), 00010 (5), 01110 (3), 01000 (5), 01011 (4); e(01010) = 4 **[e-values ours]**.
 - 2-flip: 10010, 11110, 11000, 11011, 00110, 00000, 00011, 01100, **01111** (book prints 01110: misprint), 01001. Count nCk.

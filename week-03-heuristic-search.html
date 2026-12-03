@@ -221,6 +221,7 @@ label.inline { flex-wrap: wrap; max-width: 100%; } label.inline select { min-wid
     <a href="#s34"><span>3.4 Local maxima, blocks world</span><span class="pp">99–104</span></a>
     <a href="#s34p"><span>3.4.1–3.4.4 HC properties</span><span class="pp">104–106</span></a>
     <a href="#s35"><span>3.5 Solution space search, SAT</span><span class="pp">106–109</span></a>
+    <a href="#logic"><span>3.5a Logic primer: ¬ ∧ ∨ ⊃</span><span class="pp">107</span></a>
     <a href="#s36"><span>3.6 Variable Neighbourhood Descent</span><span class="pp">109</span></a>
     <a href="#s37"><span>3.7 Beam Search</span><span class="pp">109–111</span></a>
     <a href="#s38"><span>3.8 Tabu Search</span><span class="pp">111–115</span></a>
@@ -824,6 +825,66 @@ Hill Climbing:  OPEN ← sort<sub>h</sub>(NEW)</div>
     <p>SAT was among the first problems proved NP-complete (Cook, 1971). With 100 variables there are 2<sup>100</sup> ≈ 10<sup>30</sup> assignments; at a million a second that is about 3 × 10<sup>14</sup> centuries. In <b>k-SAT</b> every clause has k literals: <b>3-SAT is NP-complete; 2-SAT is solvable in polynomial time</b>.</p>
     <p>It is believed that NP-complete problems have no algorithm whose worst-case running time is better than exponential in the input size. For k-SAT, complexity is measured in the size of the formula, which is at most polynomial in the number of variables (p. 108).</p>
   </div>
+
+  <h3 id="logic">Logic primer: the Boolean operators behind Box 3.1</h3>
+  <div class="prose" style="display:flex;flex-direction:column;gap:10px">
+    <p>Four symbols do all the work. Read 1 as true and 0 as false.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Symbol</th><th>Name</th><th>Read as</th><th>True when…</th></tr>
+    <tr><td class="mono">¬x</td><td>NOT (negation)</td><td style="white-space:nowrap">"not x"</td><td>x is false</td></tr>
+    <tr><td class="mono">x ∧ y</td><td>AND (conjunction)</td><td style="white-space:nowrap">"x and y"</td><td>both are true</td></tr>
+    <tr><td class="mono">x ∨ y</td><td>OR (disjunction)</td><td style="white-space:nowrap">"x or y"</td><td>at least one is true (inclusive: both counts)</td></tr>
+    <tr><td class="mono">x ⊃ y</td><td>IMPLIES (also written → or ⇒)</td><td style="white-space:nowrap">"if x then y"</td><td>every case <b>except</b> x = 1, y = 0</td></tr>
+  </table></div>
+  <div class="tablewrap"><table>
+    <tr><th class="num">x</th><th class="num">y</th><th class="num">¬x</th><th class="num">x ∧ y</th><th class="num">x ∨ y</th><th class="num">x ⊃ y</th></tr>
+    <tr><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+    <tr><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td></tr>
+    <tr><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num"><b>0</b></td></tr>
+    <tr><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+  </table></div>
+  <div class="callout"><span class="tag">Why ⊃ behaves like this</span>
+    <p>Think of x ⊃ y as a promise: "if it rains (x), I'll bring an umbrella (y)". You break the promise only if it rains and you have no umbrella. If it doesn't rain, you haven't broken anything, so the statement counts as true. That gives the rule <b>x ⊃ y ≡ ¬x ∨ y</b>: "either the condition didn't happen, or the result did".</p>
+  </div>
+  <div class="prose" style="display:flex;flex-direction:column;gap:10px">
+    <p><b>Binding order</b> (strongest first): ¬, then ∧, then ∨, then ⊃. When in doubt, add brackets.</p>
+    <p><b>The rewrite rules you need</b> (each one follows from the truth table, so there's nothing to memorise blindly):</p>
+    <ul>
+      <li><b>Implication:</b> x ⊃ y ≡ ¬x ∨ y.</li>
+      <li><b>De Morgan:</b> ¬(x ∧ y) ≡ ¬x ∨ ¬y and ¬(x ∨ y) ≡ ¬x ∧ ¬y. Move the NOT inside and flip ∧ to ∨ (or ∨ to ∧). "Not both" means "at least one fails"; "neither" means "both fail".</li>
+      <li><b>Double negation:</b> ¬¬x ≡ x.</li>
+      <li><b>Distribution:</b> x ∨ (y ∧ z) ≡ (x ∨ y) ∧ (x ∨ z).</li>
+      <li><b>Excluded middle:</b> x ∨ ¬x ≡ 1.</li>
+    </ul>
+    <p><b>Reading F.</b> F = ((a ∨ ¬e) ∧ (e ∨ ¬c)) ⊃ (¬c ∨ ¬d) says: "<i>if</i> (a or not-e) <i>and</i> (e or not-c), <i>then</i> (not-c or not-d)". The part before ⊃ is the <b>premise</b> (antecedent); the part after it is the <b>conclusion</b> (consequent).</p>
+    <p><b>Route 1 to the CNF: ask where F fails.</b> An implication is false only when its premise is 1 and its conclusion is 0.</p>
+    <ul>
+      <li>The conclusion ¬c ∨ ¬d is 0 only if c = d = 1.</li>
+      <li>With c = 1, the premise's e ∨ ¬c needs e = 1.</li>
+      <li>With e = 1, the premise's a ∨ ¬e needs a = 1.</li>
+    </ul>
+    <p>So F fails only at a = c = d = e = 1, and "not all four are true" is exactly the clause ¬a ∨ ¬c ∨ ¬d ∨ ¬e.</p>
+    <p><b>Route 2: algebra</b> <span class="chip mine">our working</span>:</p>
+  </div>
+  <div class="math">F = ¬[(a ∨ ¬e) ∧ (e ∨ ¬c)] ∨ ¬c ∨ ¬d      x ⊃ y ≡ ¬x ∨ y
+  = ¬(a ∨ ¬e) ∨ ¬(e ∨ ¬c) ∨ ¬c ∨ ¬d         De Morgan on ∧
+  = (¬a ∧ e) ∨ (¬e ∧ c) ∨ ¬c ∨ ¬d           De Morgan on ∨, ¬¬e = e
+  = (¬a ∧ e) ∨ ¬e ∨ ¬c ∨ ¬d                 (p ∧ c) ∨ ¬c ≡ p ∨ ¬c
+  = ¬a ∨ ¬e ∨ ¬c ∨ ¬d                       (¬a ∧ e) ∨ ¬e ≡ ¬a ∨ ¬e</div>
+  <div class="prose" style="display:flex;flex-direction:column;gap:10px">
+    <p>Both of the last two steps use one trick: <b>(p ∧ q) ∨ ¬q ≡ p ∨ ¬q</b>. If q is false, the ¬q term already makes the whole thing true. So the only case that matters is q being true, and then p ∧ q is just p. (Formally, distribute: (p ∨ ¬q) ∧ (q ∨ ¬q) = (p ∨ ¬q) ∧ 1.) A script confirms that every line of the derivation has the same truth table <span class="chip mine">our working</span>.</p>
+    <p>Check the book's assignment {a = 1, c = 1, d = 0, e = 0}: ¬d = 1, so the clause is true. ✓ In fact, 15 of the 16 assignments to a, c, d, e satisfy F. Only 1111 fails.</p>
+  </div>
+  <div class="callout"><span class="tag">The skill SAT search actually uses</span>
+    <ul>
+      <li>A <b>clause</b> (literals joined by ∨) is true when <i>any one</i> literal is true. It is false only when <i>every</i> literal is false.</li>
+      <li>A <b>CNF formula</b> (clauses joined by ∧) is true only when <i>every</i> clause is true.</li>
+      <li>So the objective e(n) = the number of clauses with at least one true literal. To score a clause quickly, look for a single literal that is true.</li>
+      <li>A 2-literal clause is an implication in disguise: (x ∨ y) ≡ (¬x ⊃ y) ≡ (¬y ⊃ x). Setting one variable forces others along a chain, which is why 2-SAT is polynomial and 3-SAT is not.</li>
+    </ul>
+  </div>
+  <p class="small muted">⊃ appears again in Week 10, where rule-based systems are compared with logical implications. Further reading: <a href="https://en.wikipedia.org/wiki/Truth_table">Truth table</a>, <a href="https://en.wikipedia.org/wiki/Material_conditional">Material conditional (⊃)</a>, <a href="https://en.wikipedia.org/wiki/De_Morgan%27s_laws">De Morgan's laws</a>, <a href="https://en.wikipedia.org/wiki/Conjunctive_normal_form">Conjunctive normal form</a>.</p>
 
   <h3>The running instance and its neighbourhoods (p. 108)</h3>
   <div class="math">(b ∨ ¬c) ∧ (c ∨ ¬d) ∧ (¬b) ∧ (¬a ∨ ¬e) ∧ (e ∨ ¬c) ∧ (¬c ∨ ¬d)</div>
