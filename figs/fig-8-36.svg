@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">B* probe searches (Fig 8.36)</title>
+<desc id="d">Schematic: a wide envelope for a full fixed-depth Minimax tree, and inside it a narrow column of small overlapping triangles, the probe searches B* uses to bound move values.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker>
+<marker id="ahT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+<marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="ahI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker>
+</defs>
+<rect x="0" y="0" width="980" height="560" fill="#ffffff"/>
+<text x="30" y="30" font-size="15" fill="#142029" font-weight="600">Full-width search versus B*’s narrow chain of probe searches</text>
+<path d="M470,50 Q410,400 40,470 L900,470 Q530,400 470,50 Z" stroke="#5b6b75" stroke-width="1.8" fill="#e8eef2" fill-opacity="0.6"/>
+<path d="M470,56 L450.5,106 L489.5,106 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M474,92 L454.5,142 L493.5,142 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M462,128 L441.7,180 L482.3,180 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M486,140 L464.9,194 L507.1,194 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M452,172 L430.9,226 L473.1,226 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M480,186 L458.2,242 L501.8,242 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M500,206 L477.4,264 L522.6,264 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M446,222 L423.4,280 L468.6,280 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M470,240 L446.6,300 L493.4,300 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M512,262 L488.6,322 L535.4,322 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M432,272 L407.8,334 L456.2,334 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M460,292 L435.8,354 L484.2,354 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M494,300 L469,364 L519,364 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M526,314 L501,378 L551,378 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M424,330 L399,394 L449,394 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M452,352 L426.3,418 L477.7,418 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M488,362 L462.3,428 L513.7,428 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M520,378 L494.3,444 L545.7,444 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M430,398 L402.7,468 L457.3,468 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<path d="M470,410 L442.7,480 L497.3,480 Z" stroke="#0b7285" stroke-width="1.4" fill="#d3edf2" fill-opacity="0.55"/>
+<line x1="470" y1="490" x2="470" y2="490" stroke="none" stroke-width="1.6"/>
+<text x="170" y="300" font-size="14" fill="#142029" font-weight="600">Minimax / AlphaBeta:</text>
+<text x="170" y="320" font-size="14" fill="#54646f">every move searched to the</text>
+<text x="170" y="340" font-size="14" fill="#54646f">same fixed depth</text>
+<text x="640" y="220" font-size="14" fill="#0b7285" font-weight="600">B*: a series of small</text>
+<text x="640" y="240" font-size="14" fill="#54646f">probe searches, each giving</text>
+<text x="640" y="260" font-size="14" fill="#54646f">optimistic / pessimistic bounds</text>
+<line x1="636" y1="236" x2="548" y2="300" stroke="#0b7285" stroke-width="1.3" marker-end="url(#ahT)"/>
+<text x="484" y="54" font-size="13" fill="#54646f">current position</text>
+<line x1="40" y1="492" x2="900" y2="492" stroke="#5b6b75" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="900" y1="492" x2="40" y2="492" stroke="#5b6b75" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="470" y="512" font-size="13" fill="#54646f" text-anchor="middle">width of the full tree at the search horizon</text>
+<text x="30" y="546" font-size="13" fill="#54646f">B* goes deep only where it helps to separate the best move from the rest, and stops when one move is clearly best.</text>
+</svg>

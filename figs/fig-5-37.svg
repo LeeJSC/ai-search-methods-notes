@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="800" viewBox="0 0 1020 800" role="img" aria-label="Tree being explored by RBFS with f-values in the nodes: path 500-550-570-590 is CLOSED; OPEN siblings 680, 630, 690, 700, 680, 650; 590 has OPEN children 620, 650, 660; dashed nodes are not yet generated." font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">
+<title>Tree being explored by RBFS with f-values in the nodes: path 500-550-570-590 is CLOSED; OPEN siblings 680, 630, 690, 700, 680, 650; 590 has OPEN children 620, 650, 660; dashed nodes are not yet generated.</title>
+<defs><marker id="f5-37-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f5-37-t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f5-37-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fb5c2"/></marker><marker id="f5-37-o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f5-37-k" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker></defs>
+<rect x="0" y="0" width="1020" height="800" fill="#ffffff"/>
+<line x1="553.7" y1="120.4" x2="669.6" y2="60.5" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="442" y1="62.4" x2="516.4" y2="116.5" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="405.9" y1="119.7" x2="512.1" y2="128.2" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="454.4" y1="163.9" x2="513.8" y2="138.9" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="660.5" y1="159.7" x2="684" y2="72.2" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="795.2" y1="129.4" x2="708.4" y2="63.8" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="964.7" y1="100.5" x2="834.2" y2="136" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="959.1" y1="159.5" x2="834.8" y2="144.7" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="903.4" y1="213.1" x2="830.2" y2="156.1" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="528.6" y1="246.3" x2="634.6" y2="190.7" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="418.5" y1="234.7" x2="487.6" y2="250.8" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="414.7" y1="290.8" x2="488.4" y2="263.9" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="473.1" y1="315.2" x2="497.8" y2="275.5" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="622.7" y1="295.8" x2="648.8" y2="202.2" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="770.4" y1="270.1" x2="673.1" y2="194.1" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="904" y1="286.4" x2="810" y2="283.7" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="896.4" y1="340.3" x2="807.4" y2="293.7" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="815.3" y1="355.4" x2="795.4" y2="304.4" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="494.3" y1="401" x2="598.1" y2="329.1" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="636.1" y1="416.4" x2="621.3" y2="338.6" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="646.4" y1="524.1" x2="641.7" y2="459.9" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="700.6" y1="558.2" x2="650.3" y2="457.6" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="758.3" y1="527.3" x2="658.3" y2="451" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="738.2" y1="407.4" x2="635.4" y2="329.8" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="859" y1="415" x2="778" y2="418.9" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="853.4" y1="472.2" x2="775.3" y2="430.8" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="831" y1="528.8" x2="768.2" y2="438.9" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="357" y1="499.7" x2="458.4" y2="426.5" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="245.8" y1="453.1" x2="320.5" y2="499.8" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="200.8" y1="348.2" x2="221.6" y2="419.9" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="261" y1="347.8" x2="235.6" y2="420.3" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="151.7" y1="413.4" x2="206.5" y2="433.9" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="222.3" y1="542.7" x2="317.7" y2="517.8" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="78.3" y1="515.4" x2="179.8" y2="542.1" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="68.6" y1="575.7" x2="179.5" y2="552.7" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="114.5" y1="617" x2="183.9" y2="562.2" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="270.7" y1="603.3" x2="326.1" y2="530.3" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="188.7" y1="673.2" x2="239.8" y2="634" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="243.4" y1="709.3" x2="254.3" y2="642.7" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="311.6" y1="713.8" x2="269.4" y2="640" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="441.5" y1="523" x2="469.9" y2="434.9" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="375.2" y1="616.7" x2="420.5" y2="560.9" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="426.7" y1="644.1" x2="433.1" y2="565.9" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="481.4" y1="645.9" x2="444.5" y2="564" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="566.5" y1="519" x2="491.8" y2="430.6" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-37-a)"/>
+<line x1="553.9" y1="610.2" x2="572.5" y2="556.7" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="602.9" y1="649.4" x2="584.5" y2="557.6" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<line x1="658.7" y1="631.7" x2="594.5" y2="552.8" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f5-37-a)"/>
+<circle cx="690" cy="50" r="21" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<circle cx="690" cy="50" r="17" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="690" y="54.9" font-size="14" fill="#142029" text-anchor="middle">500</text>
+<circle cx="535" cy="130" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="535" y="134.9" font-size="14" fill="#142029" text-anchor="middle">680</text>
+<circle cx="425" cy="50" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="425" y="54.9" font-size="14" fill="#142029" text-anchor="middle">720</text>
+<circle cx="385" cy="118" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="385" y="122.9" font-size="14" fill="#142029" text-anchor="middle">710</text>
+<circle cx="435" cy="172" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="435" y="176.9" font-size="14" fill="#142029" text-anchor="middle">700</text>
+<circle cx="655" cy="180" r="21" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<circle cx="655" cy="180" r="17" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="655" y="184.9" font-size="14" fill="#142029" text-anchor="middle">550</text>
+<circle cx="812" cy="142" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="812" y="146.9" font-size="14" fill="#142029" text-anchor="middle">630</text>
+<circle cx="985" cy="95" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="985" y="99.9" font-size="14" fill="#142029" text-anchor="middle">680</text>
+<circle cx="980" cy="162" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="980" y="166.9" font-size="14" fill="#142029" text-anchor="middle">670</text>
+<circle cx="920" cy="226" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="920" y="230.9" font-size="14" fill="#142029" text-anchor="middle">640</text>
+<circle cx="510" cy="256" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="510" y="260.9" font-size="14" fill="#142029" text-anchor="middle">690</text>
+<circle cx="398" cy="230" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="398" y="234.9" font-size="14" fill="#142029" text-anchor="middle">720</text>
+<circle cx="395" cy="298" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="395" y="302.9" font-size="14" fill="#142029" text-anchor="middle">720</text>
+<circle cx="462" cy="333" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="462" y="337.9" font-size="14" fill="#142029" text-anchor="middle">730</text>
+<circle cx="617" cy="316" r="21" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<circle cx="617" cy="316" r="17" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="617" y="320.9" font-size="14" fill="#142029" text-anchor="middle">570</text>
+<circle cx="787" cy="283" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="787" y="287.9" font-size="14" fill="#142029" text-anchor="middle">700</text>
+<circle cx="925" cy="287" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="925" y="291.9" font-size="14" fill="#142029" text-anchor="middle">720</text>
+<circle cx="915" cy="350" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="915" y="354.9" font-size="14" fill="#142029" text-anchor="middle">710</text>
+<circle cx="823" cy="375" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="823" y="379.9" font-size="14" fill="#142029" text-anchor="middle">710</text>
+<circle cx="477" cy="413" r="21" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<circle cx="477" cy="413" r="17" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="477" y="417.9" font-size="14" fill="#142029" text-anchor="middle">590</text>
+<circle cx="640" cy="437" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="640" y="441.9" font-size="14" fill="#142029" text-anchor="middle">680</text>
+<circle cx="648" cy="545" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="648" y="549.9" font-size="14" fill="#142029" text-anchor="middle">700</text>
+<circle cx="710" cy="577" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="710" y="581.9" font-size="14" fill="#142029" text-anchor="middle">710</text>
+<circle cx="775" cy="540" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="775" y="544.9" font-size="14" fill="#142029" text-anchor="middle">730</text>
+<circle cx="755" cy="420" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="755" y="424.9" font-size="14" fill="#142029" text-anchor="middle">650</text>
+<circle cx="880" cy="414" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="880" y="418.9" font-size="14" fill="#142029" text-anchor="middle">690</text>
+<circle cx="872" cy="482" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="872" y="486.9" font-size="14" fill="#142029" text-anchor="middle">710</text>
+<circle cx="843" cy="546" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="843" y="550.9" font-size="14" fill="#142029" text-anchor="middle">700</text>
+<circle cx="340" cy="512" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="340" y="516.9" font-size="14" fill="#142029" text-anchor="middle">620</text>
+<circle cx="228" cy="442" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="228" y="446.9" font-size="14" fill="#142029" text-anchor="middle">700</text>
+<circle cx="195" cy="328" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="195" y="332.9" font-size="14" fill="#142029" text-anchor="middle">740</text>
+<circle cx="268" cy="328" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="268" y="332.9" font-size="14" fill="#142029" text-anchor="middle">770</text>
+<circle cx="132" cy="406" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="132" y="410.9" font-size="14" fill="#142029" text-anchor="middle">720</text>
+<circle cx="202" cy="548" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="202" y="552.9" font-size="14" fill="#142029" text-anchor="middle">710</text>
+<circle cx="58" cy="510" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="58" y="514.9" font-size="14" fill="#142029" text-anchor="middle">720</text>
+<circle cx="48" cy="580" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="48" y="584.9" font-size="14" fill="#142029" text-anchor="middle">740</text>
+<circle cx="98" cy="630" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="98" y="634.9" font-size="14" fill="#142029" text-anchor="middle">750</text>
+<circle cx="258" cy="620" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="258" y="624.9" font-size="14" fill="#142029" text-anchor="middle">720</text>
+<circle cx="172" cy="686" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="172" y="690.9" font-size="14" fill="#142029" text-anchor="middle">740</text>
+<circle cx="240" cy="730" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="240" y="734.9" font-size="14" fill="#142029" text-anchor="middle">750</text>
+<circle cx="322" cy="732" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="322" y="736.9" font-size="14" fill="#142029" text-anchor="middle">770</text>
+<circle cx="435" cy="543" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="435" y="547.9" font-size="14" fill="#142029" text-anchor="middle">650</text>
+<circle cx="362" cy="633" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="362" y="637.9" font-size="14" fill="#142029" text-anchor="middle">670</text>
+<circle cx="425" cy="665" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="425" y="669.9" font-size="14" fill="#142029" text-anchor="middle">690</text>
+<circle cx="490" cy="665" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="490" y="669.9" font-size="14" fill="#142029" text-anchor="middle">680</text>
+<circle cx="580" cy="535" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="580" y="539.9" font-size="14" fill="#142029" text-anchor="middle">660</text>
+<circle cx="547" cy="630" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="547" y="634.9" font-size="14" fill="#142029" text-anchor="middle">690</text>
+<circle cx="607" cy="670" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="607" y="674.9" font-size="14" fill="#142029" text-anchor="middle">700</text>
+<circle cx="672" cy="648" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="672" y="652.9" font-size="14" fill="#142029" text-anchor="middle">720</text>
+<circle cx="799" cy="640" r="9" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<circle cx="799" cy="640" r="5" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="816" y="644.5" font-size="13" fill="#54646f" text-anchor="start">CLOSED (expanded)</text>
+<circle cx="799" cy="664" r="9" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="816" y="668.5" font-size="13" fill="#54646f" text-anchor="start">OPEN</text>
+<circle cx="799" cy="688" r="9" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="816" y="692.5" font-size="13" fill="#54646f" text-anchor="start">not yet generated</text>
+<text x="20" y="785" font-size="13" fill="#54646f" text-anchor="start">Arrows point from a child to its parent. The 680 next to the root has a dashed outline but a solid edge in the original.</text>
+</svg>

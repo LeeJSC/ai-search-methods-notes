@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="703" height="282" viewBox="0 0 703 282" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f77-t f77-d">
+<title id="f77-t">ValidPlan: check a plan forward (own-words pseudocode)</title>
+<desc id="f77-d">Algorithm card: ValidPlan returns whether the goal holds after executing the plan from the state, failing if an action is not applicable.</desc>
+<defs></defs>
+<rect width="703" height="282" fill="#ffffff"/>
+<rect x="1.0" y="1.0" width="701.0" height="280.0" rx="10" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<path d="M1,11 Q1,1 11,1 H692 Q702,1 702,11 V52 H1 z" fill="#d3edf2"/>
+<line x1="1.0" y1="52.0" x2="702.0" y2="52.0" stroke="#5b6b75" stroke-width="1"/>
+<text x="22.0" y="33.0" font-size="18" text-anchor="start" fill="#142029" font-weight="600">ValidPlan: check a plan forward</text>
+<text x="681.0" y="33.0" font-size="13" text-anchor="end" fill="#0b7285">cf. Fig 7.7, p. 270</text>
+<line x1="53.2" y1="64.0" x2="53.2" y2="222.0" stroke="#e8eef2" stroke-width="2"/>
+<text x="61.2" y="84" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" font-weight="600" xml:space="preserve">ValidPlan(plan, state, goal)</text>
+<text x="38.8" y="106.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1</text>
+<text x="61.2" y="106" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  if Empty(plan)                     <tspan fill="#54646f" font-style="italic">// every action has been executed</tspan></text>
+<text x="38.8" y="128.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">2</text>
+<text x="61.2" y="128" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     return Satisfies(state, goal)   <tspan fill="#54646f" font-style="italic">// TRUE iff goal ⊆ state</tspan></text>
+<text x="38.8" y="150.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">3</text>
+<text x="61.2" y="150" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  a ← Head(plan)</text>
+<text x="38.8" y="172.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">4</text>
+<text x="61.2" y="172" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  if not (Preconditions(a) ⊆ state)  <tspan fill="#54646f" font-style="italic">// a cannot be executed here</tspan></text>
+<text x="38.8" y="194.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">5</text>
+<text x="61.2" y="194" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     return FALSE</text>
+<text x="38.8" y="216.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">6</text>
+<text x="61.2" y="216" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  return ValidPlan(Tail(plan), Progress(a, state), goal)</text>
+<text x="22.0" y="264.0" font-size="12" text-anchor="start" fill="#54646f" font-style="italic">Course page’s own-words pseudocode (not the book’s listing). Lines 3–5 add the applicability test.</text>
+</svg>

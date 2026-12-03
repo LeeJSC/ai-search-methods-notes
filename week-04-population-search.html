@@ -241,9 +241,9 @@ label.inline { flex-wrap: wrap; max-width: 100%; } label.inline select { min-wid
     <p><b>Where Chapter 3 left us.</b> Hill Climbing works in the <i>solution space</i>: every node is a complete candidate, and you keep moving to the best neighbour. It needs constant memory, but it stops on the first local optimum. Khemani's vocabulary for this: Hill Climbing <b>exploits</b> the gradient single-mindedly; Tabu Search adds some <b>exploration</b>, deterministically.</p>
     <p><b>What §4.1–4.2 added (recap of the <a href="week-03-heuristic-search.html">Week 3 notes</a>).</b> Chapter 4 brings in randomness to explore.</p>
     <ul>
-      <li><b>Iterated Hill Climbing</b> (Fig 4.1, p. 122) restarts Hill Climbing from random points and keeps the best result. It works when the "footprint" of the global maximum (the starts from which climbing reaches it) is large.</li>
-      <li><b>Random Walk</b> (Fig 4.3, p. 123) ignores the gradient: pure exploration.</li>
-      <li><b>Simulated Annealing</b> (Fig 4.7, p. 127) moves to <i>one</i> random neighbour with probability <span class="mono">P = 1/(1 + e<sup>−ΔE/T</sup>)</span> (Eq 4.1). High temperature T: close to a random walk. T → 0: close to Hill Climbing.</li>
+      <li><b>Iterated Hill Climbing</b> (<a class="figref" href="figs/fig-4-1.svg" data-fig="4.1" data-page="122" data-cap="Algorithm card: Iterated Hill Climbing in our own words: hill-climb from n random starts and keep the highest top reached.">Fig 4.1</a>, p. 122) restarts Hill Climbing from random points and keeps the best result. It works when the "footprint" of the global maximum (the starts from which climbing reaches it) is large.</li>
+      <li><b>Random Walk</b> (<a class="figref" href="figs/fig-4-3.svg" data-fig="4.3" data-page="123" data-cap="Algorithm card: Random Walk in our own words: make n moves to random neighbours, ignoring h, and keep the best node seen.">Fig 4.3</a>, p. 123) ignores the gradient: pure exploration.</li>
+      <li><b>Simulated Annealing</b> (<a class="figref" href="figs/fig-4-7.svg" data-fig="4.7" data-page="127" data-cap="Algorithm card: Simulated Annealing in our own words: try one random neighbour, accept it with the sigmoid probability, cool.">Fig 4.7</a>, p. 127) moves to <i>one</i> random neighbour with probability <span class="mono">P = 1/(1 + e<sup>−ΔE/T</sup>)</span> (Eq 4.1). High temperature T: close to a random walk. T → 0: close to Hill Climbing.</li>
     </ul>
     <p class="small muted"><b>Footnotes 1 and 2</b> (printed on p. 165) belong to §4.1–4.2 and are covered in the <a href="week-03-heuristic-search.html">Week 3 notes</a>. Fn 1: a tour in which every city is joined to its two nearest neighbours would clearly be optimal, but not every optimal tour has that property. Fn 2: "annealing" is cooling a material at a controlled rate so that it settles into a minimum-energy state; that is why the evaluation function is called "energy" in SA.</p>
     <p><b>What all three share.</b> Each run follows <i>one</i> candidate. Even Iterated Hill Climbing's many runs are independent: run 7 learns nothing from runs 1–6.</p>
@@ -270,7 +270,7 @@ label.inline { flex-wrap: wrap; max-width: 100%; } label.inline select { min-wid
 <section id="ops">
   <div class="eyebrow">Section 0½ · Reading this chapter's pseudocode</div>
   <h2>Every operation and notation you will meet below</h2>
-  <p class="prose">The book's pseudocode for this chapter is mostly English sentences (Figs 4.9 and 4.25) plus one list-building loop (Fig 4.12); ours below keeps the same shape. Here is every piece of notation, with a tiny example. The links go to the shared Pseudocode Toolkit page.</p>
+  <p class="prose">The book's pseudocode for this chapter is mostly English sentences (<a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Figs 4.9</a> and <a class="figref" href="figs/fig-4-25.svg" data-fig="4.25" data-page="160" data-cap="Algorithm card: TSP ant colony optimisation in our own words: m ants build tours; pheromone evaporates and gets Q/L added.">4.25</a>) plus one list-building loop (<a class="figref" href="figs/fig-4-12.svg" data-fig="4.12" data-page="135" data-cap="Algorithm card: Nearest Neighbour tour construction in our own words: keep moving to the closest unvisited city.">Fig 4.12</a>); ours below keeps the same shape. Here is every piece of notation, with a tiny example. The links go to the shared Pseudocode Toolkit page.</p>
   <div class="tablewrap"><table>
     <tr><th>Notation</th><th>What it does</th><th>Tiny example</th><th>Toolkit</th></tr>
     <tr><td class="mono">x ← e</td><td>Assignment: evaluate e, store it in x</td><td class="mono">last ← startCity</td><td><a href="toolkit.html#notation">#notation</a></td></tr>
@@ -288,8 +288,8 @@ label.inline { flex-wrap: wrap; max-width: 100%; } label.inline select { min-wid
     <tr><td class="mono">{ j | j ∉ tabu<sub>k</sub>(t) }</td><td>Set-builder: all cities j that are not in ant k's tabu set (cities it already visited)</td><td>tabu = {A, C} → allowed = {B, D, E}</td><td><a href="toolkit.html#sets">#sets</a></td></tr>
     <tr><td class="mono">Σ<sub>h ∈ allowed</sub> (…)</td><td>Add up the bracket for every h in the set</td><td>Σ over {B, D, E} = three terms</td><td><a href="toolkit.html#sets">#sets</a></td></tr>
     <tr><td class="mono">τ<sub>ij</sub> ← Δ</td><td>Give every edge the same small starting pheromone</td><td>τ = 0.1 on all edges</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
-    <tr><td class="mono">Head(Sort<sub>h</sub>(MoveGen(n)))</td><td>(Recap, Fig 4.1) generate neighbours, sort best-first on h, take the first: the best neighbour</td><td class="mono">Head((B C)) = B</td><td><a href="toolkit.html#op-head">#op-head</a>, <a href="toolkit.html#op-sort">#op-sort</a>, <a href="toolkit.html#op-movegen">#op-movegen</a></td></tr>
-    <tr><td class="mono">RandomNeighbour(n), Random(0,1)</td><td>(Recap, Fig 4.7) one random successor; a uniform random number in [0, 1]</td><td class="mono">Random(0,1) = 0.37</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
+    <tr><td class="mono">Head(Sort<sub>h</sub>(MoveGen(n)))</td><td>(Recap, <a class="figref" href="figs/fig-4-1.svg" data-fig="4.1" data-page="122" data-cap="Algorithm card: Iterated Hill Climbing in our own words: hill-climb from n random starts and keep the highest top reached.">Fig 4.1</a>) generate neighbours, sort best-first on h, take the first: the best neighbour</td><td class="mono">Head((B C)) = B</td><td><a href="toolkit.html#op-head">#op-head</a>, <a href="toolkit.html#op-sort">#op-sort</a>, <a href="toolkit.html#op-movegen">#op-movegen</a></td></tr>
+    <tr><td class="mono">RandomNeighbour(n), Random(0,1)</td><td>(Recap, <a class="figref" href="figs/fig-4-7.svg" data-fig="4.7" data-page="127" data-cap="Algorithm card: Simulated Annealing in our own words: try one random neighbour, accept it with the sigmoid probability, cool.">Fig 4.7</a>) one random successor; a uniform random number in [0, 1]</td><td class="mono">Random(0,1) = 0.37</td><td><a href="toolkit.html#op-other">#op-other</a></td></tr>
   </table></div>
 </section>
 
@@ -313,7 +313,7 @@ label.inline { flex-wrap: wrap; max-width: 100%; } label.inline select { min-wid
   <div class="callout">
     <span class="tag">More of pp. 127–130 <span class="chip">beyond the weekly syllabus</span></span>
     <ul>
-      <li><b>Ecosystems (p. 128, Fig 4.8).</b> The figure is a small food web (hawk, snake, robin, sparrow, mouse, grasshopper, beetle, lion, fox, rabbit, squirrel; grass, wildflowers, trees, carrot; bacteria, fungi). An arrow means the population of one species has a positive influence on another's. Its point: many species coexist in a <b>dynamic equilibrium</b>. Individuals and even whole species can disappear without stopping life; occasionally a catastrophe shifts the equilibrium radically, as the event about 65 million years ago that wiped out the dinosaurs and let mammals rise.</li>
+      <li><b>Ecosystems (p. 128, <a class="figref" href="figs/fig-4-8.svg" data-fig="4.8" data-page="128" data-cap="A small food web of 17 species: each arrow means more of one species helps another&#x27;s population; decomposers close the loop.">Fig 4.8</a>).</b> The figure is a small food web (hawk, snake, robin, sparrow, mouse, grasshopper, beetle, lion, fox, rabbit, squirrel; grass, wildflowers, trees, carrot; bacteria, fungi). An arrow means the population of one species has a positive influence on another's. Its point: many species coexist in a <b>dynamic equilibrium</b>. Individuals and even whole species can disappear without stopping life; occasionally a catastrophe shifts the equilibrium radically, as the event about 65 million years ago that wiped out the dinosaurs and let mammals rise.</li>
       <li><b>Strategies (p. 129).</b> Each species has its own strategy for living and using resources. Foxes and rabbits compete on speed and cleverness; fruits and flowers rely on taste and looks to spread seeds; predators and prey use disguise. Simple strategies (the cockroach) have survived for very long, while complex ones (the cheetah) are endangered today. Cope's rule (footnote 3): body size tends to grow with evolution, until members are so large that, like the dinosaurs, they become vulnerable to rapid environmental change. Competition within the species is also suggested as the driver of human brains and intelligence.</li>
       <li><b>DNA (pp. 129–130).</b> DNA is a pair of strands joined by hydrogen bonds; each strand is a chain of nucleotides of four types, A, C, G, T. It is thought to have originated 3.5 to 4.6 billion years ago, and it carries traits from hair colour to disease susceptibility. During reproduction the offspring's genome is a combination of the parents' genomes.</li>
       <li><b>A creature as a program (p. 130).</b> A newborn is like a computer program let loose in a system that can interpret it: the paramecium, earthworm, jellyfish and cockroach run simple programs, a mammal more complex ones, and "intelligent" life very flexible ones. Footnote 5: humans can model their environment and themselves, so they can reflect on and tune their own strategy (and even contemplate themselves contemplating it, which leads to philosophical puzzles).</li>
@@ -346,7 +346,7 @@ C1 = Y1 Y2 Y3 Y4 Y5 X6 X7 X8
 C2 = X1 X2 X3 X4 X5 Y6 Y7 Y8</div>
   <p class="prose"><b>Two-point crossover</b> is the same operation done twice: two cuts, and the middle piece is swapped. Children must be valid candidates. That is easy for SAT, where bit i is the value of variable i, so any mix of bits is an assignment. In general the cut must fall between components. For the TSP this simple crossover <i>does not work</i> (§4.4.3).</p>
 
-  <h3>The GA of Fig 4.9 (p. 132), in our pseudocode</h3>
+  <h3>The GA of <a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a> (p. 132), in our pseudocode</h3>
   <pre class="code">GeneticAlgorithm(n, k)                              <span class="cm">-- n = population size; k = parents replaced per generation</span>
 <span class="ln"> 1</span> P ← n candidates (random, or seeded by another method)
 <span class="ln"> 2</span> repeat                                           <span class="cm">-- one pass = one generation</span>
@@ -359,7 +359,7 @@ C2 = X1 X2 X3 X4 X5 Y6 Y7 Y8</div>
 <span class="hot"><span class="ln"> 9</span>     add the k fittest members of C to P          <span class="cm">-- n − k parents survive</span></span>
 <span class="ln">10</span> until a stopping rule fixed in advance holds
 <span class="ln">11</span> return the fittest member of P</pre>
-  <p class="figcap">Our pseudocode for the Genetic Algorithm — follows Khemani Fig 4.9 (§4.3, p. 132). Each cycle reproduces members in proportion to fitness, recombines them by crossover and mutates a few; k sets how much of the parent population survives.</p>
+  <p class="figcap">Our pseudocode for the Genetic Algorithm — follows Khemani <a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a> (§4.3, p. 132). Each cycle reproduces members in proportion to fitness, recombines them by crossover and mutates a few; k sets how much of the parent population survives.</p>
   <div class="tablewrap"><table>
     <tr><th>Line</th><th>What it does</th><th>Why it is there (what breaks without it)</th></tr>
     <tr><td class="mono">1</td><td>Make n random candidates (or seed them, §4.8)</td><td>The population is the algorithm's whole memory.</td></tr>
@@ -432,7 +432,7 @@ fitness = number of satisfied clauses (8 = all satisfied). A string abcde, e.g. 
   <h3>Properties, derived</h3>
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
     <p><b>Special cases (p. 131).</b> Population size 1 with mutation only: there is no one to mate with and selection has nothing to choose among, so each generation is one random perturbation, which is Random Walk (or SA, if worse children are accepted with an SA rule). Population n without crossover: n independent random walks / SAs in parallel. So a GA is "parallel SA plus recombination".</p>
-    <p><b>Convergence (pp. 131–133).</b> Selection piles copies on the fitter members, so the population gathers near peaks (Fig 4.10). With few peaks the members become similar, and children of similar parents are close to both, so the steps shrink. With one major peak the population stabilises and genetic variation disappears (Fig 4.11; footnote 7, the cheetah: a species so well adapted that it lost its variation and is now a misfit). The book compares this to SA, which also starts by jumping about and then settles.</p>
+    <p><b>Convergence (pp. 131–133).</b> Selection piles copies on the fitter members, so the population gathers near peaks (<a class="figref" href="figs/fig-4-10.svg" data-fig="4.10" data-page="132" data-cap="Multi-peaked fitness landscape: as the GA runs, the population members (shaded) gather near the peaks.">Fig 4.10</a>). With few peaks the members become similar, and children of similar parents are close to both, so the steps shrink. With one major peak the population stabilises and genetic variation disappears (<a class="figref" href="figs/fig-4-11.svg" data-fig="4.11" data-page="133" data-cap="With one dominant peak the GA population piles up around it, so its members become genetically very similar.">Fig 4.11</a>; footnote 7, the cheetah: a species so well adapted that it lost its variation and is now a misfit). The book compares this to SA, which also starts by jumping about and then settles.</p>
     <p><b>Completeness and optimality.</b> Neither. Nothing forces the population to visit the optimum, and line 11 returns the best member found, with no proof that it is optimal. Box 4.1 adds that unconstrained GAs are too slow for hard problems.</p>
     <p><b>Space.</b> n candidates (plus n selected and n offspring): linear in the population size, constant in the problem's search-space size.</p>
     <p><b>Mate choice (p. 133).</b> GAs mate randomly among the selected. Nature does not: attraction, beauty (footnote 22, whose marker is on p. 162 in §4.8: it reflects a judgement of how fit the offspring would be), geography and social structure all shape who mates.</p>
@@ -457,7 +457,7 @@ fitness = number of satisfied clauses (8 = all satisfied). A string abcde, e.g. 
   </div>
   <div class="callout print">
     <span class="tag">In the book</span>
-    <p>p. 131: the X/Y crossover example. p. 132: Fig 4.9 (the selection and replacement steps matter most) and Fig 4.10. p. 133: Fig 4.11. Pages 127–130 are motivation (Fig 4.8, the food web, can be skipped).</p>
+    <p>p. 131: the X/Y crossover example. p. 132: <a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a> (the selection and replacement steps matter most) and <a class="figref" href="figs/fig-4-10.svg" data-fig="4.10" data-page="132" data-cap="Multi-peaked fitness landscape: as the GA runs, the population members (shaded) gather near the peaks.">Fig 4.10</a>. p. 133: <a class="figref" href="figs/fig-4-11.svg" data-fig="4.11" data-page="133" data-cap="With one dominant peak the GA population piles up around it, so its members become genetically very similar.">Fig 4.11</a>. Pages 127–130 are motivation (<a class="figref" href="figs/fig-4-8.svg" data-fig="4.8" data-page="128" data-cap="A small food web of 17 species: each arrow means more of one species helps another&#x27;s population; decomposers close the loop.">Fig 4.8</a>, the food web, can be skipped).</p>
   </div>
   <h3>Check yourself</h3>
   <details><summary>1. Fitness values 2, 3, 5, 10. What is the probability that member 4 is picked on one spin, and its expected number of copies with n = 4?</summary><div class="ans"><p>Total 20. P = 10/20 = 0.5. Expected copies = 4 × 0.5 = 2. Member 1 expects 4 × 2/20 = 0.4 copies.</p></div></details>
@@ -514,7 +514,7 @@ fitness = number of satisfied clauses (8 = all satisfied). A string abcde, e.g. 
   <h2>Building a tour from nothing: four greedy recipes</h2>
   <p class="prose"><b>The problem.</b> Before searching for better tours you need a reasonable first one. Constructive methods build it piece by piece, never undoing a choice. Two families: <b>add cities</b> (Nearest Neighbour, Nearest Insertion) and <b>add edges</b> (Greedy, Savings).</p>
 
-  <h3>Nearest Neighbour: Fig 4.12 (p. 135)</h3>
+  <h3>Nearest Neighbour: <a class="figref" href="figs/fig-4-12.svg" data-fig="4.12" data-page="135" data-cap="Algorithm card: Nearest Neighbour tour construction in our own words: keep moving to the closest unvisited city.">Fig 4.12</a> (p. 135)</h3>
   <pre class="code">TSPNearestNeighbour(startCity)                <span class="cm">-- n cities in all</span>
 <span class="ln">1</span> tour ← List(startCity)                      <span class="cm">-- path representation</span>
 <span class="ln">2</span> last ← startCity
@@ -522,7 +522,7 @@ fitness = number of satisfied clauses (8 = all satisfied). A string abcde, e.g. 
 <span class="hot"><span class="ln">4</span>     last ← NearestAllowedNeighbour(last)    <span class="cm">-- closest city not yet in tour</span></span>
 <span class="ln">5</span>     tour ← Append(tour, List(last))         <span class="cm">-- add it at the end</span>
 <span class="ln">6</span> return tour                                 <span class="cm">-- the edge back to startCity is implied</span></pre>
-  <p class="figcap">Our pseudocode for TSP Nearest Neighbour — follows Khemani Fig 4.12 (§4.4.1, p. 135). NearestAllowedNeighbour picks the nearest city not yet visited; the final step back to startCity is implicit.</p>
+  <p class="figcap">Our pseudocode for TSP Nearest Neighbour — follows Khemani <a class="figref" href="figs/fig-4-12.svg" data-fig="4.12" data-page="135" data-cap="Algorithm card: Nearest Neighbour tour construction in our own words: keep moving to the closest unvisited city.">Fig 4.12</a> (§4.4.1, p. 135). NearestAllowedNeighbour picks the nearest city not yet visited; the final step back to startCity is implicit.</p>
   <div class="tablewrap"><table>
     <tr><th>Line</th><th>What it does</th><th>Why</th></tr>
     <tr><td class="mono">1–2</td><td><span class="mono">List(startCity)</span> makes the one-element list (startCity); last is the city we are at</td><td>The tour is a list in path representation.</td></tr>
@@ -533,7 +533,7 @@ fitness = number of satisfied clauses (8 = all satisfied). A string abcde, e.g. 
   </table></div>
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
     <p><b>Cost (p. 135).</b> Each of the n steps scans at most b neighbours, so <b>O(bn)</b>, where b is the maximum degree (n − 1 if fully connected); most greedy TSP algorithms are O(n²). <b>Quality (p. 136).</b> If the triangle inequality holds (footnote 12: two sides of a triangle add up to more than the third), the NN tour is at most <span class="mono">(⌈log<sub>2</sub>(n)⌉ + 1)/2</span> times optimal (Rosenkrantz et al. 1977); for n = 100 that is 4×. In practice tours are fairly good, except for a few long edges added at the end, when the only unvisited cities are far away.</p>
-    <p><b>Fig 4.13 (p. 136).</b> Cities almost on a convex polygon, plus two extreme cities to the left and right. Without those two, NN would be optimal (convex polygon). Try NN on it by hand: the two outliers end up joined by long edges.</p>
+    <p><b><a class="figref" href="figs/fig-4-13.svg" data-fig="4.13" data-page="136" data-cap="Fourteen cities: twelve lie roughly on a convex ring and two lie far out to the left and right; distances are straight-line.">Fig 4.13</a> (p. 136).</b> Cities almost on a convex polygon, plus two extreme cities to the left and right. Without those two, NN would be optimal (convex polygon). Try NN on it by hand: the two outliers end up joined by long edges.</p>
     <p><b>Improvement: extend at either end.</b> Grow the partial tour from whichever end has the nearer unvisited city.</p>
   </div>
 
@@ -545,8 +545,8 @@ fitness = number of satisfied clauses (8 = all satisfied). A string abcde, e.g. 
     <tr><td><b>Savings heuristic</b></td><td>Pick a base city n<sub>b</sub>. Start with (n − 1) tours of length two, (n<sub>b</sub>, n<sub>i</sub>, n<sub>b</sub>). Do (n − 2) merges: each removes two edges to n<sub>b</sub> (one from each of two cycles) and joins the two hanging cities. Of the four ways to choose the edges, pick the one with the largest saving in combined tour cost</td><td>at most twice Greedy's bound, but <b>empirically better</b> than Greedy</td></tr>
   </table></div>
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
-    <p><b>Where "savings" comes from.</b> Two little tours (b, i, b) and (b, j, b) cost 2d(b,i) + 2d(b,j). Merge them into (b, i, j, b): you drop the edges i–b and b–j and add i–j. The saving is <span class="mono">s(i, j) = d(b, i) + d(b, j) − d(i, j)</span>. Merging in order of decreasing saving (keeping each city's degree ≤ 2 and no early cycles) is the usual way to run it. Fig 4.14 (p. 137) shows the merges.</p>
-    <p><b>Fig 4.15 (p. 137)</b>: DIMACS pictures of Greedy, Nearest-Neighbour, Savings and optimal tours. Look for NN's long crossing edges.</p>
+    <p><b>Where "savings" comes from.</b> Two little tours (b, i, b) and (b, j, b) cost 2d(b,i) + 2d(b,j). Merge them into (b, i, j, b): you drop the edges i–b and b–j and add i–j. The saving is <span class="mono">s(i, j) = d(b, i) + d(b, j) − d(i, j)</span>. Merging in order of decreasing saving (keeping each city's degree ≤ 2 and no early cycles) is the usual way to run it. <a class="figref" href="figs/fig-4-14.svg" data-fig="4.14" data-page="137" data-cap="Savings heuristic on 5 cities: start with 4 out-and-back tours from base city b, then 3 merges join them into one tour.">Fig 4.14</a> (p. 137) shows the merges.</p>
+    <p><b><a class="figref" href="figs/fig-4-15.svg" data-fig="4.15" data-page="137" data-cap="Greedy, nearest-neighbour, savings and optimal tours on one 80-city set (illustrative instance, not the book&#x27;s data).">Fig 4.15</a> (p. 137)</b>: DIMACS pictures of Greedy, Nearest-Neighbour, Savings and optimal tours. Look for NN's long crossing edges.</p>
   </div>
 
   <h3>Worked example: the 5-city matrix of Exercise 11 <span class="chip mine">our traces</span></h3>
@@ -569,7 +569,7 @@ fitness = number of satisfied clauses (8 = all satisfied). A string abcde, e.g. 
   </div>
   <div class="callout print">
     <span class="tag">In the book</span>
-    <p>p. 135 Fig 4.12; p. 136 Fig 4.13 (try NN and nearest insertion by eye); p. 137 Figs 4.14 and 4.15.</p>
+    <p>p. 135 <a class="figref" href="figs/fig-4-12.svg" data-fig="4.12" data-page="135" data-cap="Algorithm card: Nearest Neighbour tour construction in our own words: keep moving to the closest unvisited city.">Fig 4.12</a>; p. 136 <a class="figref" href="figs/fig-4-13.svg" data-fig="4.13" data-page="136" data-cap="Fourteen cities: twelve lie roughly on a convex ring and two lie far out to the left and right; distances are straight-line.">Fig 4.13</a> (try NN and nearest insertion by eye); p. 137 <a class="figref" href="figs/fig-4-14.svg" data-fig="4.14" data-page="137" data-cap="Savings heuristic on 5 cities: start with 4 out-and-back tours from base city b, then 3 merges join them into one tour.">Figs 4.14</a> and <a class="figref" href="figs/fig-4-15.svg" data-fig="4.15" data-page="137" data-cap="Greedy, nearest-neighbour, savings and optimal tours on one 80-city set (illustrative instance, not the book&#x27;s data).">4.15</a>.</p>
   </div>
   <h3>Check yourself</h3>
   <details><summary>1. Run NN from E on the Exercise 11 matrix.</summary><div class="ans"><p>E → B (30) → D (10) → C (30) → A (20) → back to E (60): E-B-D-C-A-E = 150.</p></div></details>
@@ -584,12 +584,12 @@ fitness = number of satisfied clauses (8 = all satisfied). A string abcde, e.g. 
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
     <p><b>The problem.</b> Local search (Hill Climbing, SA, Tabu) works on complete tours. It needs a <b>neighbourhood function</b>: which tours count as "one move away" from this one? The choice decides how dense the neighbourhood is and how good the local optima are.</p>
   </div>
-  <h3>2-city exchange (Fig 4.16)</h3>
+  <h3>2-city exchange (<a class="figref" href="figs/fig-4-16.svg" data-fig="4.16" data-page="138" data-cap="2-city exchange on a path of 18 cities: two shaded cities swap places, so four edges are replaced by four new (dashed) ones.">Fig 4.16</a>)</h3>
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
     <p>Swap the positions of two cities. Book's example: exchanging 4 and 5 in <span class="mono">(2, 3, 4, 1, 7, 6, 5, 8, 9)</span> gives <span class="mono">(2, 3, <b>5</b>, 1, 7, 6, <b>4</b>, 8, 9)</span>. A tour of N cities has <span class="mono"><sup>N</sup>C<sub>2</sub></span> such neighbours (36 for N = 9).</p>
     <p><b>k-city exchange.</b> Remove 3 cities and put them back in the (3! − 1) = 5 other orders: <span class="mono"><sup>N</sup>C<sub>3</sub> × (3! − 1)</span> neighbours (420 for N = 9). As k grows, the neighbourhood gets denser.</p>
   </div>
-  <h3>2-edge exchange (Fig 4.17) and why it reverses a segment</h3>
+  <h3>2-edge exchange (<a class="figref" href="figs/fig-4-17.svg" data-fig="4.17" data-page="138" data-cap="2-edge exchange: drop two tour edges and reconnect the two paths the only other way, which reverses one of them.">Fig 4.17</a>) and why it reverses a segment</h3>
   <div class="panel diagram wide"><svg viewBox="0 0 820 260" role="img" aria-label="Left: the book's tour 2,3,4,1,7,6,5,8,9 with edges 4-1 and 8-9 crossing. Right: after the 2-edge exchange the tour is 2,3,4,8,5,6,7,1,9 and the crossing is gone."><g><line x1="45" y1="147" x2="45" y2="83" stroke="var(--muted)" stroke-width="2"/><line x1="45" y1="83" x2="118" y2="33" stroke="var(--muted)" stroke-width="2"/><line x1="118" y1="33" x2="229" y2="209" stroke="var(--muted)" stroke-width="2"/><line x1="229" y1="209" x2="326" y2="176" stroke="var(--muted)" stroke-width="2"/><line x1="326" y1="176" x2="365" y2="115" stroke="var(--muted)" stroke-width="2"/><line x1="365" y1="115" x2="326" y2="54" stroke="var(--muted)" stroke-width="2"/><line x1="326" y1="54" x2="229" y2="21" stroke="var(--muted)" stroke-width="2"/><line x1="229" y1="21" x2="118" y2="197" stroke="var(--muted)" stroke-width="2"/><line x1="118" y1="197" x2="45" y2="147" stroke="var(--muted)" stroke-width="2"/><line x1="118" y1="33" x2="229" y2="209" stroke="var(--bad)" stroke-width="4"/><line x1="229" y1="21" x2="118" y2="197" stroke="var(--bad)" stroke-width="4"/><circle cx="229" cy="209" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="229" y="214" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">1</text><circle cx="45" cy="147" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="45" y="152" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">2</text><circle cx="45" cy="83" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="45" y="88" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">3</text><circle cx="118" cy="33" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="118" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">4</text><circle cx="326" cy="54" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="326" y="59" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">5</text><circle cx="365" cy="115" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="365" y="120" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">6</text><circle cx="326" cy="176" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="326" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">7</text><circle cx="229" cy="21" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="229" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">8</text><circle cx="118" cy="197" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="118" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">9</text><text x="205" y="252" text-anchor="middle" font-size="14" fill="var(--muted)">(2,3,4,1,7,6,5,8,9): remove 4–1 and 8–9</text></g><g transform="translate(410,0)"><line x1="45" y1="147" x2="45" y2="83" stroke="var(--muted)" stroke-width="2"/><line x1="45" y1="83" x2="118" y2="33" stroke="var(--muted)" stroke-width="2"/><line x1="118" y1="33" x2="229" y2="21" stroke="var(--muted)" stroke-width="2"/><line x1="229" y1="21" x2="326" y2="54" stroke="var(--muted)" stroke-width="2"/><line x1="326" y1="54" x2="365" y2="115" stroke="var(--muted)" stroke-width="2"/><line x1="365" y1="115" x2="326" y2="176" stroke="var(--muted)" stroke-width="2"/><line x1="326" y1="176" x2="229" y2="209" stroke="var(--muted)" stroke-width="2"/><line x1="229" y1="209" x2="118" y2="197" stroke="var(--muted)" stroke-width="2"/><line x1="118" y1="197" x2="45" y2="147" stroke="var(--muted)" stroke-width="2"/><line x1="118" y1="33" x2="229" y2="21" stroke="var(--good)" stroke-width="4"/><line x1="118" y1="197" x2="229" y2="209" stroke="var(--good)" stroke-width="4"/><line x1="229" y1="21" x2="326" y2="54" stroke="var(--accent)" stroke-width="4"/><line x1="326" y1="54" x2="365" y2="115" stroke="var(--accent)" stroke-width="4"/><line x1="365" y1="115" x2="326" y2="176" stroke="var(--accent)" stroke-width="4"/><line x1="326" y1="176" x2="229" y2="209" stroke="var(--accent)" stroke-width="4"/><circle cx="229" cy="209" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="229" y="214" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">1</text><circle cx="45" cy="147" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="45" y="152" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">2</text><circle cx="45" cy="83" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="45" y="88" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">3</text><circle cx="118" cy="33" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="118" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">4</text><circle cx="326" cy="54" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="326" y="59" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">5</text><circle cx="365" cy="115" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="365" y="120" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">6</text><circle cx="326" cy="176" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="326" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">7</text><circle cx="229" cy="21" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="229" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">8</text><circle cx="118" cy="197" r="13" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="118" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">9</text><text x="205" y="252" text-anchor="middle" font-size="14" fill="var(--muted)">(2,3,4,8,5,6,7,1,9): add 4–8 and 9–1</text></g></svg>
     <p class="figcap">Our drawing of the book's example (p. 138) on a 9-city layout of our own. Left: the tour <span class="mono">(2,3,4,1,7,6,5,8,9)</span>; edges 4–1 and 8–9 cross. Right: after removing them and adding 4–8 and 9–1. The teal stretch 8-5-6-7-1 is the old 1-7-6-5-8, now travelled backwards.</p>
   </div>
@@ -611,9 +611,9 @@ fitness = number of satisfied clauses (8 = all satisfied). A string abcde, e.g. 
     <div class="diagram"><svg id="tesvg" viewBox="0 0 410 235" role="img" aria-label="Current tour drawn on nine cities; selected edges in red, the segment that will be reversed in teal"></svg></div>
     <div id="teout" class="explain" aria-live="polite"></div>
   </div>
-  <h3>3-edge exchange and denser neighbourhoods (Fig 4.18, p. 139)</h3>
+  <h3>3-edge exchange and denser neighbourhoods (<a class="figref" href="figs/fig-4-18.svg" data-fig="4.18" data-page="139" data-cap="3-edge exchange: removing three edges leaves three paths, which can be rejoined into a new tour in four ways.">Fig 4.18</a>, p. 139)</h3>
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
-    <p>Remove three edges; the tour falls into three paths S1, S2, S3. The book says they can be reconnected in <b>four</b> different ways (Fig 4.18). These are the four reconnections in which all three new edges are new: writing S′ for a reversed path, <span class="mono">S1 S2′ S3′</span>, <span class="mono">S1 S3 S2</span>, <span class="mono">S1 S3 S2′</span>, <span class="mono">S1 S3′ S2</span>. (The other three possible reconnections re-use one removed edge, so they are really 2-edge exchanges.)</p>
+    <p>Remove three edges; the tour falls into three paths S1, S2, S3. The book says they can be reconnected in <b>four</b> different ways (<a class="figref" href="figs/fig-4-18.svg" data-fig="4.18" data-page="139" data-cap="3-edge exchange: removing three edges leaves three paths, which can be rejoined into a new tour in four ways.">Fig 4.18</a>). These are the four reconnections in which all three new edges are new: writing S′ for a reversed path, <span class="mono">S1 S2′ S3′</span>, <span class="mono">S1 S3 S2</span>, <span class="mono">S1 S3 S2′</span>, <span class="mono">S1 S3′ S2</span>. (The other three possible reconnections re-use one removed edge, so they are really 2-edge exchanges.)</p>
     <p><b>2-city exchange is a 4-edge exchange (p. 139).</b> Swapping two non-adjacent cities removes the two edges at each city (two sets of two consecutive edges) and connects each freed city to the other's old neighbours.</p>
     <p><b>Density.</b> Larger k gives a denser neighbourhood. At k = n every permutation is a neighbour: the neighbourhood graph is complete and the search is no longer local. Variable Neighbourhood Descent (Chapter 3) can use neighbourhoods of increasing density; the TSP, like SAT, offers a whole ladder of them.</p>
   </div>
@@ -627,7 +627,7 @@ fitness = number of satisfied clauses (8 = all satisfied). A string abcde, e.g. 
   </div>
   <div class="callout print">
     <span class="tag">In the book</span>
-    <p>p. 138: Fig 4.16 (dashed new edges replace four broken ones) and Fig 4.17. p. 139: Fig 4.18, the four 3-edge reconnections. Check each of the four against the S1 S2 S3 forms above.</p>
+    <p>p. 138: <a class="figref" href="figs/fig-4-16.svg" data-fig="4.16" data-page="138" data-cap="2-city exchange on a path of 18 cities: two shaded cities swap places, so four edges are replaced by four new (dashed) ones.">Fig 4.16</a> (dashed new edges replace four broken ones) and <a class="figref" href="figs/fig-4-17.svg" data-fig="4.17" data-page="138" data-cap="2-edge exchange: drop two tour edges and reconnect the two paths the only other way, which reverses one of them.">Fig 4.17</a>. p. 139: <a class="figref" href="figs/fig-4-18.svg" data-fig="4.18" data-page="139" data-cap="3-edge exchange: removing three edges leaves three paths, which can be rejoined into a new tour in four ways.">Fig 4.18</a>, the four 3-edge reconnections. Check each of the four against the S1 S2 S3 forms above.</p>
   </div>
   <h3>Check yourself</h3>
   <details><summary>1. Tour (1, 2, 3, 4, 5, 6, 7, 8). Remove edges 2–3 and 6–7. What is the new tour?</summary><div class="ans"><p>Reverse 3-4-5-6: (1, 2, 6, 5, 4, 3, 7, 8). New edges 2–6 and 3–7.</p></div></details>
@@ -897,13 +897,13 @@ C2 = (4, 5, 7, 2 | 5, 9, 8, 3, 6)    → 5 twice, 1 missing</div>
     <tr><th>Hardness feature (Goldberg, as listed on p. 144)</th><th>What it means, and why it hurts a GA</th></tr>
     <tr><td>Large subsolutions that must be discovered whole</td><td>A group of many components helps only when all of them are right. A half-right group earns no extra fitness, so selection cannot reward progress toward it, and crossover is unlikely to assemble it by chance.</td></tr>
     <tr><td>Badly scaled subsolutions</td><td>Some parts contribute far more fitness than others. Selection attends to the big contributors, and the small ones drift at random until the big ones are settled.</td></tr>
-    <tr><td>Many different local optima</td><td>The landscape is rugged. The population can converge on a wrong peak (Fig 4.11) and lose the variety it needs to leave it.</td></tr>
+    <tr><td>Many different local optima</td><td>The landscape is rugged. The population can converge on a wrong peak (<a class="figref" href="figs/fig-4-11.svg" data-fig="4.11" data-page="133" data-cap="With one dominant peak the GA population piles up around it, so its members become genetically very similar.">Fig 4.11</a>) and lose the variety it needs to leave it.</td></tr>
     <tr><td>High degree of subsolution interaction</td><td>The value of one part depends on the others, so parts cannot be improved separately and then combined.</td></tr>
     <tr><td>A lot of external noise or stochasticity</td><td>Fitness measurements are noisy, so selection sometimes rewards luck rather than quality.</td></tr>
   </table></div>
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
     <p><b>Nearly decomposable problems (Simon 1969).</b> Competent GAs target this class: problems built from sub-problems that interact strongly <i>inside</i> and only weakly <i>with each other</i>. <span class="chip mine">our example</span> A university timetable is close to this: each department's slots mostly constrain each other, and only a few shared rooms link the departments. Such a problem can be cut into sub-problems, each solved separately, and the sub-solutions then combined.</p>
-    <p><b>Building Blocks (BB).</b> The competent GA is built around that idea. It decomposes the problem, finds the sub-solutions, and combines them to build the solution; the sub-solutions are called <b>Building Blocks</b>. This is unlike the GAs of this chapter, because it deliberately sets out to <b>find and preserve BBs</b>, whereas Fig 4.9 only hopes that crossover will not break them. <b>Footnote 13 (p. 166):</b> the vertebra is nature's example of a BB. Nature took a long time to find it: vertebrates first appear in the Cambrian explosion, about 530 million years ago, late in a journey that began 3.5 billion years ago. The box concludes that designing GAs that work in reasonable time is still more art than science.</p>
+    <p><b>Building Blocks (BB).</b> The competent GA is built around that idea. It decomposes the problem, finds the sub-solutions, and combines them to build the solution; the sub-solutions are called <b>Building Blocks</b>. This is unlike the GAs of this chapter, because it deliberately sets out to <b>find and preserve BBs</b>, whereas <a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a> only hopes that crossover will not break them. <b>Footnote 13 (p. 166):</b> the vertebra is nature's example of a BB. Nature took a long time to find it: vertebrates first appear in the Cambrian explosion, about 530 million years ago, late in a journey that began 3.5 billion years ago. The box concludes that designing GAs that work in reasonable time is still more art than science.</p>
     <p><b>The box's second claim: recombination and selection are the only known route to creativity (pp. 144–146).</b> Having admitted that GAs are slow, Khemani argues that their mechanism is still the right one, because studies of human creativity keep finding the same two steps: combine ideas, often without noticing, and then latch on to the good combination. The evidence he collects:</p>
   </div>
   <div class="tablewrap"><table>
@@ -949,10 +949,10 @@ C2 = (4, 5, 7, 2 | 5, 9, 8, 3, 6)    → 5 twice, 1 missing</div>
     </svg>
     <p class="figcap">Our summary diagram of Box 4.1 <span class="chip mine">not from the book</span>: the same two-step loop describes a GA and the accounts of creativity the box collects.</p>
   </div>
-  <div class="callout"><span class="tag">Why the book includes this box</span><p>Two reasons. It warns that the GA of Fig 4.9 is not a magic optimiser: without building blocks it is slow on hard problems. And it argues that the GA's two operations, recombination and selection, are the best model we have of creativity, which is why the idea keeps returning in AI (Chapter 15).</p></div>
+  <div class="callout"><span class="tag">Why the book includes this box</span><p>Two reasons. It warns that the GA of <a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a> is not a magic optimiser: without building blocks it is slow on hard problems. And it argues that the GA's two operations, recombination and selection, are the best model we have of creativity, which is why the idea keeps returning in AI (Chapter 15).</p></div>
   <h3>Check yourself: Box 4.1</h3>
-  <details><summary>1. What does a "competent" GA do that the GA of Fig 4.9 does not?</summary><div class="ans"><p>It deliberately decomposes the problem and <b>finds and preserves building blocks</b> (sub-solutions), then combines them, aiming at near-optimal answers in polynomial time with high probability. Fig 4.9 just applies selection, crossover and mutation and hopes good parts survive.</p></div></details>
-  <details><summary>2. Map Valéry's "it takes two to invent" onto Fig 4.9.</summary><div class="ans"><p>The mind that makes combinations is crossover (lines 6–7, with mutation, line 8). The mind that chooses is selection by fitness (lines 4–5) and survivor replacement (lines 9–10).</p></div></details>
+  <details><summary>1. What does a "competent" GA do that the GA of <a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a> does not?</summary><div class="ans"><p>It deliberately decomposes the problem and <b>finds and preserves building blocks</b> (sub-solutions), then combines them, aiming at near-optimal answers in polynomial time with high probability. <a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a> just applies selection, crossover and mutation and hopes good parts survive.</p></div></details>
+  <details><summary>2. Map Valéry's "it takes two to invent" onto <a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a>.</summary><div class="ans"><p>The mind that makes combinations is crossover (lines 6–7, with mutation, line 8). The mind that chooses is selection by fitness (lines 4–5) and survivor replacement (lines 9–10).</p></div></details>
   <details><summary>3. Why, according to the box, can today's GAs not make "long-distance" creative leaps?</summary><div class="ans"><p>Every system has its own fixed representation (fixed-length strings, a fixed schema). Ideas from different problems cannot be put in a common pool and recombined, so changes stay within a species, so to speak.</p></div></details>
   <details><summary>4. What is latent inhibition, and why does low latent inhibition help creativity only with high intelligence?</summary><div class="ans"><p>It is the habit of ignoring inputs that seem irrelevant. With low latent inhibition many more ideas stay available to combine, but the person must be able to handle and judge the flood; otherwise, Carson says, it can predispose to mental disorder.</p></div></details>
   </div>
@@ -1022,16 +1022,16 @@ C2 = (4, 5, 7, 2 | 5, 9, 8, 3, 6)    → 5 twice, 1 missing</div>
   <h2>The brain as an emergent system of simple neurons</h2>
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
     <p><b>Why it is here.</b> The book uses the brain as the prime example of complex behaviour emerging from many simple interacting parts. Learning comes later (Chapter 18). Pages 149–150 survey the mind–body question (Gotama, Vatsyayana, Vacaspati Misra, Madhusadana Sarasvati; Hobbes, Descartes, Hume; idealism vs materialism; Minsky's society of mind). The brain may be the most complex piece of matter in the universe (Ramachandran 2003), with an estimated <b>ten to a hundred billion</b> neurons.</p>
-    <p><b>The biological neuron (Fig 4.19, p. 151).</b> <b>Soma</b> (cell body with the nucleus), <b>dendrites</b> (a branching tree that receives signals), <b>axon</b> (carries the output, often thousands of times the soma's diameter, insulated by a <b>myelin</b> sheath), <b>synapses</b> (chemical connections to other neurons). Types: afferent (sensory), efferent (motor) and <b>interneurons</b>, which connect to each other and make up the brain.</p>
+    <p><b>The biological neuron (<a class="figref" href="figs/fig-4-19.svg" data-fig="4.19" data-page="151" data-cap="Labelled neuron schematic: dendrites feed the soma, the signal runs down the myelinated axon and its branches to synapses.">Fig 4.19</a>, p. 151).</b> <b>Soma</b> (cell body with the nucleus), <b>dendrites</b> (a branching tree that receives signals), <b>axon</b> (carries the output, often thousands of times the soma's diameter, insulated by a <b>myelin</b> sheath), <b>synapses</b> (chemical connections to other neurons). Types: afferent (sensory), efferent (motor) and <b>interneurons</b>, which connect to each other and make up the brain.</p>
   </div>
-  <div class="math">y   = f(x1, x2, …, xn)              (4.2)   output is some function of the inputs (Fig 4.20)
+  <div class="math">y   = f(x1, x2, …, xn)              (4.2)   output is some function of the inputs (<a class="figref" href="figs/fig-4-20.svg" data-fig="4.20" data-page="152" data-cap="An artificial neuron as a unit f that combines inputs x1 … xn into one output y = f(x1, …, xn).">Fig 4.20</a>)
 y_i = φ(Σ_k w_ki x_k)               (4.3)   x_k from neuron k, w_ki = weight of the k→i connection
 y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapter 18)
 φ(x) = 1 if x ≥ 0
      = 0 if x &lt; 0                   (4.5)   threshold / Heaviside / McCulloch–Pitts (1943)
 φ(x) = 1/(1 + e^(−ax))              (4.6)   sigmoid; a = slope parameter</div>
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
-    <p>φ is the <b>activation function</b>; it must be nonlinear for a network to do interesting computation (Chapter 18). The book calls the weighted sum a "weighted average". The sigmoid's slope a plays the role T played in Fig 4.6, but inverted: large a means a steep, nearly step-like curve, like a small T.</p>
+    <p>φ is the <b>activation function</b>; it must be nonlinear for a network to do interesting computation (Chapter 18). The book calls the weighted sum a "weighted average". The sigmoid's slope a plays the role T played in <a class="figref" href="figs/fig-4-6.svg" data-fig="4.6" data-page="126" data-cap="Acceptance probability 1/(1+e^(−ΔE/T)) against ΔE for several T: every curve passes through 0.5; lower T gives a steeper curve.">Fig 4.6</a>, but inverted: large a means a steep, nearly step-like curve, like a small T.</p>
     <p><span class="chip mine">our example</span> Two inputs, w = (1, 1), b = −1.5, threshold φ: the sums for inputs (0,0), (0,1), (1,0), (1,1) are −1.5, −0.5, −0.5, 0.5, so y = 0, 0, 0, 1: the neuron computes AND. With the sigmoid (a = 2) the outputs are 0.047, 0.269, 0.269, 0.731: graded instead of 0/1.</p>
     <p><b>Main point (pp. 153–154).</b> The topology of connections and their weights determine what a network thinks. Weights are set by <b>learning</b> from training data. A newborn's brain is over-connected and is pruned and strengthened by training; the brain stays plastic (blind Braille readers use the visual cortex for touch).</p>
   </div>
@@ -1052,7 +1052,7 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
     <p><b>The biological neuron, more closely (p. 151).</b> The soma's <b>plasma membrane</b> contains proteins that act as gates: charged particles cross it through <b>ion channels</b>, depending on a voltage difference or on chemical properties. Neurons talk to each other through <b>electrical and chemical synapses</b>. An axon's terminal branches carry synapses that connect to other neurons' dendrites, or even directly to their somas. A neuron receives its inputs as <b>spikes</b> and, when some criterion is met, sends a signal down its axon. The <b>central nervous system</b> is the information-processing infrastructure of the body's colony of cells.</p>
   </div>
 
-  <h3 id="s45-model">The artificial neuron, step by step (Fig 4.20, Eqs 4.2–4.6)</h3>
+  <h3 id="s45-model">The artificial neuron, step by step (<a class="figref" href="figs/fig-4-20.svg" data-fig="4.20" data-page="152" data-cap="An artificial neuron as a unit f that combines inputs x1 … xn into one output y = f(x1, …, xn).">Fig 4.20</a>, Eqs 4.2–4.6)</h3>
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
     <p><b>The problem this solves.</b> We want a unit simple enough to copy billions of times, yet whose networks can compute interesting things. The book's model keeps only what a neuron does as an information processor: many inputs in, one output out (Eq 4.2, y = f(x<sub>1</sub>, …, x<sub>n</sub>)).</p>
     <p><b>Intuition first: a weighted vote.</b> <span class="chip mine">our analogy</span> Think of the neuron as a committee chair. Each input neuron k casts a vote x<sub>k</sub>; the chair trusts some voters more than others, so each vote is multiplied by a <b>weight</b> w<sub>ki</sub>. A positive weight makes that input push the neuron towards firing (excitatory); a negative weight pushes against it (inhibitory). The chair adds everything up, adds a personal bias b, and then decides: the <b>activation function</b> φ turns the total into the output.</p>
@@ -1084,7 +1084,7 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
       <text x="320" y="170" text-anchor="middle" font-size="12" fill="var(--muted)">stage 1: weighted sum</text>
       <text x="470" y="170" text-anchor="middle" font-size="12" fill="var(--muted)">stage 2: activation</text>
     </svg>
-    <p class="figcap">Fig 4.20 (p. 152) shows only f applied to the inputs; this is our redrawing with Eq 4.4's weights and bias made visible.</p>
+    <p class="figcap"><a class="figref" href="figs/fig-4-20.svg" data-fig="4.20" data-page="152" data-cap="An artificial neuron as a unit f that combines inputs x1 … xn into one output y = f(x1, …, xn).">Fig 4.20</a> (p. 152) shows only f applied to the inputs; this is our redrawing with Eq 4.4's weights and bias made visible.</p>
   </div>
   <div class="tablewrap"><table>
     <tr><th>Equation</th><th>What each symbol is</th><th>Why it is there</th></tr>
@@ -1121,7 +1121,7 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
     <tr><td>a = 2</td><td class="num">0.018</td><td class="num">0.119</td><td class="num">0.5</td><td class="num">0.881</td><td class="num">0.982</td></tr>
     <tr><td>a = 5</td><td class="num">0.000</td><td class="num">0.007</td><td class="num">0.5</td><td class="num">0.993</td><td class="num">1.000</td></tr>
   </table></div>
-  <p class="prose">φ(0) = 0.5 whatever a is; larger a makes the curve steeper, and as a grows it approaches the threshold function. This is SA's acceptance sigmoid (Fig 4.6) again, with a playing the role of 1/T. <b>Beyond scope (p. 153):</b> real neurons respond over time, in bursts, only when certain conditions hold; more refined models capture this, but the book does not cover them.</p>
+  <p class="prose">φ(0) = 0.5 whatever a is; larger a makes the curve steeper, and as a grows it approaches the threshold function. This is SA's acceptance sigmoid (<a class="figref" href="figs/fig-4-6.svg" data-fig="4.6" data-page="126" data-cap="Acceptance probability 1/(1+e^(−ΔE/T)) against ΔE for several T: every curve passes through 0.5; lower T gives a steeper curve.">Fig 4.6</a>) again, with a playing the role of 1/T. <b>Beyond scope (p. 153):</b> real neurons respond over time, in bursts, only when certain conditions hold; more refined models capture this, but the book does not cover them.</p>
 
   <div class="panel" id="neuron">
     <div class="eyebrow">Interactive (f) · One neuron, Eq 4.4 <span class="chip mine">our tool</span></div>
@@ -1156,7 +1156,7 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
   </table></div>
   <p class="prose small">(Rows with no error in epochs 2–3 are omitted.) <b>Backpropagation</b>, the rule for multi-layer networks, needs a smooth activation so that it can tell how much each weight contributed to the error; that is one reason the sigmoid (Eq 4.6) matters. Both are Chapter 18 topics.</p>
   <div class="callout flag"><span class="tag">Common traps</span><ul><li>Threshold function: output 1 when the input is ≥ 0 (not &gt; 0).</li><li>Equation numbers: 4.3 without bias, 4.4 with bias b.</li><li>Eq 4.3 is a weighted <b>sum</b> (the book says "weighted average"); w<sub>ki</sub> is the weight from neuron k to neuron i.</li><li>Afferent = sensory (into the centre), efferent = motor (out to muscles), interneurons = connect to each other and form the brain.</li><li>McCulloch–Pitts (1943) = the threshold model, Eq 4.5. The sigmoid has φ(0) = 0.5 for every a.</li><li>Learning rules (perceptron, backpropagation) are <b>not</b> in Chapter 4; the book only says weights are learnt (Chapter 18).</li></ul></div>
-  <div class="callout print"><span class="tag">In the book</span><p>p. 151 Fig 4.19 (label soma, dendrites, axon, myelin, synapse); p. 152 Fig 4.20 and Eqs 4.2–4.4; p. 153 Eqs 4.5–4.6. Pages 149–150 are philosophy.</p></div>
+  <div class="callout print"><span class="tag">In the book</span><p>p. 151 <a class="figref" href="figs/fig-4-19.svg" data-fig="4.19" data-page="151" data-cap="Labelled neuron schematic: dendrites feed the soma, the signal runs down the myelinated axon and its branches to synapses.">Fig 4.19</a> (label soma, dendrites, axon, myelin, synapse); p. 152 <a class="figref" href="figs/fig-4-20.svg" data-fig="4.20" data-page="152" data-cap="An artificial neuron as a unit f that combines inputs x1 … xn into one output y = f(x1, …, xn).">Fig 4.20</a> and Eqs 4.2–4.4; p. 153 Eqs 4.5–4.6. Pages 149–150 are philosophy.</p></div>
   <h3>Check yourself</h3>
   <details><summary>1. Weights (2, −1), bias −1, threshold φ. Output for inputs (1, 1) and (1, 0)?</summary><div class="ans"><p>(1, 1): 2 − 1 − 1 = 0 ≥ 0 → 1. (1, 0): 2 − 1 = 1 ≥ 0 → 1. (0, 1) would give −2 → 0.</p></div></details>
   <details><summary>2. In φ(x) = 1/(1 + e<sup>−ax</sup>), what happens as a grows, and what is φ(0)?</summary><div class="ans"><p>φ(0) = 0.5 for every a. As a grows the curve steepens toward the threshold (step) function, just as SA's sigmoid does when T falls.</p></div></details>
@@ -1182,7 +1182,7 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
     <div class="lemma"><span class="id">2</span><div class="body"><span class="claim">A dead cell comes alive iff it has exactly 3 live neighbours.</span><span>Every other dead cell stays dead.</span></div></div>
     <div class="lemma"><span class="id">∀</span><div class="body"><span class="claim">Apply both rules simultaneously to the whole grid.</span><span>Count every cell's neighbours in the <i>old</i> generation, then build the new one. This makes it a cellular automaton.</span></div></div>
   </div>
-  <p class="prose"><b>Hand trace: the glider</b> (Fig 4.21, p. 155). Live cells are ■. The numbers are the live-neighbour counts in generation 0.</p>
+  <p class="prose"><b>Hand trace: the glider</b> (<a class="figref" href="figs/fig-4-21.svg" data-fig="4.21" data-page="155" data-cap="Game of Life glider, generations 0–4: after four steps the same shape reappears one cell down and one cell right.">Fig 4.21</a>, p. 155). Live cells are ■. The numbers are the live-neighbour counts in generation 0.</p>
   <div class="cols2">
     <div class="tablewrap"><table>
       <tr><th colspan="5">Generation 0 (counts)</th></tr>
@@ -1202,7 +1202,7 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
     <div class="eyebrow">Interactive (d) · Game of Life</div>
     <div class="controls">
       <label class="muted small">Pattern <select id="lPreset">
-        <option value="glider">Glider (Fig 4.21)</option>
+        <option value="glider">Glider (<a class="figref" href="figs/fig-4-21.svg" data-fig="4.21" data-page="155" data-cap="Game of Life glider, generations 0–4: after four steps the same shape reappears one cell down and one cell right.">Fig 4.21</a>)</option>
         <option value="blinker">Blinker</option>
         <option value="rpent">R-pentomino</option>
         <option value="block">Block (still life)</option>
@@ -1225,15 +1225,15 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
     <p>Sims (1994) evolved creatures in a simulated 3-D physical world (articulated bodies, collision detection and response, friction, optional viscous fluid). Separate <b>fitness functions</b> rewarded swimming, walking, jumping and following. This is the case the GA section mentioned where the phenotype <i>is</i> built and tested, in simulation.</p>
     <ul>
-      <li><b>Genotype</b> = a <b>directed graph</b>. Each node describes a rigid part (dimensions, joint type); each connection says where the child part attaches (position, orientation, scale, reflection). Recurrent links let one node grow repeated parts: Fig 4.22 (p. 156) shows a single "Segment" node with self-loops becoming a branching tree, and Leg/Body segment nodes becoming a stack of segments with legs.</li>
+      <li><b>Genotype</b> = a <b>directed graph</b>. Each node describes a rigid part (dimensions, joint type); each connection says where the child part attaches (position, orientation, scale, reflection). Recurrent links let one node grow repeated parts: <a class="figref" href="figs/fig-4-22.svg" data-fig="4.22" data-page="156" data-cap="Recurrent genotype graphs and the bodies they grow: a self-linked segment gives a branching tree; body + leg nodes a legged body.">Fig 4.22</a> (p. 156) shows a single "Segment" node with self-loops becoming a branching tree, and Leg/Body segment nodes becoming a stack of segments with legs.</li>
       <li><b>Phenotype</b> = 3-D rigid parts joined by flexible joints and driven by muscles.</li>
       <li><b>Brain</b>: a network of neurons distributed over the body: sensors (in the book: positions of body parts, contact with body parts, light), internal neurons and effectors (forces at joints), plus a set of central neurons for global coordination. When a part is replicated, its local neural circuit is replicated with it, so each segment gets its own local controller.</li>
-      <li>Fig 4.23 (p. 157): walkers that evolved. Sims reports lizard-like gaits, wagging, inchworm crawling and hopping.</li>
+      <li><a class="figref" href="figs/fig-4-23.svg" data-fig="4.23" data-page="157" data-cap="Original sketch of evolved walking creatures: each is a different assembly of rigid blocks joined at hinges.">Fig 4.23</a> (p. 157): walkers that evolved. Sims reports lizard-like gaits, wagging, inchworm crawling and hopping.</li>
     </ul>
     <p><b>Theme (pp. 157–158).</b> Supply building blocks, then let recombination and selection work on a population. Human systems still need carefully engineered blocks; nature found its own from scratch, very slowly (Hoffmeyer: about two billion years to make the eukaryotic cell; Dawkins' "blind watchmaker").</p>
   </div>
   <h3 id="s46-more">More of §4.6, page by page <span class="chip">beyond the weekly syllabus</span></h3>
-  <p class="prose"><b>Fig 4.21 (p. 155), all five shapes.</b> Generations 0 to 4 of the glider, re-run by script (# = live; same orientation as the book: it travels down and to the right):</p>
+  <p class="prose"><b><a class="figref" href="figs/fig-4-21.svg" data-fig="4.21" data-page="155" data-cap="Game of Life glider, generations 0–4: after four steps the same shape reappears one cell down and one cell right.">Fig 4.21</a> (p. 155), all five shapes.</b> Generations 0 to 4 of the glider, re-run by script (# = live; same orientation as the book: it travels down and to the right):</p>
   <div class="math">gen 0      gen 1      gen 2      gen 3      gen 4
 . # . .    . . . .    . . . .    . . . .    . . . .
 . . # .    # . # .    . . # .    . # . .    . . # .
@@ -1257,7 +1257,7 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
   <h3>Check yourself</h3>
   <details><summary>1. Three live cells in a horizontal row (a blinker). What is the next generation?</summary><div class="ans"><p>The end cells have 1 neighbour and die; the middle has 2 and lives; the cells directly above and below the middle have 3 and are born. Result: a vertical row of three. It flips back next generation (period 2).</p></div></details>
   <details><summary>2. A 2 × 2 block: does it change?</summary><div class="ans"><p>Each live cell has 3 live neighbours, so all survive. Each dead cell around it has at most 2, so none is born. It is a still life.</p></div></details>
-  <details><summary>3. How many generations does the glider take to reappear, and where?</summary><div class="ans"><p>Four. It reappears as the same shape shifted one cell down and one cell right (Fig 4.21). No cell moved: cells died and were born.</p></div></details>
+  <details><summary>3. How many generations does the glider take to reappear, and where?</summary><div class="ans"><p>Four. It reappears as the same shape shifted one cell down and one cell right (<a class="figref" href="figs/fig-4-21.svg" data-fig="4.21" data-page="155" data-cap="Game of Life glider, generations 0–4: after four steps the same shape reappears one cell down and one cell right.">Fig 4.21</a>). No cell moved: cells died and were born.</p></div></details>
   <details><summary>4. In Sims' experiments, what is varied, what is built, and what is scored?</summary><div class="ans"><p>The genotypes (directed graphs) are varied by recombination and mutation; each is grown into a phenotype (rigid parts, joints, muscles and a neural controller) in the physics simulation; the phenotype's behaviour is scored by a task-specific fitness function (swimming, walking, jumping, following).</p></div></details>
   <details><summary>5. A live cell has 4 live neighbours; a dead cell has 2. What happens to each?</summary><div class="ans"><p>The live cell dies of overcrowding (more than 3). The dead cell stays dead (birth needs exactly 3).</p></div></details>
 </section>
@@ -1270,7 +1270,7 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
   <div class="prose" style="display:flex;flex-direction:column;gap:10px">
     <p>Real ants find shortest paths between nest and food, and find new ones when the world changes (Goss 1989; Beckers 1992), with no ant knowing the map. The mechanism is simple: ants lay <b>pheromone</b> as they walk and prefer to follow strong trails.</p>
     <p><b>Two-ant thought experiment (p. 158).</b> Two ants leave in different directions. One finds food and comes back along its trail, laying more pheromone. Ants leaving the nest later pick a trail at random, weighted by strength, so more of them take the food trail, return with food and strengthen it further. Trails also dry up. In the end all activity is on the food trail.</p>
-    <p><b>Obstacle (Fig 4.24, p. 159).</b> Put an obstacle across the trail. Ants must choose left or right. Those on the shorter detour rejoin the trail sooner, so that side collects pheromone faster and becomes the new trail.</p>
+    <p><b>Obstacle (<a class="figref" href="figs/fig-4-24.svg" data-fig="4.24" data-page="159" data-cap="An obstacle cuts an ant trail: ants try both detours, but the shorter one is reinforced faster and wins the traffic.">Fig 4.24</a>, p. 159).</b> Put an obstacle across the trail. Ants must choose left or right. Those on the shorter detour rejoin the trail sooner, so that side collects pheromone faster and becomes the new trail.</p>
   </div>
   <div class="panel diagram">
     <svg viewBox="0 0 700 230" role="img" aria-label="Two paths from nest to food. The short path carries a thick pheromone trail, the long one a thin, fading trail. Arrows show the positive feedback loop and evaporation.">
@@ -1311,7 +1311,7 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
     <tr class="hl"><td>New value</td><td class="mono">τ_AC(t + n) = 0.400 + 1.193 = 1.593</td></tr>
     <tr><td>An edge no ant used</td><td class="mono">0.5 → 0.400 (only evaporation)</td></tr>
   </table></div>
-  <h3>TSPACO, Fig 4.25 (p. 160), in our pseudocode</h3>
+  <h3>TSPACO, <a class="figref" href="figs/fig-4-25.svg" data-fig="4.25" data-page="160" data-cap="Algorithm card: TSP ant colony optimisation in our own words: m ants build tours; pheromone evaporates and gets Q/L added.">Fig 4.25</a> (p. 160), in our pseudocode</h3>
   <pre class="code">TSPACO(m)                                         <span class="cm">-- m ants, n cities</span>
 <span class="ln">1</span> τ<sub>ij</sub> ← Δ on every edge i–j                       <span class="cm">-- the same small positive amount</span>
 <span class="ln">2</span> bestTour ← none
@@ -1321,7 +1321,7 @@ y_i = φ(Σ_k w_ki x_k + b)           (4.4)   b = bias (role explained in Chapte
 <span class="hot"><span class="ln">6</span>     update every τ<sub>ij</sub> by Eqs 4.7–4.9: evaporate by (1 − ρ), add Q/L<sub>k</sub> for each ant k that used i–j</span>
 <span class="ln">7</span> until a stopping rule fixed in advance holds
 <span class="ln">8</span> return bestTour</pre>
-  <p class="figcap">Our pseudocode for TSP Ant Colony Optimization — follows Khemani Fig 4.25 (§4.7, p. 160). Each of m ants builds a tour greedily but probabilistically; after construction each ant deposits pheromone inversely proportional to its tour's cost; rounds repeat, keeping the best tour found.</p>
+  <p class="figcap">Our pseudocode for TSP Ant Colony Optimization — follows Khemani <a class="figref" href="figs/fig-4-25.svg" data-fig="4.25" data-page="160" data-cap="Algorithm card: TSP ant colony optimisation in our own words: m ants build tours; pheromone evaporates and gets Q/L added.">Fig 4.25</a> (§4.7, p. 160). Each of m ants builds a tour greedily but probabilistically; after construction each ant deposits pheromone inversely proportional to its tour's cost; rounds repeat, keeping the best tour found.</p>
   <div class="tablewrap"><table>
     <tr><th>Line</th><th>What it does</th><th>Why</th></tr>
     <tr><td class="mono">1</td><td>Same small pheromone Δ on every edge</td><td>No experience yet, so no edge is favoured. It must be &gt; 0: with the standard product rule (below) an edge with zero pheromone could never be chosen.</td></tr>
@@ -1395,7 +1395,7 @@ allowed_k(t) = { j | j ∉ tabu_k(t) },     η_ij = 1 / distance(city_i, city_j)
   </div>
   <div class="callout print">
     <span class="tag">In the book</span>
-    <p>p. 159 Fig 4.24. p. 160: Eqs 4.7–4.9 and Fig 4.25. p. 161: Eq 4.10; mark the two "+" signs between the τ and η terms as "×" in the standard Ant System.</p>
+    <p>p. 159 <a class="figref" href="figs/fig-4-24.svg" data-fig="4.24" data-page="159" data-cap="An obstacle cuts an ant trail: ants try both detours, but the shorter one is reinforced faster and wins the traffic.">Fig 4.24</a>. p. 160: Eqs 4.7–4.9 and <a class="figref" href="figs/fig-4-25.svg" data-fig="4.25" data-page="160" data-cap="Algorithm card: TSP ant colony optimisation in our own words: m ants build tours; pheromone evaporates and gets Q/L added.">Fig 4.25</a>. p. 161: Eq 4.10; mark the two "+" signs between the τ and η terms as "×" in the standard Ant System.</p>
   </div>
   <h3>Check yourself</h3>
   <details><summary>1. τ = 2, ρ = 0.5, Q = 10. Three ants used the edge with tour costs 20, 25, 50. New τ?</summary><div class="ans"><p>(1 − 0.5) × 2 = 1. Deposits 10/20 + 10/25 + 10/50 = 0.5 + 0.4 + 0.2 = 1.1. New τ = 2.1.</p></div></details>
@@ -1468,7 +1468,7 @@ allowed_k(t) = { j | j ∉ tabu_k(t) },     η_ij = 1 / distance(city_i, city_j)
   <h2>The chapter in one page</h2>
   <ol class="prose">
     <li><b>Population idea.</b> Many candidates at once, sharing information, instead of one climber.</li>
-    <li><b>GA (Fig 4.9).</b> Fitness → fitness-proportionate selection (n picks with replacement) → random pairing and crossover → rare mutation → replace the k weakest parents with the k strongest children. Selection exploits, mutation explores, crossover recombines. Population 1 + mutation = RW/SA; no crossover = parallel RW/SA. The population converges around peaks and loses variety.</li>
+    <li><b>GA (<a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a>).</b> Fitness → fitness-proportionate selection (n picks with replacement) → random pairing and crossover → rare mutation → replace the k weakest parents with the k strongest children. Selection exploits, mutation explores, crossover recombines. Population 1 + mutation = RW/SA; no crossover = parallel RW/SA. The population converges around peaks and loses variety.</li>
     <li><b>TSP.</b> (N − 1)!/2 distinct tours; NP-hard. Constructive: NN (O(bn), ≤ (⌈log₂n⌉+1)/2 × opt), nearest insertion (≤ 2×), Greedy edges, Savings (empirically best). Perturbative: 2-city exchange (<sup>N</sup>C<sub>2</sub>), 2-edge exchange = reverse a segment (undoes crossings), 3-edge exchange (4 ways).</li>
     <li><b>GAs for TSP.</b> Plain crossover duplicates and drops cities. Path representation: PMX (segment + positional mapping), OX (segment + order of the other parent; book puts the segment first), CX (cycles of positions). Ordinal: any 1-point crossover is valid. Adjacency: position j = successor of j; HX (shorter edge), AEX (alternate), SSX (runs of edges); cycle checks still needed.</li>
     <li><b>Emergence.</b> Neurons (y = φ(Σ w x + b)), the Game of Life (2–3 survive, 3 birth, simultaneous), Sims' creatures (graph genotypes evolved in simulation).</li>
@@ -1482,15 +1482,15 @@ allowed_k(t) = { j | j ∉ tabu_k(t) },     η_ij = 1 / distance(city_i, city_j)
   <h2>Properties table</h2>
   <div class="tablewrap"><table>
     <tr><th>Algorithm</th><th>Complete / optimal?</th><th>Time</th><th>Space</th><th>Book's remarks</th></tr>
-    <tr><td>Genetic Algorithm (Fig 4.9)</td><td>No / no</td><td>generations × population × fitness cost</td><td>population of n</td><td>Converges near peaks, variety drops (pp. 131–133); unconstrained GAs are slow (Box 4.1)</td></tr>
-    <tr><td>TSP Nearest Neighbour (Fig 4.12)</td><td>Always builds a tour / no</td><td>O(bn); greedy TSP methods O(n²)</td><td>the tour</td><td>≤ (⌈log₂ n⌉ + 1)/2 × optimal with the triangle inequality; optimal on a convex polygon</td></tr>
+    <tr><td>Genetic Algorithm (<a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a>)</td><td>No / no</td><td>generations × population × fitness cost</td><td>population of n</td><td>Converges near peaks, variety drops (pp. 131–133); unconstrained GAs are slow (Box 4.1)</td></tr>
+    <tr><td>TSP Nearest Neighbour (<a class="figref" href="figs/fig-4-12.svg" data-fig="4.12" data-page="135" data-cap="Algorithm card: Nearest Neighbour tour construction in our own words: keep moving to the closest unvisited city.">Fig 4.12</a>)</td><td>Always builds a tour / no</td><td>O(bn); greedy TSP methods O(n²)</td><td>the tour</td><td>≤ (⌈log₂ n⌉ + 1)/2 × optimal with the triangle inequality; optimal on a convex polygon</td></tr>
     <tr><td>Nearest insertion</td><td>tour / no</td><td>not stated</td><td>—</td><td>≤ 2 × optimal</td></tr>
     <tr><td>Greedy (edge) heuristic</td><td>tour / no</td><td>not stated</td><td>—</td><td>≤ (1 + log n)/2 times optimal (wording as printed is unclear; see Misprints)</td></tr>
     <tr><td>Savings heuristic</td><td>tour / no</td><td>(n − 2) merges</td><td>—</td><td>bound twice Greedy's; empirically better</td></tr>
     <tr><td>Exact DP for TSP</td><td>yes / yes</td><td>printed O(2<sup>n</sup>)</td><td>—</td><td>p. 134</td></tr>
     <tr><td>2-city / k-city exchange</td><td>neighbourhood functions</td><td><sup>N</sup>C<sub>2</sub>; <sup>N</sup>C<sub>3</sub>(3! − 1) neighbours</td><td>—</td><td>denser as k grows</td></tr>
     <tr><td>2-edge / 3-edge exchange</td><td>neighbourhood functions</td><td>1 new tour per 2 edges; 4 per 3 edges</td><td>—</td><td>better than city exchanges in experiments</td></tr>
-    <tr><td>ACO for TSP (Fig 4.25)</td><td>No / no</td><td>rounds × m ants × n moves</td><td>n × n pheromone + m tours</td><td>parallel randomised search; converges by learning (p. 161)</td></tr>
+    <tr><td>ACO for TSP (<a class="figref" href="figs/fig-4-25.svg" data-fig="4.25" data-page="160" data-cap="Algorithm card: TSP ant colony optimisation in our own words: m ants build tours; pheromone evaporates and gets Q/L added.">Fig 4.25</a>)</td><td>No / no</td><td>rounds × m ants × n moves</td><td>n × n pheromone + m tours</td><td>parallel randomised search; converges by learning (p. 161)</td></tr>
   </table></div>
 </section>
 
@@ -1548,7 +1548,7 @@ allowed_k(t) = { j | j ∉ tabu_k(t) },     η_ij = 1 / distance(city_i, city_j)
 
   <details><summary><b>Ex 2</b> (p. 164): describe Simulated Annealing; when is it preferred; what does the temperature do?</summary><div class="ans">
     <p><b>Tests:</b> §4.2 (full treatment in the <a href="week-03-heuristic-search.html">Week 3 notes</a>).</p>
-    <p><b>Answer outline</b> <span class="chip mine">derived</span>: SA (Fig 4.7, p. 127) repeatedly picks <i>one</i> random neighbour and moves to it with probability P = 1/(1 + e<sup>−ΔE/T</sup>) (Eq 4.1), keeping the best node seen; T is lowered by a cooling function after each epoch. Prefer it when the landscape has many local optima and when neighbourhoods are huge or infinite (real-valued variables), since it never scans all neighbours (p. 127). The temperature controls randomness: high T makes P close to 0.5 for any ΔE (random walk, exploration); low T makes P close to 1 for gains and 0 for losses (hill climbing, exploitation).</p>
+    <p><b>Answer outline</b> <span class="chip mine">derived</span>: SA (<a class="figref" href="figs/fig-4-7.svg" data-fig="4.7" data-page="127" data-cap="Algorithm card: Simulated Annealing in our own words: try one random neighbour, accept it with the sigmoid probability, cool.">Fig 4.7</a>, p. 127) repeatedly picks <i>one</i> random neighbour and moves to it with probability P = 1/(1 + e<sup>−ΔE/T</sup>) (Eq 4.1), keeping the best node seen; T is lowered by a cooling function after each epoch. Prefer it when the landscape has many local optima and when neighbourhoods are huge or infinite (real-valued variables), since it never scans all neighbours (p. 127). The temperature controls randomness: high T makes P close to 0.5 for any ΔE (random walk, exploration); low T makes P close to 1 for gains and 0 for losses (hill climbing, exploitation).</p>
   </div></details>
   <details><summary><b>Ex 3</b> (p. 164): when does SA beat Hill Climbing, how, and would you ever prefer HC?</summary><div class="ans">
     <p><b>Answer outline</b> <span class="chip mine">derived</span>: SA does better on landscapes with many local optima, because its occasional worse moves (likely while T is high) let it leave a local optimum that would trap HC; as T falls it settles near a good peak. Prefer HC when the landscape has a single peak or is smooth (every local optimum is global or good enough), when the heuristic is very good, or when time is so short that HC's fast, deterministic climb is all you can afford; HC also needs no cooling schedule to tune.</p>
@@ -1560,12 +1560,12 @@ allowed_k(t) = { j | j ∉ tabu_k(t) },     η_ij = 1 / distance(city_i, city_j)
   </div></details>
 
   <details><summary><b>Ex 5</b> (p. 164): motivation and strategy of GAs; when do they beat other optimisers?</summary><div class="ans">
-    <p><b>Answer outline</b> <span class="chip mine">derived</span>: motivation = natural selection plus sexual recombination (pp. 127–130); strategy = selection, crossover, mutation on a population (Fig 4.9). GAs help when good solutions are made of fairly independent parts that can be found separately and combined (building blocks, Box 4.1), when the encoding makes crossover produce valid candidates (SAT yes, TSP only with special operators), and when the landscape has many local optima that trap a single climber. They are a poor choice when one good heuristic or an exact method is available.</p>
+    <p><b>Answer outline</b> <span class="chip mine">derived</span>: motivation = natural selection plus sexual recombination (pp. 127–130); strategy = selection, crossover, mutation on a population (<a class="figref" href="figs/fig-4-9.svg" data-fig="4.9" data-page="132" data-cap="Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.">Fig 4.9</a>). GAs help when good solutions are made of fairly independent parts that can be found separately and combined (building blocks, Box 4.1), when the encoding makes crossover produce valid candidates (SAT yes, TSP only with special operators), and when the landscape has many local optima that trap a single climber. They are a poor choice when one good heuristic or an exact method is available.</p>
   </div></details>
 
   <details><summary><b>Ex 6</b> (pp. 164–165): vary the GA population size on k-SAT; seed the population by Hill Climbing</summary><div class="ans">
     <p><b>Tests:</b> the hybrid idea of §4.8 (seed a GA with Hill-Climbing results).</p>
-    <p><b>How to start:</b> run the GA for population sizes such as 10, 50, 200 with the same evaluation budget; then repeat with each random member first improved by Hill Climbing. Expect seeding to help early (fitter start) but watch for loss of diversity: all members may sit on the same few local optima (Fig 4.11).</p>
+    <p><b>How to start:</b> run the GA for population sizes such as 10, 50, 200 with the same evaluation budget; then repeat with each random member first improved by Hill Climbing. Expect seeding to help early (fitter start) but watch for loss of diversity: all members may sit on the same few local optima (<a class="figref" href="figs/fig-4-11.svg" data-fig="4.11" data-page="133" data-cap="With one dominant peak the GA population piles up around it, so its members become genetically very similar.">Fig 4.11</a>).</p>
   </div></details>
 
   <details><summary><b>Ex 7</b> (p. 165): not every permutation is a valid adjacency tour, but every path permutation is. Are some tours not representable in adjacency form?</summary><div class="ans">
@@ -1573,7 +1573,7 @@ allowed_k(t) = { j | j ∉ tabu_k(t) },     η_ij = 1 / distance(city_i, city_j)
   </div></details>
 
   <details><summary><b>Ex 8</b> (p. 165): 3-edge exchange neighbours of (DHGBFCAE), and how many in all</summary><div class="ans">
-    <p><b>Tests:</b> Fig 4.18's four reconnections.</p>
+    <p><b>Tests:</b> <a class="figref" href="figs/fig-4-18.svg" data-fig="4.18" data-page="139" data-cap="3-edge exchange: removing three edges leaves three paths, which can be rejoined into a new tour in four ways.">Fig 4.18</a>'s four reconnections.</p>
     <p><b>One choice</b> <span class="chip mine">derived</span>: remove H–G, F–C and E–D. The paths are S1 = D-H, S2 = G-B-F, S3 = C-A-E. The four reconnections with three new edges:</p>
     <div class="tablewrap"><table>
       <tr><th>Form</th><th>Tour</th><th>New edges</th></tr>
@@ -1629,7 +1629,7 @@ allowed_k(t) = { j | j ∉ tabu_k(t) },     η_ij = 1 / distance(city_i, city_j)
     <li><a href="https://en.wikipedia.org/wiki/2-opt" target="_blank" rel="noopener">2-opt</a>: the standard name for the 2-edge exchange.</li>
     <li><a href="https://en.wikipedia.org/wiki/Ant_colony_optimization_algorithms" target="_blank" rel="noopener">Ant colony optimization algorithms</a>: gives the Ant System move rule with the product τ<sup>α</sup>η<sup>β</sup>.</li>
     <li><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener">Conway's Game of Life</a>: rules and patterns (glider, R-pentomino, guns).</li>
-    <li><a href="https://www.karlsims.com/evolved-virtual-creatures.html" target="_blank" rel="noopener">Karl Sims, Evolved Virtual Creatures (1994)</a>: videos of the creatures in Figs 4.22–4.23.</li>
+    <li><a href="https://www.karlsims.com/evolved-virtual-creatures.html" target="_blank" rel="noopener">Karl Sims, Evolved Virtual Creatures (1994)</a>: videos of the creatures in <a class="figref" href="figs/fig-4-22.svg" data-fig="4.22" data-page="156" data-cap="Recurrent genotype graphs and the bodies they grow: a self-linked segment gives a branching tree; body + leg nodes a legged body.">Figs 4.22</a>–<a class="figref" href="figs/fig-4-23.svg" data-fig="4.23" data-page="157" data-cap="Original sketch of evolved walking creatures: each is a different assembly of rigid blocks joined at hinges.">4.23</a>.</li>
     <li><a href="https://en.wikipedia.org/wiki/Artificial_neuron" target="_blank" rel="noopener">Artificial neuron</a>: the McCulloch–Pitts neuron and activation functions (step, sigmoid), §4.5. (Opened 28 Nov 2026.)</li>
     <li><a href="https://en.wikipedia.org/wiki/Biosemiotics" target="_blank" rel="noopener">Biosemiotics</a>: the field Box 4.2 draws on, including Hoffmeyer. (Opened 28 Nov 2026.)</li>
     <li><a href="https://en.wikipedia.org/wiki/Stigmergy" target="_blank" rel="noopener">Stigmergy</a>: Grassé's term for coordination through traces, with the termite example of Box 4.2. (Opened 28 Nov 2026.)</li>
@@ -1647,7 +1647,7 @@ allowed_k(t) = { j | j ∉ tabu_k(t) },     η_ij = 1 / distance(city_i, city_j)
     <tr><td>AEX, HX, SSX</td><td>Alternating Edges, Heuristic, Subtour Selection crossovers for adjacency representation (p. 143)</td></tr>
     <tr><td>Afferent / efferent / interneuron</td><td>Sensory neuron (into the centre) / motor neuron (out to muscles) / neuron connected to other neurons; interneurons make up the brain (pp. 151–152)</td></tr>
     <tr><td>Artificial life</td><td>Bottom-up simulation of life-like systems from simple parts (Cliff and Grand 1999; p. 154)</td></tr>
-    <tr><td>Axon, dendrite, soma, synapse, myelin</td><td>Output fibre / branching input tree / cell body with nucleus / connection to another neuron / insulating sheath on the axon (Fig 4.19, p. 151)</td></tr>
+    <tr><td>Axon, dendrite, soma, synapse, myelin</td><td>Output fibre / branching input tree / cell body with nucleus / connection to another neuron / insulating sheath on the axon (<a class="figref" href="figs/fig-4-19.svg" data-fig="4.19" data-page="151" data-cap="Labelled neuron schematic: dendrites feed the soma, the signal runs down the myelinated axon and its branches to synapses.">Fig 4.19</a>, p. 151)</td></tr>
     <tr><td>Bias b</td><td>Constant added to a neuron's weighted sum; −b acts as the firing threshold (Eq 4.4, p. 152)</td></tr>
     <tr><td>Biosemiotics</td><td>Study of living systems as sign processes (Hoffmeyer; Box 4.2, p. 147)</td></tr>
     <tr><td>Building block (BB)</td><td>A sub-solution of a nearly decomposable problem that competent GAs find and preserve (Box 4.1, p. 144)</td></tr>
@@ -2226,5 +2226,207 @@ const ENG = (function () {
   calc();
 })();
 </script>
+<!-- figpop:start v1 (figure pop-up viewer; source of truth: notes/tools/figpop.snippet.html; injected by wire_figs.py) -->
+<style id="figpop-css">
+a.figref{color:var(--accent,#0b7285);text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:zoom-in;white-space:nowrap;border-radius:3px}
+a.figref:hover{text-decoration-style:solid;background:var(--accent-soft,#d3edf2)}
+a.figref:focus-visible{outline:2px solid var(--accent,#0b7285);outline-offset:1px}
+a.figref::after{content:"";display:inline-block;width:.78em;height:.78em;margin-left:.18em;vertical-align:-.04em;background:currentColor;opacity:.75;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h12v12H2z' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M4 12l3-4 2 2.5L11 8l2 4z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h12v12H2z' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M4 12l3-4 2 2.5L11 8l2 4z'/%3E%3C/svg%3E") center/contain no-repeat}
+dialog#figpop{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--fg,#142029);overflow:hidden}
+dialog#figpop[open]{display:flex;align-items:center;justify-content:center}
+dialog#figpop::backdrop{background:rgba(8,14,20,.72)}
+#figpop .fp-panel{display:flex;flex-direction:column;width:min(1200px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--surface,#fff);border:1px solid var(--border,#c5d1d9);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;font-family:var(--sans,system-ui,sans-serif)}
+#figpop .fp-bar{display:flex;align-items:flex-start;gap:10px;padding:10px 10px 8px 14px;border-bottom:1px solid var(--border,#c5d1d9)}
+#figpop .fp-title{flex:1;min-width:0;font-size:14px;line-height:1.35}
+#figpop .fp-title strong{display:block;font-size:15px}
+#figpop .fp-cap{color:var(--muted,#54646f)}
+#figpop .fp-tools{display:flex;gap:4px;flex:none}
+#figpop .fp-tools button{min-width:36px;height:36px;padding:0 8px;border:1px solid var(--border,#c5d1d9);border-radius:8px;background:var(--surface2,#e8eef2);color:var(--fg,#142029);font:600 16px/1 var(--sans,system-ui,sans-serif);cursor:pointer}
+#figpop .fp-tools button:hover{border-color:var(--accent,#0b7285)}
+#figpop .fp-tools button:focus-visible{outline:2px solid var(--accent,#0b7285);outline-offset:1px}
+#figpop .fp-tools .fp-pct{min-width:58px;font-size:13px;font-family:var(--mono,ui-monospace,monospace)}
+#figpop .fp-tools .fp-close{background:var(--accent,#0b7285);color:var(--accent-fg,#fff);border-color:transparent;font-size:20px}
+#figpop .fp-stage{position:relative;flex:none;height:60vh;overflow:hidden;background:#fff;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+#figpop .fp-stage.fp-zoomed{cursor:grab}
+#figpop .fp-stage.fp-drag{cursor:grabbing}
+#figpop .fp-stage img{position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:0 0;will-change:transform;-webkit-user-drag:none;user-select:none;pointer-events:none}
+#figpop .fp-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#54646f;font-size:14px}
+#figpop .fp-hint{margin:0;padding:6px 14px 8px;font-size:12px;color:var(--muted,#54646f);border-top:1px solid var(--border,#c5d1d9)}
+@media (max-width:520px){#figpop .fp-panel{width:calc(100% - 16px);max-height:calc(100% - 40px)}#figpop .fp-bar{padding:8px 8px 6px 10px}#figpop .fp-tools button{min-width:34px;height:34px;padding:0 6px}#figpop .fp-tools .fp-pct{min-width:50px}}
+@media print{a.figref{color:inherit;text-decoration:none}a.figref::after{display:none}}
+</style>
+<script id="figpop-js">
+(function () {
+  if (window.__figpop) return; window.__figpop = true;
+  var dlg, panel, stage, img, msg, pct, titleEl, capEl, bar, hint;
+  var s = 1, fit = 1, tx = 0, ty = 0, nw = 0, nh = 0, trigger = null, downOnBackdrop = false;
+  var pts = new Map(), pinch = null, pan = null, lastTap = 0, lastTapX = 0, lastTapY = 0;
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function btn(label, aria, cls) { var b = el('button', cls || '', label); b.type = 'button'; b.setAttribute('aria-label', aria); b.title = aria; return b; }
+
+  function build() {
+    dlg = el('dialog'); dlg.id = 'figpop'; dlg.setAttribute('aria-labelledby', 'figpop-title');
+    panel = el('div', 'fp-panel'); bar = el('div', 'fp-bar');
+    var t = el('div', 'fp-title'); titleEl = el('strong'); titleEl.id = 'figpop-title'; capEl = el('span', 'fp-cap');
+    t.appendChild(titleEl); t.appendChild(capEl);
+    var tools = el('div', 'fp-tools');
+    var bOut = btn('\u2212', 'Zoom out'), bIn = btn('+', 'Zoom in'), bClose = btn('\u00d7', 'Close figure', 'fp-close');
+    pct = btn('100%', 'Fit to window', 'fp-pct');
+    tools.appendChild(bOut); tools.appendChild(pct); tools.appendChild(bIn); tools.appendChild(bClose);
+    bar.appendChild(t); bar.appendChild(tools);
+    stage = el('div', 'fp-stage'); img = el('img'); img.alt = ''; img.draggable = false; img.decoding = 'async';
+    msg = el('div', 'fp-msg', 'Loading\u2026'); stage.appendChild(img); stage.appendChild(msg);
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    hint = el('p', 'fp-hint', coarse ? 'Pinch or double-tap to zoom \u00b7 drag to pan \u00b7 tap outside or \u00d7 to close'
+      : 'Scroll wheel or +/\u2212 to zoom \u00b7 drag to pan \u00b7 double-click to zoom in \u00b7 Esc, \u00d7 or click outside to close');
+    panel.appendChild(bar); panel.appendChild(stage); panel.appendChild(hint); dlg.appendChild(panel);
+    document.body.appendChild(dlg);
+
+    bOut.addEventListener('click', function () { zoomCenter(1 / 1.4); });
+    bIn.addEventListener('click', function () { zoomCenter(1.4); });
+    pct.addEventListener('click', function () { s = fit; clampPan(); apply(); });
+    bClose.addEventListener('click', close);
+    dlg.addEventListener('pointerdown', function (e) { downOnBackdrop = (e.target === dlg); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg && downOnBackdrop) close(); downOnBackdrop = false; });
+    dlg.addEventListener('close', function () {
+      document.documentElement.style.overflow = '';
+      img.removeAttribute('src'); pts.clear(); pinch = pan = null;
+      if (trigger && trigger.focus) { try { trigger.focus({ preventScroll: true }); } catch (e) { trigger.focus(); } }
+    });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.target && e.target.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
+      var k = e.key, step = 60;
+      if (k === '+' || k === '=') zoomCenter(1.25);
+      else if (k === '-' || k === '_') zoomCenter(1 / 1.25);
+      else if (k === '0') { s = fit; clampPan(); apply(); }
+      else if (k === 'ArrowLeft') { tx += step; clampPan(); apply(); }
+      else if (k === 'ArrowRight') { tx -= step; clampPan(); apply(); }
+      else if (k === 'ArrowUp') { ty += step; clampPan(); apply(); }
+      else if (k === 'ArrowDown') { ty -= step; clampPan(); apply(); }
+      else return;
+      e.preventDefault();
+    });
+
+    stage.addEventListener('wheel', function (e) {
+      if (!nw) return; e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+      var r = stage.getBoundingClientRect();
+      zoomAt(s * Math.exp(-d * 0.0018), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    stage.addEventListener('dblclick', function (e) {
+      var r = stage.getBoundingClientRect(); toggleZoom(e.clientX - r.left, e.clientY - r.top);
+    });
+    stage.addEventListener('pointerdown', function (e) {
+      if (!nw) return;
+      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+      if (pts.size === 2) { pinch = pinchState(); pan = null; }
+      else if (pts.size === 1) { pan = { x: e.clientX, y: e.clientY }; }
+    });
+    stage.addEventListener('pointermove', function (e) {
+      var p = pts.get(e.pointerId); if (!p) return;
+      p.x = e.clientX; p.y = e.clientY;
+      if (pinch && pts.size >= 2) {
+        var now = pinchState(), r = stage.getBoundingClientRect();
+        var ns = Math.max(minZ(), Math.min(maxZ(), pinch.s * now.d / pinch.d));
+        var ix = (pinch.mx - r.left - pinch.tx) / pinch.s, iy = (pinch.my - r.top - pinch.ty) / pinch.s;
+        s = ns; tx = now.mx - r.left - ix * s; ty = now.my - r.top - iy * s; clampPan(); apply();
+      } else if (pan && pts.size === 1) {
+        tx += e.clientX - pan.x; ty += e.clientY - pan.y; pan.x = e.clientX; pan.y = e.clientY;
+        if (s > fit * 1.001) { stage.classList.add('fp-drag'); clampPan(); apply(); }
+      }
+    });
+    function up(e) {
+      var p = pts.get(e.pointerId); if (!p) return;
+      pts.delete(e.pointerId); stage.classList.remove('fp-drag');
+      if (e.type === 'pointerup' && e.pointerType !== 'mouse' && !pinch && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 10) {
+        var now = Date.now();
+        if (now - lastTap < 320 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 30) {
+          var r = stage.getBoundingClientRect(); toggleZoom(e.clientX - r.left, e.clientY - r.top); lastTap = 0;
+        } else { lastTap = now; lastTapX = e.clientX; lastTapY = e.clientY; }
+      }
+      if (pts.size < 2) pinch = null;
+      if (pts.size === 1) { var q = pts.values().next().value; pan = { x: q.x, y: q.y }; } else if (!pts.size) pan = null;
+    }
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+
+    img.addEventListener('load', function () {
+      nw = img.naturalWidth; nh = img.naturalHeight;
+      if (!nw || !nh) { nw = 1200; nh = 800; img.style.width = nw + 'px'; img.style.height = nh + 'px'; }
+      msg.hidden = true; img.style.visibility = ''; layout(true);
+    });
+    img.addEventListener('error', function () {
+      nw = 0; msg.hidden = false; img.style.visibility = 'hidden';
+      msg.textContent = 'Could not load this figure (' + (img.getAttribute('src') || '') + ').';
+    });
+    window.addEventListener('resize', function () { if (dlg.open && nw) layout(Math.abs(s - fit) < 1e-6); });
+  }
+
+  function pinchState() {
+    var a = Array.from(pts.values()), p = a[0], q = a[1];
+    return { d: Math.max(1, Math.hypot(p.x - q.x, p.y - q.y)), mx: (p.x + q.x) / 2, my: (p.y + q.y) / 2, s: s, tx: tx, ty: ty };
+  }
+  function minZ() { return fit; }
+  function maxZ() { return Math.max(fit * 6, 3); }
+  function apply() {
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    pct.textContent = Math.round(s / fit * 100) + '%';
+    stage.classList.toggle('fp-zoomed', s > fit * 1.001);
+  }
+  function clampPan() {
+    var W = stage.clientWidth, H = stage.clientHeight, w = nw * s, h = nh * s;
+    tx = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, tx));
+    ty = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, ty));
+  }
+  function zoomAt(ns, cx, cy) {
+    ns = Math.max(minZ(), Math.min(maxZ(), ns));
+    var ix = (cx - tx) / s, iy = (cy - ty) / s; s = ns; tx = cx - ix * s; ty = cy - iy * s; clampPan(); apply();
+  }
+  function zoomCenter(f) { if (nw) zoomAt(s * f, stage.clientWidth / 2, stage.clientHeight / 2); }
+  function toggleZoom(cx, cy) { if (!nw) return; if (s > fit * 1.05) { s = fit; clampPan(); apply(); } else zoomAt(fit * 2.5, cx, cy); }
+  function layout(refit) {
+    var vw = dlg.clientWidth, vh = dlg.clientHeight, narrow = vw <= 520;
+    var maxW = Math.min(1200, vw - (narrow ? 16 : 24)) - 2;
+    var cap = /\.svg(\?|#|$)/i.test(img.getAttribute('src') || '') ? 6 : 2;
+    function availH() { return vh - (narrow ? 40 : 24) - bar.offsetHeight - hint.offsetHeight - 2; }
+    panel.style.width = (maxW + 2) + 'px';
+    var f = Math.min(maxW / nw, Math.max(160, availH()) / nh, cap);
+    var pw = Math.max(Math.min(maxW, 560), Math.ceil(nw * f));
+    panel.style.width = (pw + 2) + 'px';
+    var ah = availH();
+    stage.style.height = Math.round(Math.max(160, Math.min(ah, nh * Math.min(pw / nw, cap)))) + 'px';
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var newFit = Math.min(W / nw, H / nh, cap);
+    if (refit) s = newFit; else s = Math.max(newFit, s * newFit / fit);
+    fit = newFit; clampPan(); apply();
+  }
+
+  function open(a) {
+    if (!dlg) build();
+    trigger = a;
+    var fig = a.getAttribute('data-fig') || '', page = a.getAttribute('data-page');
+    titleEl.textContent = 'Figure ' + fig + (page ? ' \u00b7 p. ' + page : '');
+    capEl.textContent = a.getAttribute('data-cap') || '';
+    nw = nh = 0; s = fit = 1; tx = ty = 0; img.style.width = img.style.height = ''; img.style.visibility = 'hidden';
+    img.alt = (a.getAttribute('data-alt') || ('Figure ' + fig + (capEl.textContent ? ': ' + capEl.textContent : '')));
+    msg.hidden = false; msg.textContent = 'Loading\u2026'; stage.style.height = '40vh'; panel.style.width = '';
+    if (typeof dlg.showModal !== 'function') { window.location.href = a.href; return; }
+    dlg.showModal(); document.documentElement.style.overflow = 'hidden';
+    img.src = a.getAttribute('href');
+    if (img.complete && img.naturalWidth) img.dispatchEvent(new Event('load'));
+  }
+  function close() { if (dlg && dlg.open) dlg.close(); }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.figref');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); open(a);
+  });
+})();
+</script>
+<!-- figpop:end -->
 </body>
 </html>

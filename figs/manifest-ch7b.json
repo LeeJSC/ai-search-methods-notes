@@ -1,0 +1,164 @@
+[
+ {
+  "fig": "7.17",
+  "file": "fig-7-17.svg",
+  "page": 283,
+  "cap": "Algorithm card for plan space planning (PSP): gather flaws, pick one, try each resolver, refine the plan and recurse",
+  "kind": "pseudocode",
+  "pages": [
+   283
+  ]
+ },
+ {
+  "fig": "7.18",
+  "file": "fig-7-18.svg",
+  "page": 284,
+  "cap": "POP example problem: B on C and A on the table; goal A on B with B on the table, block C left unconstrained",
+  "kind": "board",
+  "pages": [
+   284
+  ]
+ },
+ {
+  "fig": "7.19",
+  "file": "fig-7-19.svg",
+  "page": 285,
+  "cap": "Partial plan after inserting stackAB, putdownB, pickupA, unstackBC: all preconditions linked, threats t1, t2, t3 remain",
+  "kind": "diagram",
+  "pages": [
+   285
+  ]
+ },
+ {
+  "fig": "7.20",
+  "file": "fig-7-20.svg",
+  "page": 286,
+  "cap": "Solution partial plan once t1-t3 are dealt with: putdownB now supplies AE to pickupA; one forced linear order",
+  "kind": "diagram",
+  "pages": [
+   286
+  ]
+ },
+ {
+  "fig": "7.21",
+  "file": "fig-7-21.svg",
+  "page": 287,
+  "cap": "Dressing plan: comb hair, then two independent sock-then-shoe chains; the partial order allows six linear plans",
+  "kind": "diagram",
+  "pages": [
+   287
+  ]
+ },
+ {
+  "fig": "7.22",
+  "file": "fig-7-22.svg",
+  "page": 289,
+  "cap": "Towers of Hanoi with three disks d1-d3 on peg A; moving N disks to peg C needs 2^N - 1 moves",
+  "kind": "illustration",
+  "pages": [
+   289
+  ]
+ },
+ {
+  "fig": "7.23",
+  "file": "fig-7-23.svg",
+  "page": 291,
+  "cap": "Means-ends analysis as an AND/OR tree: reduce the biggest difference via some operator, then solve the rest from S'",
+  "kind": "diagram",
+  "pages": [
+   291
+  ]
+ },
+ {
+  "fig": "7.24",
+  "file": "fig-7-24.svg",
+  "page": 292,
+  "cap": "8-puzzle goal board 1 2 3 / 8 _ 4 / 7 6 5 used to build Korf's macro table",
+  "kind": "board",
+  "pages": [
+   292
+  ]
+ },
+ {
+  "fig": "7.25",
+  "file": "fig-7-25.svg",
+  "page": 294,
+  "cap": "NOAH splits the conjunctive goal into two unordered subtasks between a split node S and a join node J",
+  "kind": "diagram",
+  "pages": [
+   294,
+   295
+  ]
+ },
+ {
+  "fig": "7.26",
+  "file": "fig-7-26.svg",
+  "page": 295,
+  "cap": "NOAH expands both subtasks; Resolve-Conflicts orders Put B on C before the join feeding Put A on B (clear(B) clash)",
+  "kind": "diagram",
+  "pages": [
+   295
+  ]
+ },
+ {
+  "fig": "7.27",
+  "file": "fig-7-27.svg",
+  "page": 296,
+  "cap": "Eliminate-Redundant-Preconditions drops the duplicate Achieve clear(B) from the on(A,B) branch",
+  "kind": "diagram",
+  "pages": [
+   296
+  ]
+ },
+ {
+  "fig": "7.28",
+  "file": "fig-7-28.svg",
+  "page": 296,
+  "cap": "Clearing A becomes moving C away; a clash on clear(C) makes NOAH move C before putting B on C",
+  "kind": "diagram",
+  "pages": [
+   296,
+   297
+  ]
+ },
+ {
+  "fig": "7.29",
+  "file": "fig-7-29.svg",
+  "page": 297,
+  "cap": "Duplicate Achieve clear(C) removed; final NOAH network: move C, put B on C, put A on B",
+  "kind": "diagram",
+  "pages": [
+   297
+  ]
+ },
+ {
+  "fig": "7.30",
+  "file": "fig-7-30.svg",
+  "page": 298,
+  "cap": "A high-level operator with its own preconditions and effects, refined into a partially ordered network O1-O7",
+  "kind": "diagram",
+  "pages": [
+   298
+  ]
+ },
+ {
+  "fig": "7.31",
+  "file": "fig-7-31.svg",
+  "page": 299,
+  "cap": "Contiguity chains A0 A1 A2 (head) and A9 A-infinity (tail) with precedence arrows among the middle steps",
+  "kind": "diagram",
+  "pages": [
+   299
+  ]
+ },
+ {
+  "fig": "7.32",
+  "file": "fig-7-32.svg",
+  "page": 300,
+  "cap": "Refinement picks a subset A of candidate plans; complete when A keeps every solution plan (right), not when it splits them (left)",
+  "kind": "diagram",
+  "pages": [
+   300
+  ]
+ }
+]

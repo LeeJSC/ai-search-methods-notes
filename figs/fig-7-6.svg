@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f76-t f76-d">
+<title id="f76-t">Regression yields an invalid plan</title>
+<desc id="f76-d">Goal state: A on B on C. Given state: A, B, C each on the table. Regression chain from the goal down: on(A, B) and on(B, C); over stack(A, B) to holding(A), clear(B), on(B, C); over stack(B, C) to holding(A), clear(B), holding(B), clear(C); over pickup(A) to ontable(A), clear(A), clear(B), holding(B), clear(C); over pickup(B) to ontable(A), clear(A), clear(B), ontable(B), clear(C), which holds in the given state, so the search stops. The resulting plan pickup(B), pickup(A), stack(B, C), stack(A, B) is not valid.</desc>
+<defs><marker id="f76a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker></defs>
+<rect width="1000" height="640" fill="#ffffff"/>
+<rect x="300.0" y="132.0" width="154.0" height="11.0" rx="2" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<rect x="360.0" y="98.0" width="34.0" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="377.0" y="121.1" font-size="17" text-anchor="middle" fill="#142029" font-weight="600">C</text>
+<rect x="360.0" y="64.0" width="34.0" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="377.0" y="87.1" font-size="17" text-anchor="middle" fill="#142029" font-weight="600">B</text>
+<rect x="360.0" y="30.0" width="34.0" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="377.0" y="53.1" font-size="17" text-anchor="middle" fill="#142029" font-weight="600">A</text>
+<text x="357.0" y="166.0" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">The goal state</text>
+<rect x="642.5" y="30.0" width="154.9" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="720.0" y="55.2" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">on(A, B) ∧ on(B, C)</text>
+<rect x="598.9" y="150.0" width="242.2" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="720.0" y="175.2" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">holding(A) ∧ clear(B) ∧ on(B, C)</text>
+<rect x="555.2" y="270.0" width="329.5" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="720.0" y="295.2" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">holding(A) ∧ clear(B) ∧ holding(B) ∧ clear(C)</text>
+<rect x="518.3" y="390.0" width="403.5" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="720.0" y="415.2" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">ontable(A) ∧ clear(A) ∧ clear(B) ∧ holding(B) ∧ clear(C)</text>
+<rect x="517.5" y="540.0" width="405.0" height="40.0" rx="0" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/><text x="720.0" y="565.2" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">ontable(A) ∧ clear(A) ∧ clear(B) ∧ ontable(B) ∧ clear(C)</text>
+<text x="724.0" y="115.0" font-size="15" text-anchor="middle" fill="#142029" font-weight="600" font-style="italic">stack(A, B)</text>
+<line x1="706.0" y1="148.0" x2="706.0" y2="121.0" stroke="#142029" stroke-width="1.4" marker-end="url(#f76a)"/>
+<line x1="706.0" y1="97.0" x2="706.0" y2="72.0" stroke="#142029" stroke-width="1.4" marker-end="url(#f76a)"/>
+<text x="724.0" y="235.0" font-size="15" text-anchor="middle" fill="#142029" font-weight="600" font-style="italic">stack(B, C)</text>
+<line x1="706.0" y1="268.0" x2="706.0" y2="241.0" stroke="#142029" stroke-width="1.4" marker-end="url(#f76a)"/>
+<line x1="706.0" y1="217.0" x2="706.0" y2="192.0" stroke="#142029" stroke-width="1.4" marker-end="url(#f76a)"/>
+<text x="724.0" y="355.0" font-size="15" text-anchor="middle" fill="#142029" font-weight="600" font-style="italic">pickup(A)</text>
+<line x1="706.0" y1="388.0" x2="706.0" y2="361.0" stroke="#142029" stroke-width="1.4" marker-end="url(#f76a)"/>
+<line x1="706.0" y1="337.0" x2="706.0" y2="312.0" stroke="#142029" stroke-width="1.4" marker-end="url(#f76a)"/>
+<text x="724.0" y="490.0" font-size="15" text-anchor="middle" fill="#142029" font-weight="600" font-style="italic">pickup(B)</text>
+<line x1="706.0" y1="538.0" x2="706.0" y2="496.0" stroke="#142029" stroke-width="1.4" marker-end="url(#f76a)"/>
+<line x1="706.0" y1="472.0" x2="706.0" y2="432.0" stroke="#142029" stroke-width="1.4" marker-end="url(#f76a)"/>
+<rect x="60.0" y="560.0" width="138.0" height="11.0" rx="2" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<rect x="72.0" y="526.0" width="34.0" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="89.0" y="549.1" font-size="17" text-anchor="middle" fill="#142029" font-weight="600">A</text>
+<rect x="112.0" y="526.0" width="34.0" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="129.0" y="549.1" font-size="17" text-anchor="middle" fill="#142029" font-weight="600">B</text>
+<rect x="152.0" y="526.0" width="34.0" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="169.0" y="549.1" font-size="17" text-anchor="middle" fill="#142029" font-weight="600">C</text>
+<text x="126.0" y="600.0" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">The given state</text>
+<rect x="30.0" y="330.0" width="330.0" height="120.0" rx="14" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.3"/><path d="M283.0,450.0 L513.5,556.0 L317.0,450.0" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.3" stroke-linejoin="round"/><line x1="284.5" y1="450.0" x2="315.5" y2="450.0" stroke="#e8eef2" stroke-width="2.8"/><text x="48.0" y="376.0" font-size="14" text-anchor="start" fill="#142029">The search stops here: this</text><text x="48.0" y="394.9" font-size="14" text-anchor="start" fill="#142029">regressed goal is already true</text><text x="48.0" y="413.8" font-size="14" text-anchor="start" fill="#142029">in the given state.</text>
+<text x="720.0" y="612.0" font-size="12" text-anchor="middle" fill="#54646f" font-style="italic">read the actions bottom-up for the plan: pickup(B), pickup(A), stack(B, C), stack(A, B)</text>
+</svg>

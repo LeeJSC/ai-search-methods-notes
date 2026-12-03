@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f74-t f74-d">
+<title id="f74-t">FSSP search space from the given state</title>
+<desc id="f74-d">Forward search tree from the 17-block given state (A on B; C on D on E; F on G on H on I; J; K on L on M on N on O; P on Q; arm empty). The root has six successors: Unstack(A, B), Unstack(C, D), Unstack(F, G), Pickup(J), Unstack(K, L), Unstack(P, Q). Unstack(F, G) is expanded into seven successors: Putdown(F), Stack(F, A), Stack(F, C), Stack(F, G), Stack(F, J), Stack(F, K), Stack(F, P). Each other successor has a fan of further arrows, showing the tree keeps branching.</desc>
+<defs><marker id="f74a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f74s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker></defs>
+<rect width="1000" height="650" fill="#ffffff"/>
+<rect x="600.0" y="200.0" width="208.0" height="11.0" rx="2" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<rect x="610.0" y="172.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="624.0" y="191.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">B</text>
+<rect x="610.0" y="144.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="624.0" y="163.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">A</text>
+<rect x="642.0" y="172.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="656.0" y="191.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">E</text>
+<rect x="642.0" y="144.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="656.0" y="163.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">D</text>
+<rect x="642.0" y="116.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="656.0" y="135.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">C</text>
+<rect x="674.0" y="172.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="688.0" y="191.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">I</text>
+<rect x="674.0" y="144.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="688.0" y="163.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">H</text>
+<rect x="674.0" y="116.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="688.0" y="135.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">G</text>
+<rect x="674.0" y="88.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="688.0" y="107.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">F</text>
+<rect x="706.0" y="172.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="720.0" y="191.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">J</text>
+<rect x="738.0" y="172.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="752.0" y="191.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">O</text>
+<rect x="738.0" y="144.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="752.0" y="163.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">N</text>
+<rect x="738.0" y="116.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="752.0" y="135.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">M</text>
+<rect x="738.0" y="88.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="752.0" y="107.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">L</text>
+<rect x="738.0" y="60.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="752.0" y="79.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">K</text>
+<rect x="770.0" y="172.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="784.0" y="191.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">Q</text>
+<rect x="770.0" y="144.0" width="28.0" height="28.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="784.0" y="163.4" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">P</text>
+<path d="M636.8,18.0 V35.6 H622.4 V53.2 H628.8 V42.8 H651.2 V53.2 H657.6 V35.6 H643.2 V18.0" stroke="#142029" stroke-width="1.8" fill="#e8eef2" stroke-linejoin="round"/>
+<text x="704.0" y="236.0" font-size="15" text-anchor="middle" fill="#142029" font-weight="600">The Given State</text>
+<rect x="48.5" y="255.0" width="122.9" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="110.0" y="277.2" font-size="15" text-anchor="middle" fill="#142029">Unstack(A, B)</text>
+<line x1="704.0" y1="244.0" x2="173.5" y2="269.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<line x1="110.0" y1="289.0" x2="74.0" y2="314.2" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="110.0" y1="289.0" x2="83.7" y2="324.3" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="110.0" y1="289.0" x2="96.2" y2="330.8" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="110.0" y1="289.0" x2="110.0" y2="333.0" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="110.0" y1="289.0" x2="123.8" y2="330.8" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="110.0" y1="289.0" x2="136.3" y2="324.3" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="110.0" y1="289.0" x2="146.0" y2="314.2" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/>
+<rect x="188.5" y="313.0" width="122.9" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="250.0" y="335.2" font-size="15" text-anchor="middle" fill="#142029">Unstack(C, D)</text>
+<line x1="704.0" y1="244.0" x2="313.5" y2="318.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<line x1="250.0" y1="347.0" x2="214.0" y2="372.2" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="250.0" y1="347.0" x2="223.7" y2="382.3" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="250.0" y1="347.0" x2="236.2" y2="388.8" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="250.0" y1="347.0" x2="250.0" y2="391.0" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="250.0" y1="347.0" x2="263.8" y2="388.8" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="250.0" y1="347.0" x2="276.3" y2="382.3" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="250.0" y1="347.0" x2="286.0" y2="372.2" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/>
+<rect x="318.5" y="375.0" width="122.9" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="380.0" y="397.2" font-size="15" text-anchor="middle" fill="#142029">Unstack(F, G)</text>
+<line x1="704.0" y1="244.0" x2="421.6" y2="373.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<rect x="512.9" y="423.0" width="94.3" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="560.0" y="445.2" font-size="15" text-anchor="middle" fill="#142029">Pickup(J)</text>
+<line x1="704.0" y1="244.0" x2="574.0" y2="421.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<line x1="560.0" y1="457.0" x2="524.0" y2="482.2" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="560.0" y1="457.0" x2="533.7" y2="492.3" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="560.0" y1="457.0" x2="546.2" y2="498.8" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="560.0" y1="457.0" x2="560.0" y2="501.0" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="560.0" y1="457.0" x2="573.8" y2="498.8" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="560.0" y1="457.0" x2="586.3" y2="492.3" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="560.0" y1="457.0" x2="596.0" y2="482.2" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/>
+<rect x="668.5" y="451.0" width="122.9" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="730.0" y="473.2" font-size="15" text-anchor="middle" fill="#142029">Unstack(K, L)</text>
+<line x1="704.0" y1="244.0" x2="727.8" y2="449.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<line x1="730.0" y1="485.0" x2="694.0" y2="510.2" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="730.0" y1="485.0" x2="703.7" y2="520.3" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="730.0" y1="485.0" x2="716.2" y2="526.8" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="730.0" y1="485.0" x2="730.0" y2="529.0" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="730.0" y1="485.0" x2="743.8" y2="526.8" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="730.0" y1="485.0" x2="756.3" y2="520.3" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="730.0" y1="485.0" x2="766.0" y2="510.2" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/>
+<rect x="818.5" y="383.0" width="122.9" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="880.0" y="405.2" font-size="15" text-anchor="middle" fill="#142029">Unstack(P, Q)</text>
+<line x1="704.0" y1="244.0" x2="858.6" y2="381.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<line x1="880.0" y1="417.0" x2="844.0" y2="442.2" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="880.0" y1="417.0" x2="853.7" y2="452.3" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="880.0" y1="417.0" x2="866.2" y2="458.8" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="880.0" y1="417.0" x2="880.0" y2="461.0" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="880.0" y1="417.0" x2="893.8" y2="458.8" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="880.0" y1="417.0" x2="906.3" y2="452.3" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/><line x1="880.0" y1="417.0" x2="916.0" y2="442.2" stroke="#5b6b75" stroke-width="1.1" marker-end="url(#f74s)"/>
+<rect x="25.7" y="423.0" width="108.5" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="80.0" y="445.2" font-size="15" text-anchor="middle" fill="#142029">Putdown(F)</text>
+<line x1="380.0" y1="409.0" x2="136.3" y2="434.2" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<rect x="24.8" y="475.0" width="106.4" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="78.0" y="497.2" font-size="15" text-anchor="middle" fill="#142029">Stack(F, A)</text>
+<line x1="380.0" y1="409.0" x2="133.2" y2="476.8" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<rect x="56.8" y="527.0" width="106.4" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="110.0" y="549.2" font-size="15" text-anchor="middle" fill="#142029">Stack(F, C)</text>
+<line x1="380.0" y1="409.0" x2="148.0" y2="525.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<rect x="116.8" y="579.0" width="106.4" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="170.0" y="601.2" font-size="15" text-anchor="middle" fill="#142029">Stack(F, G)</text>
+<line x1="380.0" y1="409.0" x2="191.3" y2="577.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<rect x="246.8" y="609.0" width="106.4" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="300.0" y="631.2" font-size="15" text-anchor="middle" fill="#142029">Stack(F, J)</text>
+<line x1="380.0" y1="409.0" x2="307.0" y2="607.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<rect x="376.8" y="609.0" width="106.4" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="430.0" y="631.2" font-size="15" text-anchor="middle" fill="#142029">Stack(F, K)</text>
+<line x1="380.0" y1="409.0" x2="425.6" y2="607.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<rect x="506.8" y="609.0" width="106.4" height="34.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.4"/><text x="560.0" y="631.2" font-size="15" text-anchor="middle" fill="#142029">Stack(F, P)</text>
+<line x1="380.0" y1="409.0" x2="544.2" y2="607.0" stroke="#142029" stroke-width="1.3" marker-end="url(#f74a)"/>
+<text x="990.0" y="640.0" font-size="12" text-anchor="end" fill="#54646f" font-style="italic">short arrows: further successors, not drawn</text>
+</svg>

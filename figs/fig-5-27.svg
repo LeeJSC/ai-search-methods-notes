@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" role="img" aria-label="SMGS on termination: a sparse path Start - relay - relay - dense part - Goal; each PruneClosed call left one relay layer, and the unpruned CLOSED region still holds the dense path to the goal." font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">
+<title>SMGS on termination: a sparse path Start - relay - relay - dense part - Goal; each PruneClosed call left one relay layer, and the unpruned CLOSED region still holds the dense path to the goal.</title>
+<defs><marker id="f5-27-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f5-27-t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f5-27-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fb5c2"/></marker><marker id="f5-27-o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f5-27-k" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker></defs>
+<rect x="0" y="0" width="1040" height="560" fill="#ffffff"/>
+<ellipse cx="520" cy="320" rx="450" ry="150" fill="#e8eef2" stroke="none" stroke-width="0"/>
+<ellipse cx="520" cy="320" rx="456" ry="156" fill="none" stroke="#c9d6dd" stroke-width="12"/>
+<ellipse cx="520" cy="320" rx="447" ry="147" fill="none" stroke="#5b6b75" stroke-width="7"/>
+<ellipse cx="400" cy="320" rx="330" ry="128" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6" stroke-dasharray="9 6"/>
+<ellipse cx="260" cy="320" rx="190" ry="82" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6" stroke-dasharray="9 6"/>
+<line x1="781" y1="320" x2="741" y2="320" stroke="#142029" stroke-width="1.6" marker-end="url(#f5-27-k)"/>
+<line x1="841" y1="320" x2="801" y2="320" stroke="#142029" stroke-width="1.6" marker-end="url(#f5-27-k)"/>
+<line x1="896" y1="320" x2="861" y2="320" stroke="#142029" stroke-width="1.6" marker-end="url(#f5-27-k)"/>
+<line x1="956" y1="320" x2="916" y2="320" stroke="#142029" stroke-width="1.6" marker-end="url(#f5-27-k)"/>
+<line x1="720" y1="320" x2="462" y2="320" stroke="#0b7285" stroke-width="1.8" stroke-dasharray="3 4" marker-end="url(#f5-27-t)"/>
+<line x1="440" y1="320" x2="129" y2="320" stroke="#0b7285" stroke-width="1.8" stroke-dasharray="3 4" marker-end="url(#f5-27-t)"/>
+<circle cx="790" cy="320" r="9" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<circle cx="790" cy="320" r="4.5" fill="none" stroke="#5b6b75" stroke-width="1"/>
+<circle cx="850" cy="320" r="9" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<circle cx="850" cy="320" r="4.5" fill="none" stroke="#5b6b75" stroke-width="1"/>
+<circle cx="905" cy="320" r="9" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<circle cx="905" cy="320" r="4.5" fill="none" stroke="#5b6b75" stroke-width="1"/>
+<rect x="440" y="310" width="20" height="20" rx="2" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8"/>
+<rect x="720" y="310" width="20" height="20" rx="2" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="115" cy="320" r="12" fill="#ffffff" stroke="#142029" stroke-width="3"/>
+<text x="60" y="250" font-size="15" fill="#142029" text-anchor="middle" font-weight="600">Start</text>
+<circle cx="967" cy="320" r="11" fill="#142029" stroke="#142029" stroke-width="1.6"/>
+<text x="991" y="326" font-size="15" fill="#142029" text-anchor="start" font-weight="600">Goal</text>
+<line x1="300" y1="74.5" x2="300" y2="240" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="300" cy="240" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<line x1="343.2" y1="74.5" x2="560" y2="200" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="560" cy="200" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="120" y="22" width="233.2" height="52.5" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="236.6" y="44.3" font-size="14" fill="#142029" text-anchor="middle">Each call to PruneClosed left</text>
+<text x="236.6" y="62.8" font-size="14" fill="#142029" text-anchor="middle">one layer of relay nodes</text>
+<line x1="850" y1="74.5" x2="850" y2="304" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="850" cy="304" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="640" y="22" width="248" height="52.5" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="764" y="44.3" font-size="14" fill="#142029" text-anchor="middle">CLOSED nodes never pruned still</text>
+<text x="764" y="62.8" font-size="14" fill="#142029" text-anchor="middle">hold the full (dense) path here</text>
+<text x="520" y="515" font-size="13" fill="#54646f" text-anchor="middle">Dotted teal: sparse steps between relays, each solved again recursively.  Solid: dense path.</text>
+<text x="520" y="538" font-size="13" fill="#54646f" text-anchor="middle">Inside the dashed ellipses CLOSED has been pruned; the shaded band is CLOSED not yet pruned.</text>
+</svg>

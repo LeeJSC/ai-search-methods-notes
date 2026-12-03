@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="Prisoner's Dilemma payoff matrix">
+<title>Prisoner's Dilemma payoff matrix</title>
+<rect x="0" y="0" width="640" height="210" fill="#ffffff"/>
+<rect x="30" y="30" width="580" height="44" rx="0" fill="#e8eef2" stroke="none" stroke-width="1.5"/>
+<text x="44" y="58" font-size="14" text-anchor="start" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-weight="600">Payoff: yours / his</text>
+<text x="325" y="58" font-size="14" text-anchor="middle" fill="#0b7285" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-weight="600">You confess</text>
+<text x="515" y="58" font-size="14" text-anchor="middle" fill="#0b7285" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-weight="600">You deny</text>
+<text x="44" y="102" font-size="14" text-anchor="start" fill="#b45309" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-weight="600">He confesses</text>
+<text x="325" y="102" font-size="15" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace"><tspan fill="#0b7285" font-weight="700">−100</tspan><tspan fill="#54646f">  /  </tspan><tspan fill="#b45309">−100</tspan></text>
+<text x="515" y="102" font-size="15" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace"><tspan fill="#0b7285" font-weight="700">−200</tspan><tspan fill="#54646f">  /  </tspan><tspan fill="#b45309">−10</tspan></text>
+<text x="44" y="146" font-size="14" text-anchor="start" fill="#b45309" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-weight="600">He denies</text>
+<text x="325" y="146" font-size="15" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace"><tspan fill="#0b7285" font-weight="700">−10</tspan><tspan fill="#54646f">  /  </tspan><tspan fill="#b45309">−200</tspan></text>
+<text x="515" y="146" font-size="15" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace"><tspan fill="#0b7285" font-weight="700">−50</tspan><tspan fill="#54646f">  /  </tspan><tspan fill="#b45309">−50</tspan></text>
+<line x1="30" y1="30" x2="610" y2="30" stroke="#5b6b75" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="30" y1="74" x2="610" y2="74" stroke="#5b6b75" stroke-width="1.1" stroke-linecap="butt"/>
+<line x1="30" y1="118" x2="610" y2="118" stroke="#5b6b75" stroke-width="1.1" stroke-linecap="butt"/>
+<line x1="30" y1="162" x2="610" y2="162" stroke="#5b6b75" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="30" y1="30" x2="30" y2="162" stroke="#5b6b75" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="230" y1="30" x2="230" y2="162" stroke="#5b6b75" stroke-width="1.1" stroke-linecap="butt"/>
+<line x1="420" y1="30" x2="420" y2="162" stroke="#5b6b75" stroke-width="1.1" stroke-linecap="butt"/>
+<line x1="610" y1="30" x2="610" y2="162" stroke="#5b6b75" stroke-width="1.6" stroke-linecap="butt"/>
+<text x="320" y="196" font-size="12" text-anchor="middle" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif"><tspan fill="#54646f">Each cell: </tspan><tspan fill="#0b7285" font-weight="600">your payoff</tspan><tspan fill="#54646f"> / </tspan><tspan fill="#b45309" font-weight="600">his payoff</tspan><tspan fill="#54646f"> (higher is better for that player)</tspan></text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="386" viewBox="0 0 860 386" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Artificial neuron computing y from inputs x1 to xn">
+<title>Artificial neuron computing y from inputs x1 to xn</title>
+<defs><marker id="a420" viewBox="0 0 11 11" refX="10.5" refY="5.5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L11,5.5 L0,11 z" fill="#142029"/></marker></defs>
+<rect width="860" height="386" fill="#ffffff"/>
+<path d="M188.4,63.9 L293.1,142.7" stroke="#142029" stroke-width="1.8" marker-end="url(#a420)"/>
+<text x="174.9" y="54.7" font-size="17" fill="#142029" text-anchor="middle" font-style="italic">x<tspan font-size="12" dy="4">1</tspan></text>
+<path d="M130.8,110 L278,160" stroke="#142029" stroke-width="1.8" marker-end="url(#a420)"/>
+<text x="111.8" y="106" font-size="17" fill="#142029" text-anchor="middle" font-style="italic">x<tspan font-size="12" dy="4">2</tspan></text>
+<path d="M106.8,151.3 L271.8,175.5" stroke="#142029" stroke-width="1.8" marker-end="url(#a420)"/>
+<path d="M100,190 L270,190" stroke="#142029" stroke-width="1.8" marker-end="url(#a420)"/>
+<path d="M106.8,228.7 L271.8,204.5" stroke="#142029" stroke-width="1.8" marker-end="url(#a420)"/>
+<path d="M130.8,270 L278,220" stroke="#142029" stroke-width="1.8" marker-end="url(#a420)"/>
+<path d="M188.4,316.1 L293.1,237.3" stroke="#142029" stroke-width="1.8" marker-end="url(#a420)"/>
+<text x="174.9" y="335.3" font-size="17" fill="#142029" text-anchor="middle" font-style="italic">x<tspan font-size="12" dy="4">n</tspan></text>
+<text x="80" y="195" font-size="20" fill="#54646f" text-anchor="middle">⋮</text>
+<circle cx="330" cy="190" r="34" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<text x="330" y="198" font-size="24" fill="#142029" text-anchor="middle" font-style="italic">f</text>
+<path d="M378,190 H590" stroke="#142029" stroke-width="1.8" marker-end="url(#a420)"/>
+<text x="605" y="196" font-size="18" fill="#142029"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan><tspan font-size="12" dy="4">1</tspan><tspan dy="-4">, </tspan><tspan font-style="italic">x</tspan><tspan font-size="12" dy="4">2</tspan><tspan dy="-4">, …, </tspan><tspan font-style="italic">x</tspan><tspan font-size="12" dy="4">n</tspan><tspan dy="-4">)</tspan></text>
+<text x="20" y="372" font-size="12.5" fill="#54646f">Each incoming arrow carries the output of another neuron; the unit combines all n inputs into one output.</text>
+</svg>

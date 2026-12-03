@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f72-t f72-d">
+<title id="f72-t">Blocks world: given state and goal</title>
+<desc id="f72-d">Given state, towers listed top to bottom: A on B; C on D on E; F on G on H on I; J alone; K on L on M on N on O; P on Q; all bottom blocks on the table; the robot arm (top left) is empty. Goal drawing: G on A, and B on J. Goal = on(G, A) and on(B, J).</desc>
+<defs></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<path d="M75.6,18.0 V42.2 H55.8 V66.4 H64.6 V52.1 H95.4 V66.4 H104.2 V42.2 H84.4 V18.0" stroke="#142029" stroke-width="1.8" fill="#e8eef2" stroke-linejoin="round"/>
+<rect x="24.0" y="262.0" width="540.0" height="11.0" rx="2" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<rect x="139.0" y="222.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="159.0" y="248.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">B</text>
+<rect x="139.0" y="182.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="159.0" y="208.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">A</text>
+<rect x="193.0" y="222.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="213.0" y="248.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">E</text>
+<rect x="193.0" y="182.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="213.0" y="208.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">D</text>
+<rect x="193.0" y="142.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="213.0" y="168.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">C</text>
+<rect x="247.0" y="222.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="267.0" y="248.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">I</text>
+<rect x="247.0" y="182.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="267.0" y="208.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">H</text>
+<rect x="247.0" y="142.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="267.0" y="168.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">G</text>
+<rect x="247.0" y="102.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="267.0" y="128.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">F</text>
+<rect x="301.0" y="222.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="321.0" y="248.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">J</text>
+<rect x="355.0" y="222.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="375.0" y="248.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">O</text>
+<rect x="355.0" y="182.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="375.0" y="208.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">N</text>
+<rect x="355.0" y="142.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="375.0" y="168.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">M</text>
+<rect x="355.0" y="102.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="375.0" y="128.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">L</text>
+<rect x="355.0" y="62.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="375.0" y="88.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">K</text>
+<rect x="409.0" y="222.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="429.0" y="248.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">Q</text>
+<rect x="409.0" y="182.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="429.0" y="208.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">P</text>
+<rect x="660.0" y="262.0" width="216.0" height="11.0" rx="2" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<rect x="721.0" y="222.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="741.0" y="248.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">A</text>
+<rect x="721.0" y="182.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="741.0" y="208.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">G</text>
+<rect x="775.0" y="222.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="795.0" y="248.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">J</text>
+<rect x="775.0" y="182.0" width="40.0" height="40.0" rx="0" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="795.0" y="208.8" font-size="19" text-anchor="middle" fill="#142029" font-weight="600">B</text>
+<text x="294.0" y="304.0" font-size="16" text-anchor="middle" fill="#142029" font-weight="600">The given state</text>
+<text x="768.0" y="304.0" font-size="16" text-anchor="middle" fill="#142029" font-weight="600">The goal = on(G, A) ∧ on(B, J)</text>
+<text x="294.0" y="324.0" font-size="12" text-anchor="middle" fill="#54646f" font-style="italic">specified completely</text>
+<text x="768.0" y="324.0" font-size="12" text-anchor="middle" fill="#54646f" font-style="italic">only these two facts are required</text>
+</svg>

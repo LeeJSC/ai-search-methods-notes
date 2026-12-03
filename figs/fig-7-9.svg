@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="778" height="568" viewBox="0 0 778 568" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f79-t f79-d">
+<title id="f79-t">Goal Stack Planning (GSP) (own-words pseudocode)</title>
+<desc id="f79-d">Algorithm card: GSP keeps goals and actions on a stack, commits to an action when its preconditions hold, progresses the state, and re-checks a conjunction that was undone.</desc>
+<defs></defs>
+<rect width="778" height="568" fill="#ffffff"/>
+<rect x="1.0" y="1.0" width="776.0" height="566.0" rx="10" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<path d="M1,11 Q1,1 11,1 H767 Q777,1 777,11 V52 H1 z" fill="#d3edf2"/>
+<line x1="1.0" y1="52.0" x2="777.0" y2="52.0" stroke="#5b6b75" stroke-width="1"/>
+<text x="22.0" y="33.0" font-size="18" text-anchor="start" fill="#142029" font-weight="600">Goal Stack Planning (GSP)</text>
+<text x="756.0" y="33.0" font-size="13" text-anchor="end" fill="#0b7285">cf. Fig 7.9, p. 272</text>
+<line x1="53.2" y1="64.0" x2="53.2" y2="508.0" stroke="#e8eef2" stroke-width="2"/>
+<text x="61.2" y="84" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" font-weight="600" xml:space="preserve">GSP(givenState, givenGoal, actions)</text>
+<text x="38.8" y="106.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1</text>
+<text x="61.2" y="106" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  state ← givenState;  plan ← ()</text>
+<text x="38.8" y="128.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">2</text>
+<text x="61.2" y="128" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  stack ← an empty stack</text>
+<text x="38.8" y="150.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">3</text>
+<text x="61.2" y="150" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  PushSet(givenGoal, stack)            <tspan fill="#54646f" font-style="italic">// the whole goal, then its members</tspan></text>
+<text x="38.8" y="172.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">4</text>
+<text x="61.2" y="172" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  while stack is not empty</text>
+<text x="38.8" y="194.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">5</text>
+<text x="61.2" y="194" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     x ← Pop(stack)</text>
+<text x="38.8" y="216.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">6</text>
+<text x="61.2" y="216" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     case x is an action:              <tspan fill="#54646f" font-style="italic">// its preconditions were just confirmed</tspan></text>
+<text x="38.8" y="238.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">7</text>
+<text x="61.2" y="238" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">        plan ← (plan · x)              <tspan fill="#54646f" font-style="italic">// commit: append at the end</tspan></text>
+<text x="38.8" y="260.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">8</text>
+<text x="61.2" y="260" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">        state ← Progress(x, state)</text>
+<text x="38.8" y="282.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">9</text>
+<text x="61.2" y="282" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     case x is a conjunction C of goal predicates:</text>
+<text x="38.8" y="304.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">10</text>
+<text x="61.2" y="304" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">        if some g ∈ C is not in state  <tspan fill="#54646f" font-style="italic">// the extra check: a subgoal was undone</tspan></text>
+<text x="38.8" y="326.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11</text>
+<text x="61.2" y="326" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           PushSet(C, stack)           <tspan fill="#54646f" font-style="italic">// work on the whole set again</tspan></text>
+<text x="38.8" y="348.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">12</text>
+<text x="61.2" y="348" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     case x is a single predicate:</text>
+<text x="38.8" y="370.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">13</text>
+<text x="61.2" y="370" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">        if x ∉ state                   <tspan fill="#54646f" font-style="italic">// if x already holds, just drop it</tspan></text>
+<text x="38.8" y="392.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">14</text>
+<text x="61.2" y="392" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           CHOOSE an action a whose add list contains x</text>
+<text x="38.8" y="414.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">15</text>
+<text x="61.2" y="414" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           if there is no such action</text>
+<text x="38.8" y="436.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">16</text>
+<text x="61.2" y="436" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">              return FAILURE</text>
+<text x="38.8" y="458.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">17</text>
+<text x="61.2" y="458" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           Push(a, stack)              <tspan fill="#54646f" font-style="italic">// a waits underneath its preconditions</tspan></text>
+<text x="38.8" y="480.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">18</text>
+<text x="61.2" y="480" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           PushSet(Preconditions(a), stack)</text>
+<text x="38.8" y="502.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">19</text>
+<text x="61.2" y="502" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  return plan                          <tspan fill="#54646f" font-style="italic">// the stack is empty</tspan></text>
+<text x="22.0" y="550.0" font-size="12" text-anchor="start" fill="#54646f" font-style="italic">Course page’s own-words pseudocode (not the book’s listing); the figure’s misprinted tests are written as intended.</text>
+</svg>

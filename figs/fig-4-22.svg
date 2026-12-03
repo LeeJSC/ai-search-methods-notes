@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Two recurrent genotype graphs and the block bodies they grow">
+<title>Two recurrent genotype graphs and the block bodies they grow</title>
+<defs><marker id="a422" viewBox="0 0 10 10" refX="9.5" refY="5.0" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5.0 L0,10 z" fill="#142029"/></marker><marker id="a422g" viewBox="0 0 18 18" refX="17.5" refY="9.0" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L18,9.0 L0,18 z" fill="#b45309"/></marker></defs>
+<rect width="900" height="560" fill="#ffffff"/>
+<ellipse cx="150" cy="120" rx="72" ry="36" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8"/>
+<text x="150" y="125" font-size="14" fill="#142029" text-anchor="middle" font-weight="600">Segment</text>
+<path d="M110.4,90.1 C100.4,30.1 9.4,74.6 75.4,114.6" fill="none" stroke="#142029" stroke-width="1.6" marker-end="url(#a422)"/>
+<path d="M189.6,90.1 C199.6,30.1 290.6,74.6 224.6,114.6" fill="none" stroke="#142029" stroke-width="1.6" marker-end="url(#a422)"/>
+<ellipse cx="150" cy="330" rx="64" ry="36" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8"/>
+<text x="150" y="326.5" font-size="14" fill="#142029" text-anchor="middle" font-weight="600">Leg</text>
+<text x="150" y="343.5" font-size="14" fill="#142029" text-anchor="middle" font-weight="600">segment</text>
+<ellipse cx="150" cy="470" rx="64" ry="36" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8"/>
+<text x="150" y="466.5" font-size="14" fill="#142029" text-anchor="middle" font-weight="600">Body</text>
+<text x="150" y="483.5" font-size="14" fill="#142029" text-anchor="middle" font-weight="600">segment</text>
+<path d="M185.2,300.1 C195.2,240.1 282.7,284.6 216.7,324.6" fill="none" stroke="#142029" stroke-width="1.6" marker-end="url(#a422)"/>
+<path d="M185.2,440.1 C195.2,380.1 282.7,424.6 216.7,464.6" fill="none" stroke="#142029" stroke-width="1.6" marker-end="url(#a422)"/>
+<path d="M150,434 V372" stroke="#142029" stroke-width="1.6" marker-end="url(#a422)"/>
+<path d="M120,438 C80,420 80,390 112,368" fill="none" stroke="#142029" stroke-width="1.6" marker-end="url(#a422)"/>
+<text x="150" y="30" font-size="13" fill="#54646f" text-anchor="middle">genotype (directed graph)</text>
+<text x="560" y="30" font-size="13" fill="#54646f" text-anchor="middle">phenotype (body grown from it)</text>
+<path d="M290,130 h70" stroke="#b45309" stroke-width="7" marker-end="url(#a422g)"/>
+<path d="M290,400 h70" stroke="#b45309" stroke-width="7" marker-end="url(#a422g)"/>
+<rect x="525" y="213.7" width="70" height="12.6" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-90 560 220)"/>
+<rect x="523.6" y="160.5" width="47.6" height="8.6" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-122 547.4 164.8)"/>
+<rect x="504" y="134.6" width="32.4" height="5.8" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-154 520.2 137.5)"/>
+<rect x="483.7" y="129.1" width="22" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-186 494.7 131.6)"/>
+<rect x="470.4" y="134.9" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-218 477.9 137.4)"/>
+<rect x="469.6" y="127" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-154 477.1 129.5)"/>
+<rect x="488.8" y="118.6" width="22" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-122 499.9 121.1)"/>
+<rect x="479.8" y="106" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-154 487.3 108.5)"/>
+<rect x="486.5" y="101.8" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-90 494 104.3)"/>
+<rect x="518.6" y="125.5" width="32.4" height="5.8" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-90 534.8 128.4)"/>
+<rect x="517.9" y="100.4" width="22" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-122 528.9 102.9)"/>
+<rect x="508.9" y="87.8" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-154 516.4 90.3)"/>
+<rect x="515.6" y="83.6" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-90 523.1 86.1)"/>
+<rect x="529.6" y="100.4" width="22" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-58 540.6 102.9)"/>
+<rect x="539" y="83.6" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-90 546.4 86.1)"/>
+<rect x="545.7" y="87.8" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-26 553.2 90.3)"/>
+<rect x="548.8" y="160.5" width="47.6" height="8.6" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-58 572.6 164.8)"/>
+<rect x="569" y="125.5" width="32.4" height="5.8" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-90 585.2 128.4)"/>
+<rect x="568.4" y="100.4" width="22" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-122 579.4 102.9)"/>
+<rect x="559.4" y="87.8" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-154 566.8 90.3)"/>
+<rect x="566.1" y="83.6" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-90 573.6 86.1)"/>
+<rect x="580.1" y="100.4" width="22" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-58 591.1 102.9)"/>
+<rect x="589.4" y="83.6" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-90 596.9 86.1)"/>
+<rect x="596.1" y="87.8" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-26 603.6 90.3)"/>
+<rect x="583.6" y="134.6" width="32.4" height="5.8" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-26 599.8 137.5)"/>
+<rect x="609.1" y="118.6" width="22" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-58 620.1 121.1)"/>
+<rect x="618.5" y="101.8" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-90 626 104.3)"/>
+<rect x="625.2" y="106" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-26 632.7 108.5)"/>
+<rect x="614.3" y="129.1" width="22" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(6 625.3 131.6)"/>
+<rect x="635.4" y="127" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-26 642.9 129.5)"/>
+<rect x="634.6" y="134.9" width="15" height="5" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(38 642.1 137.4)"/>
+<rect x="541" y="308" width="38" height="44" rx="2" fill="#fbead6" stroke="#142029" stroke-width="1.5" transform="rotate(0 560 330)"/>
+<rect x="481" y="322" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(8 511 330)"/>
+<rect x="423" y="332" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(22 453 340)"/>
+<rect x="579" y="322" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-8 609 330)"/>
+<rect x="637" y="332" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-22 667 340)"/>
+<rect x="541" y="356" width="38" height="44" rx="2" fill="#fbead6" stroke="#142029" stroke-width="1.5" transform="rotate(0 560 378)"/>
+<rect x="481" y="370" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(8 511 378)"/>
+<rect x="423" y="380" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(22 453 388)"/>
+<rect x="579" y="370" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-8 609 378)"/>
+<rect x="637" y="380" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-22 667 388)"/>
+<rect x="541" y="404" width="38" height="44" rx="2" fill="#fbead6" stroke="#142029" stroke-width="1.5" transform="rotate(0 560 426)"/>
+<rect x="481" y="418" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(8 511 426)"/>
+<rect x="423" y="428" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(22 453 436)"/>
+<rect x="579" y="418" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-8 609 426)"/>
+<rect x="637" y="428" width="60" height="16" rx="2" fill="#e8eef2" stroke="#142029" stroke-width="1.5" transform="rotate(-22 667 436)"/>
+<text x="735" y="345" font-size="12.5" fill="#54646f">3 body segments</text>
+<text x="735" y="362" font-size="12.5" fill="#54646f">(body self-link)</text>
+<text x="735" y="388" font-size="12.5" fill="#54646f">2 legs per segment</text>
+<text x="735" y="405" font-size="12.5" fill="#54646f">(two body→leg links)</text>
+<text x="735" y="431" font-size="12.5" fill="#54646f">2 parts per leg</text>
+<text x="735" y="448" font-size="12.5" fill="#54646f">(leg self-link)</text>
+<text x="735" y="150" font-size="12.5" fill="#54646f">each segment grows</text>
+<text x="735" y="167" font-size="12.5" fill="#54646f">two smaller ones</text>
+<text x="735" y="184" font-size="12.5" fill="#54646f">(two self-links)</text>
+<text x="20" y="545" font-size="12.5" fill="#54646f">Schematic in 2-D; recursion depths are illustrative. A link in the genotype says where a copy of a part is attached.</text>
+</svg>

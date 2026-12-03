@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="857" height="308" viewBox="0 0 857 308" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Algorithm card: Ant Colony Optimization for the TSP">
+<title>Algorithm card: Ant Colony Optimization for the TSP</title>
+<rect width="857" height="308" fill="#ffffff"/>
+<rect x="6" y="6" width="845.2" height="296" rx="12" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<path d="M6,52 V18 a12,12 0 0 1 12,-12 H839.2 a12,12 0 0 1 12,12 V52 Z" fill="#d3edf2"/>
+<line x1="6" y1="52" x2="851.2" y2="52" stroke="#5b6b75" stroke-width="1"/>
+<text x="22" y="34" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14.5" font-weight="700" fill="#142029" xml:space="preserve"><tspan>TSPACO(m)</tspan></text>
+<text x="427" y="34" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- m ants, n cities</tspan></text>
+<text x="38.2" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">1</text>
+<text x="54.4" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>τ</tspan><tspan dy="4.3" font-size="9.7">ij</tspan><tspan dy="-4.3"> ← Δ on every edge i–j</tspan></text>
+<text x="443.2" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- the same small positive amount</tspan></text>
+<text x="38.2" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">2</text>
+<text x="54.4" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>bestTour ← none</tspan></text>
+<text x="38.2" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">3</text>
+<text x="54.4" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>repeat</tspan></text>
+<text x="443.2" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- one round: every ant builds a full tour</tspan></text>
+<rect x="12" y="138" width="833.2" height="24" rx="4" fill="#fdf0c8"/>
+<text x="38.2" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">4</text>
+<text x="86.8" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>each ant k = 1 … m builds a tour city by city, choosing every next city by Eq 4.10</tspan></text>
+<text x="38.2" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">5</text>
+<text x="86.8" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>if this round&#x27;s shortest tour beats bestTour then bestTour ← it</tspan></text>
+<rect x="12" y="186" width="833.2" height="24" rx="4" fill="#fdf0c8"/>
+<text x="38.2" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">6</text>
+<text x="86.8" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>update every τ</tspan><tspan dy="4.3" font-size="9.7">ij</tspan><tspan dy="-4.3"> by Eqs 4.7–4.9: evaporate by (1 − ρ), add Q/L</tspan><tspan dy="4.3" font-size="9.7">k</tspan><tspan dy="-4.3"> for each ant k that used i–j</tspan></text>
+<text x="38.2" y="226.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">7</text>
+<text x="54.4" y="226.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>until a stopping rule fixed in advance holds</tspan></text>
+<text x="38.2" y="250.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">8</text>
+<text x="54.4" y="250.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>return bestTour</tspan></text>
+<text x="22" y="286" font-size="12" fill="#54646f">Our own-words pseudocode from the course notes; it follows Khemani Fig 4.25 (p. 160) but is not the book’s text. Shaded lines = key steps.</text>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1088" height="600" viewBox="0 0 1088 600" role="img" aria-label="Divide-and-conquer Beam Stack Search deep in the search: only four layers of width w are stored (RELAY, CLOSED, OPEN and CLOSED, OPEN), all under the upper bound U." font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">
+<title>Divide-and-conquer Beam Stack Search deep in the search: only four layers of width w are stored (RELAY, CLOSED, OPEN and CLOSED, OPEN), all under the upper bound U.</title>
+<defs><marker id="f5-32-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f5-32-t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f5-32-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fb5c2"/></marker><marker id="f5-32-o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f5-32-k" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker></defs>
+<rect x="0" y="0" width="1088" height="600" fill="#ffffff"/>
+<g transform="scale(0.8)">
+<path d="M680,30 C640,400 300,600 30,690" stroke="#142029" stroke-width="2.4" fill="none"/>
+<path d="M680,30 C720,400 1060,600 1330,690" stroke="#142029" stroke-width="2.4" fill="none"/>
+<path d="M120,605 C420,690 705,610 712,115" stroke="#142029" stroke-width="1.6" fill="none" stroke-dasharray="8 6"/>
+<line x1="584" y1="328" x2="498" y2="552" stroke="#5b6b75" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="635" y1="328" x2="572" y2="494" stroke="#5b6b75" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="584" y="315" width="12" height="14" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.6"/>
+<rect x="597" y="315" width="12" height="14" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.6"/>
+<rect x="610" y="315" width="12" height="14" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.6"/>
+<rect x="623" y="315" width="12" height="14" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="540" cy="500" r="6.5" fill="#5b6b75" stroke="#142029" stroke-width="1"/>
+<circle cx="554" cy="500" r="6.5" fill="#5b6b75" stroke="#142029" stroke-width="1"/>
+<circle cx="568" cy="500" r="6.5" fill="#5b6b75" stroke="#142029" stroke-width="1"/>
+<circle cx="512" cy="528" r="6.5" fill="#5b6b75" stroke="#142029" stroke-width="1.1"/>
+<circle cx="526" cy="528" r="6.5" fill="#5b6b75" stroke="#142029" stroke-width="1.1"/>
+<circle cx="540" cy="528" r="6.5" fill="#ffffff" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="554" cy="528" r="6.5" fill="#ffffff" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="500" cy="556" r="6.5" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<circle cx="514" cy="556" r="6.5" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<circle cx="528" cy="556" r="6.5" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<line x1="395.1" y1="224" x2="584" y2="322" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="584" cy="322" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="350" y="190" width="55.1" height="34" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="377.6" y="212.3" font-size="14" fill="#142029" text-anchor="middle">RELAY</text>
+<line x1="322.5" y1="304" x2="533" y2="500" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="533" cy="500" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="270" y="270" width="62.5" height="34" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="301.3" y="292.3" font-size="14" fill="#142029" text-anchor="middle">CLOSED</text>
+<line x1="209.3" y1="379" x2="505" y2="528" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="505" cy="528" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="90" y="345" width="129.3" height="34" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="154.7" y="367.3" font-size="14" fill="#142029" text-anchor="middle">OPEN and CLOSED</text>
+<line x1="147.7" y1="454" x2="493" y2="556" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="493" cy="556" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="110" y="420" width="47.7" height="34" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="133.8" y="442.3" font-size="14" fill="#142029" text-anchor="middle">OPEN</text>
+<line x1="770" y1="560" x2="658.7" y2="412.3" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="658.7" cy="412.3" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="760" y="560" width="203.5" height="34" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="861.8" y="582.3" font-size="14" fill="#142029" text-anchor="middle">Upper bound U on f-values</text>
+<text x="680" y="732" font-size="13" fill="#54646f" text-anchor="middle">Only these 4 layers (at most w nodes each) are kept in memory, plus one [f_min, f_max) window per layer on the beam stack.</text>
+<circle cx="1000" cy="650" r="6.5" fill="#5b6b75" stroke="#142029" stroke-width="1.6"/>
+<text x="1014" y="655" font-size="13" fill="#54646f" text-anchor="start">CLOSED</text>
+<circle cx="1090" cy="650" r="6.5" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="1104" y="655" font-size="13" fill="#54646f" text-anchor="start">OPEN</text>
+<rect x="1164" y="643" width="12" height="14" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.6"/>
+<text x="1184" y="655" font-size="13" fill="#54646f" text-anchor="start">relay</text>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="216" viewBox="0 0 640 216" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f712-t f712-d">
+<title id="f712-t">PlanProgress: run a plan forward (own-words pseudocode)</title>
+<desc id="f712-d">Algorithm card: PlanProgress progresses the state over each action of the plan in turn and returns the final state.</desc>
+<defs></defs>
+<rect width="640" height="216" fill="#ffffff"/>
+<rect x="1.0" y="1.0" width="638.0" height="214.0" rx="10" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<path d="M1,11 Q1,1 11,1 H629 Q639,1 639,11 V52 H1 z" fill="#d3edf2"/>
+<line x1="1.0" y1="52.0" x2="639.0" y2="52.0" stroke="#5b6b75" stroke-width="1"/>
+<text x="22.0" y="33.0" font-size="18" text-anchor="start" fill="#142029" font-weight="600">PlanProgress: run a plan forward</text>
+<text x="618.0" y="33.0" font-size="13" text-anchor="end" fill="#0b7285">cf. Fig 7.12, p. 278</text>
+<line x1="53.2" y1="64.0" x2="53.2" y2="156.0" stroke="#e8eef2" stroke-width="2"/>
+<text x="61.2" y="84" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" font-weight="600" xml:space="preserve">PlanProgress(plan, state)</text>
+<text x="38.8" y="106.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1</text>
+<text x="61.2" y="106" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  if Empty(plan)</text>
+<text x="38.8" y="128.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">2</text>
+<text x="61.2" y="128" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     return state</text>
+<text x="38.8" y="150.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">3</text>
+<text x="61.2" y="150" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  return PlanProgress(Tail(plan), Progress(Head(plan), state))</text>
+<text x="22.0" y="198.0" font-size="12" text-anchor="start" fill="#54646f" font-style="italic">Course page’s own-words pseudocode (not the book’s listing).</text>
+</svg>

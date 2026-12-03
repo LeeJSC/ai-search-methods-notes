@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="862" height="274" viewBox="0 0 862 274" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="2-city exchange on a path of 18 cities">
+<title>2-city exchange on a path of 18 cities</title>
+<rect width="862" height="274" fill="#ffffff"/>
+<line x1="40" y1="110" x2="86" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="86" y1="110" x2="132" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="132" y1="110" x2="178" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="270" y1="110" x2="316" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="316" y1="110" x2="362" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="362" y1="110" x2="408" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="408" y1="110" x2="454" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="454" y1="110" x2="500" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="500" y1="110" x2="546" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="546" y1="110" x2="592" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="684" y1="110" x2="730" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="730" y1="110" x2="776" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="776" y1="110" x2="822" y2="110" stroke="#142029" stroke-width="2"/>
+<path d="M178,110 C178,15 638,15 638,110" fill="none" stroke="#0b7285" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M270,110 C270,48 638,48 638,110" fill="none" stroke="#0b7285" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M224,110 C224,172 592,172 592,110" fill="none" stroke="#0b7285" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M224,110 C224,205 684,205 684,110" fill="none" stroke="#0b7285" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="40" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="86" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="132" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="178" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="224" cy="110" r="11" fill="#b45309" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="270" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="316" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="362" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="408" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="454" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="500" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="546" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="592" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="638" cy="110" r="11" fill="#b45309" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="684" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="730" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="776" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="822" cy="110" r="11" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<text x="224" y="214" font-size="12.5" fill="#b45309" text-anchor="middle">exchanged</text>
+<text x="638" y="214" font-size="12.5" fill="#b45309" text-anchor="middle">exchanged</text>
+<line x1="30" y1="236" x2="70" y2="236" stroke="#142029" stroke-width="2"/>
+<text x="78" y="240" font-size="12.5" fill="#54646f">edges kept</text>
+<line x1="180" y1="236" x2="220" y2="236" stroke="#0b7285" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="228" y="240" font-size="12.5" fill="#54646f">4 new edges: each shaded city joins the other's two old neighbours</text>
+<text x="30" y="260" font-size="12.5" fill="#54646f">The gaps beside the two shaded cities are the 4 edges removed from the linear (path) order.</text>
+</svg>

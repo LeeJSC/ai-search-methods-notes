@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 519" width="900" height="519" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">AlphaBeta algorithm card (Fig 8.24)</title>
+<desc id="d">The site's own 14-line AlphaBeta pseudocode: terminal nodes return e(j); MAX nodes raise alpha and return beta on a beta cutoff; MIN nodes lower beta and return alpha on an alpha cutoff.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker>
+<marker id="ahT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+<marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="ahI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker>
+</defs>
+<rect x="0" y="0" width="900" height="519" fill="#ffffff"/>
+<rect x="14" y="14" width="872" height="491" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2" rx="10"/>
+<rect x="14" y="14" width="872" height="46" fill="#d3edf2" stroke="none" stroke-width="0" rx="10"/>
+<rect x="14" y="44" width="872" height="16" fill="#d3edf2" stroke="none" stroke-width="0"/>
+<text x="34" y="43" font-size="17" fill="#142029" font-weight="700">AlphaBeta(j, α, β)</text>
+<text x="866" y="43" font-size="13" fill="#0b7285" text-anchor="end" font-weight="600">site's own pseudocode (same logic as the book's)</text>
+<text x="40" y="84" font-size="13" fill="#142029" font-weight="700" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">AlphaBeta(j, α, β)                            </text>
+<text x="398.8" y="84" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// first call: AlphaBeta(root, −LARGE, +LARGE)</text>
+<text x="55.6" y="105" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1</text>
+<text x="55.6" y="105" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve"> if Terminal(j)</text>
+<text x="55.6" y="126" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">2</text>
+<text x="55.6" y="126" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     return e(j)</text>
+<text x="55.6" y="147" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">3</text>
+<text x="55.6" y="147" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve"> if j is a MAX node                         </text>
+<text x="398.8" y="147" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// an Alpha node: it can only raise α</text>
+<text x="55.6" y="168" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">4</text>
+<text x="55.6" y="168" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     for i ← 1 to b</text>
+<text x="55.6" y="189" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">5</text>
+<text x="55.6" y="189" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         α ← Max(α, AlphaBeta(j<tspan baseline-shift="sub" font-size="10">i</tspan>, α, β))    </text>
+<text x="398.8" y="189" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// search child i inside the window</text>
+<text x="55.6" y="210" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">6</text>
+<text x="55.6" y="210" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         if α ≥ β                           </text>
+<text x="398.8" y="210" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// a MIN ancestor will never let play reach j</text>
+<text x="55.6" y="231" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">7</text>
+<text x="55.6" y="231" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">             return β                       </text>
+<text x="398.8" y="231" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// β cutoff: children i+1 … b are skipped</text>
+<text x="55.6" y="252" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">8</text>
+<text x="55.6" y="252" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     return α                               </text>
+<text x="398.8" y="252" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// every child was searched</text>
+<text x="55.6" y="273" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">9</text>
+<text x="55.6" y="273" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve"> else                                       </text>
+<text x="398.8" y="273" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// a MIN (Beta) node: it can only lower β</text>
+<text x="55.6" y="294" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">10</text>
+<text x="55.6" y="294" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     for i ← 1 to b</text>
+<text x="55.6" y="315" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11</text>
+<text x="55.6" y="315" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         β ← Min(β, AlphaBeta(j<tspan baseline-shift="sub" font-size="10">i</tspan>, α, β))</text>
+<text x="55.6" y="336" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">12</text>
+<text x="55.6" y="336" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         if α ≥ β                           </text>
+<text x="398.8" y="336" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// a MAX ancestor already has something as good</text>
+<text x="55.6" y="357" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">13</text>
+<text x="55.6" y="357" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">             return α                       </text>
+<text x="398.8" y="357" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// α cutoff: children i+1 … b are skipped</text>
+<text x="55.6" y="378" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">14</text>
+<text x="55.6" y="378" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     return β                               </text>
+<text x="398.8" y="378" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// every child was searched</text>
+<line x1="34" y1="403" x2="866" y2="403" stroke="#e8eef2" stroke-width="1.5"/>
+<text x="34" y="425" font-size="13" fill="#54646f">α = best value MAX is already sure of on the path (lower bound); β = best for MIN (upper bound).</text>
+<text x="34" y="445" font-size="13" fill="#54646f">A MAX node that reaches α ≥ β stops and returns β (β cutoff); a MIN node returns α (α cutoff).</text>
+<text x="34" y="465" font-size="13" fill="#54646f">Children are searched left to right, each inside the current (α, β) window.</text>
+</svg>

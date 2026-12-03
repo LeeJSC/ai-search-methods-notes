@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="686" height="260" viewBox="0 0 686 260" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Algorithm card: Random Walk">
+<title>Algorithm card: Random Walk</title>
+<rect width="686" height="260" fill="#ffffff"/>
+<rect x="6" y="6" width="673.8" height="248" rx="12" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<path d="M6,52 V18 a12,12 0 0 1 12,-12 H667.8 a12,12 0 0 1 12,12 V52 Z" fill="#d3edf2"/>
+<line x1="6" y1="52" x2="679.8" y2="52" stroke="#5b6b75" stroke-width="1"/>
+<text x="22" y="34" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14.5" font-weight="700" fill="#142029" xml:space="preserve"><tspan>RandomWalk(start, n)</tspan></text>
+<text x="410.8" y="34" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- n = number of moves</tspan></text>
+<text x="38.2" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">1</text>
+<text x="54.4" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>current ← start</tspan></text>
+<text x="427" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- or a random candidate</tspan></text>
+<text x="38.2" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">2</text>
+<text x="54.4" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>bestNode ← current</tspan></text>
+<text x="38.2" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">3</text>
+<text x="54.4" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>repeat n times</tspan></text>
+<text x="38.2" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">4</text>
+<text x="86.8" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>current ← RandomChoose(MoveGen(current))</tspan></text>
+<text x="427" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- always move; h is ignored</tspan></text>
+<text x="38.2" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">5</text>
+<text x="86.8" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>if h(current) &gt; h(bestNode) then bestNode ← current</tspan></text>
+<text x="38.2" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">6</text>
+<text x="54.4" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>return bestNode</tspan></text>
+<text x="22" y="238" font-size="12" fill="#54646f">Our own-words pseudocode from the course notes; it follows Khemani Fig 4.3 (p. 123) but is not the book’s text.</text>
+</svg>

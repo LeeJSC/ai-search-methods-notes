@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">B* sample tree (Fig 8.35)</title>
+<desc id="d">Root (MAX) with children A (0.875, 20), B (0.445, 18), C (0.000, 10); A is explored, its children D (20, 0.875), E (60, 1.000), F (80, 1.000); D is chosen next.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker>
+<marker id="ahT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+<marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="ahI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker>
+</defs>
+<rect x="0" y="0" width="760" height="520" fill="#ffffff"/>
+<text x="30" y="30" font-size="15" fill="#142029" font-weight="600">B* sample tree: probability that each move reaches the target, and its real value</text>
+<line x1="380" y1="122" x2="200" y2="186" stroke="#142029" stroke-width="2"/>
+<line x1="380" y1="122" x2="380" y2="186" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="380" y1="122" x2="560" y2="186" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="200" y1="274" x2="120" y2="354" stroke="#142029" stroke-width="2"/>
+<line x1="200" y1="274" x2="200" y2="354" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="200" y1="274" x2="280" y2="354" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="348" y="58" width="64" height="64" fill="#fff" stroke="#142029" stroke-width="1.6"/>
+<text x="424" y="95" font-size="13" fill="#54646f">MAX to move</text>
+<circle cx="200" cy="230" r="44" fill="#d3edf2" stroke="#142029" stroke-width="1.5"/>
+<text x="200" y="216" font-size="16" fill="#142029" text-anchor="middle" font-weight="700">A</text>
+<text x="200" y="236" font-size="15" fill="#142029" text-anchor="middle">0.875</text>
+<text x="200" y="256" font-size="15" fill="#142029" text-anchor="middle">20</text>
+<circle cx="380" cy="230" r="44" fill="#fff" stroke="#142029" stroke-width="1.5"/>
+<text x="380" y="216" font-size="16" fill="#142029" text-anchor="middle" font-weight="700">B</text>
+<text x="380" y="236" font-size="15" fill="#142029" text-anchor="middle">0.445*</text>
+<text x="380" y="256" font-size="15" fill="#142029" text-anchor="middle">18</text>
+<circle cx="560" cy="230" r="44" fill="#fff" stroke="#142029" stroke-width="1.5"/>
+<text x="560" y="216" font-size="16" fill="#142029" text-anchor="middle" font-weight="700">C</text>
+<text x="560" y="236" font-size="15" fill="#142029" text-anchor="middle">0.000</text>
+<text x="560" y="256" font-size="15" fill="#142029" text-anchor="middle">10</text>
+<rect x="86" y="354" width="68" height="72" fill="#d3edf2" stroke="#142029" stroke-width="1.5"/>
+<text x="120" y="376" font-size="16" fill="#142029" text-anchor="middle" font-weight="700">D</text>
+<text x="120" y="396" font-size="15" fill="#142029" text-anchor="middle">20</text>
+<text x="120" y="416" font-size="15" fill="#142029" text-anchor="middle">0.875</text>
+<rect x="166" y="354" width="68" height="72" fill="#fff" stroke="#142029" stroke-width="1.5"/>
+<text x="200" y="376" font-size="16" fill="#142029" text-anchor="middle" font-weight="700">E</text>
+<text x="200" y="396" font-size="15" fill="#142029" text-anchor="middle">60</text>
+<text x="200" y="416" font-size="15" fill="#142029" text-anchor="middle">1.000</text>
+<rect x="246" y="354" width="68" height="72" fill="#fff" stroke="#142029" stroke-width="1.5"/>
+<text x="280" y="376" font-size="16" fill="#142029" text-anchor="middle" font-weight="700">F</text>
+<text x="280" y="396" font-size="15" fill="#142029" text-anchor="middle">80</text>
+<text x="280" y="416" font-size="15" fill="#142029" text-anchor="middle">1.000</text>
+<text x="610" y="224" font-size="13" fill="#54646f">circles: label,</text>
+<text x="610" y="242" font-size="13" fill="#54646f">probability, real value</text>
+<text x="330" y="384" font-size="13" fill="#54646f">boxes: label, real value,</text>
+<text x="330" y="402" font-size="13" fill="#54646f">probability</text>
+<text x="30" y="470" font-size="13" fill="#54646f">Solid edges: the nodes B* picks to explore. Children are ordered best-first for the side to move.</text>
+<text x="30" y="490" font-size="13" fill="#54646f">Labels as in the text (A, B, C; D, E, F): the printed figure repeats “A” for C and “D” for F.</text>
+<text x="30" y="510" font-size="13" fill="#54646f">* printed 0.445; the formula (40 − 30)/(40 − 18) gives 0.4545.</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="953" height="380" viewBox="0 0 953 380" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Algorithm card: Genetic Algorithm">
+<title>Algorithm card: Genetic Algorithm</title>
+<rect width="953" height="380" fill="#ffffff"/>
+<rect x="6" y="6" width="941.1" height="368" rx="12" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<path d="M6,52 V18 a12,12 0 0 1 12,-12 H935.1 a12,12 0 0 1 12,12 V52 Z" fill="#d3edf2"/>
+<line x1="6" y1="52" x2="947.1" y2="52" stroke="#5b6b75" stroke-width="1"/>
+<text x="22" y="34" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14.5" font-weight="700" fill="#142029" xml:space="preserve"><tspan>GeneticAlgorithm(n, k)</tspan></text>
+<text x="443.2" y="34" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- n = population size; k = parents replaced per generation</tspan></text>
+<text x="38.2" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">1</text>
+<text x="54.4" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>P ← n candidates (random, or seeded by another method)</tspan></text>
+<text x="38.2" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">2</text>
+<text x="54.4" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>repeat</tspan></text>
+<text x="451.3" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- one pass = one generation</tspan></text>
+<text x="38.2" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">3</text>
+<text x="86.8" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>score every member of P with the fitness function</tspan></text>
+<rect x="12" y="138" width="929.1" height="24" rx="4" fill="#fdf0c8"/>
+<text x="38.2" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">4</text>
+<text x="86.8" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>S ← n draws from P with replacement; x is drawn with probability fitness(x) / total fitness</tspan></text>
+<text x="38.2" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">5</text>
+<text x="86.8" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>pair up the members of S at random</tspan></text>
+<text x="451.3" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- n/2 pairs</tspan></text>
+<text x="38.2" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">6</text>
+<text x="86.8" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>C ← the two children of every pair, made by crossover</tspan></text>
+<text x="532.3" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- n children</tspan></text>
+<text x="38.2" y="226.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">7</text>
+<text x="86.8" y="226.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>mutate a few members of C, each with a small probability</tspan></text>
+<rect x="12" y="234" width="929.1" height="24" rx="4" fill="#fdf0c8"/>
+<text x="38.2" y="250.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">8</text>
+<text x="86.8" y="250.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>remove the k least fit members of P</tspan></text>
+<rect x="12" y="258" width="929.1" height="24" rx="4" fill="#fdf0c8"/>
+<text x="38.2" y="274.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">9</text>
+<text x="86.8" y="274.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>add the k fittest members of C to P</tspan></text>
+<text x="451.3" y="274.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- n − k parents survive</tspan></text>
+<text x="38.2" y="298.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">10</text>
+<text x="54.4" y="298.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>until a stopping rule fixed in advance holds</tspan></text>
+<text x="38.2" y="322.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">11</text>
+<text x="54.4" y="322.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>return the fittest member of P</tspan></text>
+<text x="22" y="358" font-size="12" fill="#54646f">Our own-words pseudocode from the course notes; it follows Khemani Fig 4.9 (p. 132) but is not the book’s text. Shaded lines = key steps.</text>
+</svg>

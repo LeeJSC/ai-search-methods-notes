@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360" role="img" aria-label="A winning move ends the search early">
+<title>A winning move ends the search early</title>
+<defs><marker id="f8-20-ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#17703d"/></marker></defs>
+<rect x="0" y="0" width="780" height="360" fill="#ffffff"/>
+<rect x="392" y="28" width="56" height="36" rx="1.5" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<text x="458" y="51" font-size="12" text-anchor="start" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">MAX to move</text>
+<line x1="397.2" y1="64.6" x2="213.8" y2="214.3" stroke="#17703d" stroke-width="2.6" stroke-linecap="round" marker-end="url(#f8-20-ah0)"/>
+<ellipse cx="170" cy="250" rx="74" ry="42" fill="#dff1e5" stroke="#17703d" stroke-width="2.2"/>
+<text x="170" y="257" font-size="20" text-anchor="middle" fill="#17703d" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-weight="700">+Large</text>
+<text x="170" y="316" font-size="12" text-anchor="middle" fill="#17703d" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">first child searched: a forced win</text>
+<line x1="410.2" y1="64.9" x2="330" y2="220" stroke="#9aa7b0" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="420" y1="65" x2="420" y2="236" stroke="#9aa7b0" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="429" y1="64.9" x2="500" y2="214" stroke="#9aa7b0" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="442.6" y1="64.6" x2="590" y2="186" stroke="#9aa7b0" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M300,282 Q520,292 680,170" stroke="#b42318" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<text x="560" y="300" font-size="13" text-anchor="start" fill="#b42318" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-weight="600">remaining moves: not searched</text>
+<text x="560" y="317" font-size="12" text-anchor="start" fill="#b42318" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">(nothing can beat a win)</text>
+<text x="390" y="352" font-size="11" text-anchor="middle" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">The book’s drawing labels this node “−Large”; the text makes clear it is +Large (a win for MAX).</text>
+</svg>

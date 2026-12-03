@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 645" width="980" height="645" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">SSS* algorithm card (Fig 8.33)</title>
+<desc id="d">The site's own 20-line SSS* pseudocode with an OPEN list of triples (node, LIVE or SOLVED, upper bound), covering the six cases: return at a SOLVED root, expand a LIVE MAX node, start a LIVE MIN node, inspect a leaf, move to the next reply or solve the MIN parent, and solve the MAX parent while purging its other descendants.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker>
+<marker id="ahT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+<marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="ahI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker>
+</defs>
+<rect x="0" y="0" width="980" height="645" fill="#ffffff"/>
+<rect x="14" y="14" width="952" height="617" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2" rx="10"/>
+<rect x="14" y="14" width="952" height="46" fill="#d3edf2" stroke="none" stroke-width="0" rx="10"/>
+<rect x="14" y="44" width="952" height="16" fill="#d3edf2" stroke="none" stroke-width="0"/>
+<text x="34" y="43" font-size="17" fill="#142029" font-weight="700">SSS*(root)</text>
+<text x="946" y="43" font-size="13" fill="#0b7285" text-anchor="end" font-weight="600">site's own pseudocode (same six cases as the book's)</text>
+<text x="40" y="84" font-size="13" fill="#142029" font-weight="700" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">SSS*(root)                                          </text>
+<text x="445.6" y="84" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// OPEN: triples &lt;J, s, h&gt;, highest h first</text>
+<text x="55.6" y="105" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1</text>
+<text x="55.6" y="105" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve"> OPEN ← (&lt;root, LIVE, +LARGE&gt;)</text>
+<text x="55.6" y="126" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">2</text>
+<text x="55.6" y="126" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve"> loop                                             </text>
+<text x="445.6" y="126" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// the only way out is line 5</text>
+<text x="55.6" y="147" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">3</text>
+<text x="55.6" y="147" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     &lt;J, s, h&gt; ← Head(OPEN); OPEN ← Tail(OPEN)</text>
+<text x="55.6" y="168" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">4</text>
+<text x="55.6" y="168" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     if J = root and s = SOLVED</text>
+<text x="55.6" y="189" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">5</text>
+<text x="55.6" y="189" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         return h                                 </text>
+<text x="445.6" y="189" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// the minimax value</text>
+<text x="55.6" y="210" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">6</text>
+<text x="55.6" y="210" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     else if s = LIVE and J is a non-terminal MAX node</text>
+<text x="55.6" y="231" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">7</text>
+<text x="55.6" y="231" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         for j ← b down to 1                      </text>
+<text x="445.6" y="231" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// push child b first: child 1 ends up at the head</text>
+<text x="55.6" y="252" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">8</text>
+<text x="55.6" y="252" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">             OPEN ← Cons(&lt;J·j, LIVE, h&gt;, OPEN)</text>
+<text x="55.6" y="273" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">9</text>
+<text x="55.6" y="273" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     else if s = LIVE and J is a non-terminal MIN node</text>
+<text x="55.6" y="294" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">10</text>
+<text x="55.6" y="294" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         OPEN ← Cons(&lt;J·1, LIVE, h&gt;, OPEN)        </text>
+<text x="445.6" y="294" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// its first reply only, for now</text>
+<text x="55.6" y="315" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11</text>
+<text x="55.6" y="315" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     else if s = LIVE                             </text>
+<text x="445.6" y="315" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// J is terminal: inspect one leaf</text>
+<text x="55.6" y="336" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">12</text>
+<text x="55.6" y="336" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         OPEN ← Insert(&lt;J, SOLVED, Min(h, e(J))&gt;, OPEN)  </text>
+<text x="500.2" y="336" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// sorted on h; equal h: leftmost first</text>
+<text x="55.6" y="357" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">13</text>
+<text x="55.6" y="357" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     else if J is a MAX node                      </text>
+<text x="445.6" y="357" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// s = SOLVED; J = J<tspan baseline-shift="sub" font-size="10">0</tspan>·j, reply j of MIN node J<tspan baseline-shift="sub" font-size="10">0</tspan></text>
+<text x="55.6" y="378" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">14</text>
+<text x="55.6" y="378" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         if j &lt; b                                 </text>
+<text x="445.6" y="378" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// J<tspan baseline-shift="sub" font-size="10">0</tspan> still has replies to check</text>
+<text x="55.6" y="399" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">15</text>
+<text x="55.6" y="399" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">             OPEN ← Cons(&lt;J<tspan baseline-shift="sub" font-size="10">0</tspan>·(j+1), LIVE, h&gt;, OPEN)</text>
+<text x="55.6" y="420" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">16</text>
+<text x="55.6" y="420" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         else                                     </text>
+<text x="445.6" y="420" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// that was J<tspan baseline-shift="sub" font-size="10">0</tspan>'s last reply</text>
+<text x="55.6" y="441" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">17</text>
+<text x="55.6" y="441" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">             OPEN ← Cons(&lt;J<tspan baseline-shift="sub" font-size="10">0</tspan>, SOLVED, h&gt;, OPEN)</text>
+<text x="55.6" y="462" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">18</text>
+<text x="55.6" y="462" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">     else                                         </text>
+<text x="445.6" y="462" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// s = SOLVED, J is a MIN node, J<tspan baseline-shift="sub" font-size="10">0</tspan> its MAX parent</text>
+<text x="55.6" y="483" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">19</text>
+<text x="55.6" y="483" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         OPEN ← Cons(&lt;J<tspan baseline-shift="sub" font-size="10">0</tspan>, SOLVED, h&gt;, OPEN)</text>
+<text x="55.6" y="504" font-size="13" fill="#54646f" text-anchor="end" font-family="IBM Plex Mono, Consolas, Menlo, monospace">20</text>
+<text x="55.6" y="504" font-size="13" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">         delete from OPEN every triple whose node lies below J<tspan baseline-shift="sub" font-size="10">0</tspan>  </text>
+<text x="562.6" y="504" font-size="13" fill="#0b7285" font-family="IBM Plex Mono, Consolas, Menlo, monospace" xml:space="preserve">// J's rivals: like an α cutoff</text>
+<line x1="34" y1="529" x2="946" y2="529" stroke="#e8eef2" stroke-width="1.5"/>
+<text x="34" y="551" font-size="13" fill="#54646f">OPEN holds triples &lt;J, s, h&gt;: game-tree node, LIVE or SOLVED, upper bound; the highest h is at the head.</text>
+<text x="34" y="571" font-size="13" fill="#54646f">Only inspecting a leaf (line 12) can lower h, so only that step needs a sorted Insert; every other step uses Cons.</text>
+<text x="34" y="591" font-size="13" fill="#54646f">SSS* stops when the root itself comes off OPEN marked SOLVED; its h is the minimax value.</text>
+</svg>

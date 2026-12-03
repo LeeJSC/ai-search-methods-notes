@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="600" viewBox="0 0 940 600" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f315-t f315-d">
+<title id="f315-t">Rubik’s cube: h(n) along a human solution</title>
+<desc id="f315-d">Plot of a heuristic value h(n) against the nodes of a human-generated Rubik’s cube solution path. The curve falls overall but zig-zags through many local minima. Labelled dips, in order: Top row, Middle row, Bottom cross, and finally Solved cube where h reaches its lowest value at the last node.</desc>
+<defs><marker id="f315a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker></defs>
+<rect width="940" height="600" fill="#ffffff"/>
+<line x1="60.0" y1="512.4" x2="60.0" y2="20.0" stroke="#142029" stroke-width="1.6" marker-end="url(#f315a)"/>
+<line x1="60.0" y1="512.4" x2="857.3" y2="512.4" stroke="#142029" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#f315a)"/>
+<text x="46.0" y="268.2" font-size="17" text-anchor="end" fill="#142029" font-style="italic">h(n)</text>
+<text x="458.6" y="546.4" font-size="15" text-anchor="middle" fill="#142029">Nodes in the solution path</text>
+<circle cx="68.6" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="85.7" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="102.9" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="120.0" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="137.2" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="154.3" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="171.4" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="188.6" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="205.7" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="222.9" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="240.0" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="257.2" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="274.3" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="291.5" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="308.6" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="325.7" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="342.9" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="360.0" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="377.2" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="394.3" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="411.5" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="428.6" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="445.8" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="462.9" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="480.1" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="497.2" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="514.3" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="531.5" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="548.6" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="565.8" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="582.9" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="600.1" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="617.2" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="634.4" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="651.5" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="668.6" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="685.8" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="702.9" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="720.1" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="737.2" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="754.4" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="771.5" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="788.7" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="805.8" cy="495.9" r="7.6" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<path d="M60.0,43.8 C63.1,48.8 73.2,69.4 78.5,73.5 C83.8,77.6 87.3,67.1 91.7,68.2 C96.1,69.3 99.9,79.2 104.9,80.1 C109.8,81.0 114.6,70.8 121.4,73.5 C128.2,76.2 140.7,94.5 145.8,96.6 C150.9,98.7 149.8,84.9 151.7,86.0 C153.7,87.1 153.4,90.4 157.7,103.2 C162.0,116.0 171.1,146.7 177.5,162.6 C183.9,178.5 189.4,197.6 196.0,198.9 C202.6,200.2 209.2,181.0 217.1,170.5 C225.0,160.1 235.2,137.7 243.5,136.2 C251.7,134.7 259.8,158.9 266.6,161.3 C273.4,163.7 278.1,141.9 284.4,150.7 C290.7,159.5 297.8,211.2 304.2,214.1 C310.6,216.9 315.8,163.3 322.7,167.9 C329.6,172.5 338.6,222.3 345.8,241.8 C352.9,261.3 357.6,290.8 365.6,284.7 C373.6,278.6 384.6,203.3 394.0,205.5 C403.3,207.7 411.8,266.6 421.7,297.9 C431.6,329.3 442.4,387.6 453.4,393.6 C464.4,399.7 474.3,357.5 487.7,334.2 C501.1,310.9 522.9,261.4 533.9,253.7 C544.9,246.0 547.1,275.7 553.7,288.0 C560.3,300.3 565.6,323.2 573.5,327.6 C581.4,332.0 593.0,313.3 601.2,314.4 C609.5,315.5 617.5,324.9 623.0,334.2 C628.5,343.5 630.6,367.2 634.2,370.5 C637.8,373.8 640.6,350.1 644.8,354.0 C648.9,357.9 652.5,379.1 659.3,393.6 C666.1,408.1 677.8,441.1 685.7,441.1 C693.6,441.1 700.2,414.2 706.8,393.6 C713.4,373.0 719.5,307.2 725.3,317.7 C731.1,328.1 736.5,455.0 741.8,456.3 C747.1,457.6 751.8,325.5 757.0,325.6 C762.1,325.7 766.2,454.4 772.8,457.0 C779.4,459.5 791.1,335.4 796.6,340.8 C802.1,346.2 804.3,464.6 805.8,489.3" stroke="#0b7285" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<path d="M186.3,71.8 L197.3,192.3 L208.3,71.8 z" fill="#fbead6" stroke="#b45309" stroke-width="1.2"/>
+<rect x="161.0" y="35.9" width="112.2" height="37.0" rx="7" fill="#fbead6" stroke="#b45309" stroke-width="1.2"/>
+<line x1="187.3" y1="72.8" x2="207.3" y2="72.8" stroke="#fbead6" stroke-width="2.4"/>
+<text x="217.1" y="60.4" font-size="16" text-anchor="middle" fill="#142029">Top row</text>
+<circle cx="197.3" cy="192.3" r="3.2" fill="#b45309"/>
+<path d="M442.4,174.8 L453.4,387.0 L464.4,174.8 z" fill="#fbead6" stroke="#b45309" stroke-width="1.2"/>
+<rect x="428.3" y="137.5" width="142.6" height="38.3" rx="7" fill="#fbead6" stroke="#b45309" stroke-width="1.2"/>
+<line x1="443.4" y1="175.8" x2="463.4" y2="175.8" stroke="#fbead6" stroke-width="2.4"/>
+<text x="499.6" y="162.7" font-size="16" text-anchor="middle" fill="#142029">Middle row</text>
+<circle cx="453.4" cy="387.0" r="3.2" fill="#b45309"/>
+<path d="M674.7,269.2 L685.7,434.5 L696.7,269.2 z" fill="#fbead6" stroke="#b45309" stroke-width="1.2"/>
+<rect x="560.3" y="231.9" width="151.8" height="38.3" rx="7" fill="#fbead6" stroke="#b45309" stroke-width="1.2"/>
+<line x1="675.7" y1="270.2" x2="695.7" y2="270.2" stroke="#fbead6" stroke-width="2.4"/>
+<text x="636.2" y="257.0" font-size="16" text-anchor="middle" fill="#142029">Bottom cross</text>
+<circle cx="685.7" cy="434.5" r="3.2" fill="#b45309"/>
+<path d="M794.8,229.6 L805.8,484.7 L816.8,229.6 z" fill="#fbead6" stroke="#b45309" stroke-width="1.2"/>
+<rect x="743.1" y="191.0" width="142.6" height="39.6" rx="7" fill="#fbead6" stroke="#b45309" stroke-width="1.2"/>
+<line x1="795.8" y1="230.6" x2="815.8" y2="230.6" stroke="#fbead6" stroke-width="2.4"/>
+<text x="814.4" y="216.8" font-size="16" text-anchor="middle" fill="#142029">Solved cube</text>
+<circle cx="805.8" cy="484.7" r="3.2" fill="#b45309"/>
+<text x="920.0" y="22.0" font-size="12" text-anchor="end" fill="#54646f" font-style="italic">each label marks the end of one subgoal stage</text>
+</svg>

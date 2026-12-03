@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="783" height="404" viewBox="0 0 783 404" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Algorithm card: Simulated Annealing">
+<title>Algorithm card: Simulated Annealing</title>
+<rect width="783" height="404" fill="#ffffff"/>
+<rect x="6" y="6" width="771" height="392" rx="12" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<path d="M6,52 V18 a12,12 0 0 1 12,-12 H765 a12,12 0 0 1 12,12 V52 Z" fill="#d3edf2"/>
+<line x1="6" y1="52" x2="777" y2="52" stroke="#5b6b75" stroke-width="1"/>
+<text x="22" y="34" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14.5" font-weight="700" fill="#142029" xml:space="preserve"><tspan>SimulatedAnnealing(start)</tspan></text>
+<text x="427" y="34" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- maximise Eval</tspan></text>
+<text x="38.2" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">1</text>
+<text x="54.4" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>current ← start</tspan></text>
+<text x="435.1" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- or a random candidate</tspan></text>
+<text x="38.2" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">2</text>
+<text x="54.4" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>bestNode ← current</tspan></text>
+<text x="38.2" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">3</text>
+<text x="54.4" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>T ← a large starting value</tspan></text>
+<text x="38.2" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">4</text>
+<text x="54.4" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>for epoch ← 1 to numberOfEpochs</tspan></text>
+<text x="38.2" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">5</text>
+<text x="86.8" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>repeat M times</tspan></text>
+<text x="435.1" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- simplest inner stopping rule</tspan></text>
+<text x="38.2" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">6</text>
+<text x="119.2" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>nb ← RandomNeighbour(current)</tspan></text>
+<text x="435.1" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- ONE random neighbour, not the best</tspan></text>
+<text x="38.2" y="226.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">7</text>
+<text x="119.2" y="226.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>ΔE ← Eval(nb) − Eval(current)</tspan></text>
+<text x="435.1" y="226.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- the gain; positive = better</tspan></text>
+<rect x="12" y="234" width="759" height="24" rx="4" fill="#fdf0c8"/>
+<text x="38.2" y="250.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">8</text>
+<text x="119.2" y="250.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>if Random(0, 1) &lt; 1/(1 + e</tspan><tspan dy="-5.7" font-size="9.7">−ΔE/T</tspan><tspan dy="5.7">)</tspan></text>
+<text x="435.1" y="250.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- Eq 4.1: accept with this probability</tspan></text>
+<text x="38.2" y="274.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">9</text>
+<text x="151.6" y="274.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>then current ← nb</tspan></text>
+<text x="38.2" y="298.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">10</text>
+<text x="119.2" y="298.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>if Eval(current) &gt; Eval(bestNode) then bestNode ← current</tspan></text>
+<text x="38.2" y="322.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">11</text>
+<text x="86.8" y="322.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>T ← CoolingFunction(T, epoch)</tspan></text>
+<text x="435.1" y="322.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- once per epoch</tspan></text>
+<text x="38.2" y="346.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">12</text>
+<text x="54.4" y="346.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>return bestNode</tspan></text>
+<text x="435.1" y="346.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>-- not the final node</tspan></text>
+<text x="22" y="382" font-size="12" fill="#54646f">Our own-words pseudocode from the course notes; it follows Khemani Fig 4.7 (p. 127) but is not the book’s text. Shaded lines = key steps.</text>
+</svg>

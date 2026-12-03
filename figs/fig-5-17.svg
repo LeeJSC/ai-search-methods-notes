@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f5_17-t f5_17-d">
+<title id="f5_17-t">OPEN always holds a node of the optimal path</title>
+<desc id="f5_17-d">Schematic: OPEN forms a ring of nodes around Start. The optimal path runs from Start through expanded nodes to n&#x27;, which is on OPEN; the rest of the optimal path (dotted, not yet generated) leads on to Goal G.</desc>
+<defs><marker id="f5_17a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f5_17m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f5_17t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f5_17o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f5_17r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker></defs>
+<rect width="900" height="380" fill="#ffffff"/>
+<line x1="180.0" y1="200.0" x2="270.0" y2="210.0" stroke="#142029" stroke-width="2.2"/>
+<line x1="270.0" y1="210.0" x2="380.0" y2="172.0" stroke="#142029" stroke-width="2.2"/>
+<line x1="380.0" y1="172.0" x2="480.0" y2="140.0" stroke="#142029" stroke-width="2.2"/>
+<line x1="480.0" y1="140.0" x2="584.7" y2="123.7" stroke="#142029" stroke-width="2.2"/>
+<line x1="584.7" y1="123.7" x2="870.0" y2="95.0" stroke="#142029" stroke-width="1.6" stroke-dasharray="3 3"/>
+<circle cx="610.0" cy="185.0" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="604.1" cy="215.1" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="586.7" cy="244.0" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="558.4" cy="270.2" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="520.7" cy="292.8" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="475.0" cy="310.6" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="423.4" cy="322.9" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="368.2" cy="329.2" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="311.8" cy="329.2" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="256.6" cy="322.9" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="205.0" cy="310.6" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="159.3" cy="292.8" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="121.6" cy="270.2" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="93.3" cy="244.0" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="75.9" cy="215.1" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="70.0" cy="185.0" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="75.9" cy="154.9" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="93.3" cy="126.0" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="121.6" cy="99.8" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="159.3" cy="77.2" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="205.0" cy="59.4" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="256.6" cy="47.1" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="311.8" cy="40.8" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="368.2" cy="40.8" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="423.4" cy="47.1" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="475.0" cy="59.4" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="520.7" cy="77.2" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="558.4" cy="99.8" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="604.1" cy="154.9" r="9" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="270.0" cy="210.0" r="13" fill="#d3edf2" stroke="#0b7285" stroke-width="1.3"/>
+<circle cx="270.0" cy="210.0" r="10" fill="#d3edf2" stroke="#0b7285" stroke-width="1.3"/>
+<circle cx="380.0" cy="172.0" r="13" fill="#d3edf2" stroke="#0b7285" stroke-width="1.3"/>
+<circle cx="380.0" cy="172.0" r="10" fill="#d3edf2" stroke="#0b7285" stroke-width="1.3"/>
+<circle cx="480.0" cy="140.0" r="13" fill="#d3edf2" stroke="#0b7285" stroke-width="1.3"/>
+<circle cx="480.0" cy="140.0" r="10" fill="#d3edf2" stroke="#0b7285" stroke-width="1.3"/>
+<circle cx="652.0" cy="113.0" r="9" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<circle cx="698.0" cy="110.0" r="9" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<circle cx="744.0" cy="106.0" r="9" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<circle cx="790.0" cy="102.0" r="9" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<circle cx="832.0" cy="98.0" r="9" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<circle cx="584.7" cy="123.7" r="11" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="584.7" cy="123.7" r="15" fill="none" stroke="#b45309" stroke-width="1.6"/>
+<circle cx="180.0" cy="200.0" r="11" fill="#ffffff" stroke="#142029" stroke-width="3"/>
+<circle cx="870.0" cy="95.0" r="11" fill="#b45309" stroke="#b45309" stroke-width="2"/>
+<text x="584.7" y="101.7" font-size="17" text-anchor="middle" fill="#142029" font-weight="700" font-style="italic">n′</text>
+<text x="180.0" y="232.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600">Start</text>
+<text x="866.0" y="127.0" font-size="14" text-anchor="middle" fill="#b45309" font-weight="600">Goal G</text>
+<text x="40.0" y="34.0" font-size="14" text-anchor="start" fill="#0b7285" font-weight="600">OPEN list</text>
+<text x="740.0" y="72.0" font-size="13" text-anchor="middle" fill="#54646f">optimal path</text>
+<circle cx="500.0" cy="362.0" r="7" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<text x="514.0" y="366.0" font-size="12" text-anchor="start" fill="#142029">on OPEN</text>
+<circle cx="600.0" cy="362.0" r="10" fill="#d3edf2" stroke="#0b7285" stroke-width="1.3"/>
+<circle cx="600.0" cy="362.0" r="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.3"/>
+<text x="616.0" y="366.0" font-size="12" text-anchor="start" fill="#142029">expanded</text>
+<circle cx="710.0" cy="362.0" r="7" fill="#ffffff" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<text x="724.0" y="366.0" font-size="12" text-anchor="start" fill="#142029">not yet generated</text>
+</svg>

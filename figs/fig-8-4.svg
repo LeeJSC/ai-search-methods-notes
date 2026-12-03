@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-label="Prisoner's Dilemma with an information set">
+<title>Prisoner's Dilemma with an information set</title>
+<defs><marker id="f8-4-ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#5b6b75"/></marker></defs>
+<rect x="0" y="0" width="900" height="350" fill="#ffffff"/>
+<rect x="395" y="23" width="110" height="34" rx="3" fill="#ffffff" stroke="#5b6b75" stroke-width="1.5"/>
+<text x="450" y="45" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-weight="600">He</text>
+<rect x="220" y="132" width="460" height="36" rx="4" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<text x="450" y="155" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif"><tspan font-weight="600">You</tspan><tspan fill="#0b7285" font-style="italic" font-size="12">   one information set</tspan></text>
+<line x1="426" y1="57.6" x2="300" y2="130" stroke="#5b6b75" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f8-4-ah0)"/>
+<text x="351" y="89.8" font-size="13" text-anchor="end" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-style="italic">Confesses</text>
+<line x1="474" y1="57.6" x2="600" y2="130" stroke="#5b6b75" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f8-4-ah0)"/>
+<text x="549" y="89.8" font-size="13" text-anchor="start" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-style="italic">Denies</text>
+<line x1="260" y1="168" x2="141.7" y2="252.8" stroke="#5b6b75" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f8-4-ah0)"/>
+<text x="190.9" y="210.4" font-size="13" text-anchor="end" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-style="italic">Confess</text>
+<rect x="25" y="254" width="180" height="36" rx="3" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="115" y="277" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif"><tspan fill="#142029">You get </tspan><tspan fill="#142029" font-weight="700" font-family="IBM Plex Mono, Consolas, Menlo, monospace">−100</tspan></text>
+<line x1="390" y1="168" x2="349.5" y2="252.2" stroke="#5b6b75" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f8-4-ah0)"/>
+<text x="379.8" y="210.1" font-size="13" text-anchor="start" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-style="italic">Deny</text>
+<rect x="250" y="254" width="180" height="36" rx="3" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="340" y="277" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif"><tspan fill="#142029">You get </tspan><tspan fill="#142029" font-weight="700" font-family="IBM Plex Mono, Consolas, Menlo, monospace">−200</tspan></text>
+<line x1="510" y1="168" x2="550.5" y2="252.2" stroke="#5b6b75" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f8-4-ah0)"/>
+<text x="520.2" y="210.1" font-size="13" text-anchor="end" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-style="italic">Confess</text>
+<rect x="470" y="254" width="180" height="36" rx="3" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="560" y="277" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif"><tspan fill="#142029">You get </tspan><tspan fill="#142029" font-weight="700" font-family="IBM Plex Mono, Consolas, Menlo, monospace">−10</tspan></text>
+<line x1="640" y1="168" x2="758.3" y2="252.8" stroke="#5b6b75" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f8-4-ah0)"/>
+<text x="709.1" y="210.4" font-size="13" text-anchor="start" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" font-style="italic">Deny</text>
+<rect x="695" y="254" width="180" height="36" rx="3" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="785" y="277" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif"><tspan fill="#142029">You get </tspan><tspan fill="#142029" font-weight="700" font-family="IBM Plex Mono, Consolas, Menlo, monospace">−50</tspan></text>
+<text x="450" y="336" font-size="12" text-anchor="middle" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">Both of his choices lead into the same node: you choose without knowing his move (left pair: he confessed; right pair: he denied).</text>
+</svg>

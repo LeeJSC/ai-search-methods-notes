@@ -1,0 +1,193 @@
+[
+ {
+  "fig": "5.20",
+  "file": "fig-5-20.svg",
+  "page": 193,
+  "cap": "IDA* as an algorithm card: repeat a depth-first search fenced by an f cutoff, raising it to the smallest pruned f.",
+  "kind": "pseudocode",
+  "pages": [
+   193
+  ]
+ },
+ {
+  "fig": "5.21",
+  "file": "fig-5-21.svg",
+  "page": 194,
+  "cap": "One IDA* pass: depth-first search covers every node inside the f cutoff; the pruned nodes outside set the next cutoff.",
+  "kind": "diagram",
+  "pages": [
+   194
+  ]
+ },
+ {
+  "fig": "5.22",
+  "file": "fig-5-22.svg",
+  "page": 195,
+  "cap": "Raising the IDA* cutoff by a fixed delta may return a dearer goal found first, but at most delta above the optimum.",
+  "kind": "diagram",
+  "pages": [
+   195
+  ]
+ },
+ {
+  "fig": "5.23",
+  "file": "fig-5-23.svg",
+  "page": 196,
+  "cap": "RBFS on a tree: the smallest child values are passed up the path (55 becomes 60) and the search switches to 59.",
+  "kind": "diagram",
+  "pages": [
+   196
+  ]
+ },
+ {
+  "fig": "5.24",
+  "file": "fig-5-24.svg",
+  "page": 199,
+  "cap": "Divide-and-conquer frontier search: frontier nodes point to relay nodes about halfway back, which point to Start.",
+  "kind": "diagram",
+  "pages": [
+   199
+  ]
+ },
+ {
+  "fig": "5.25",
+  "file": "fig-5-25.svg",
+  "page": 200,
+  "cap": "SMGS: CLOSED = boundary (still touching OPEN) plus kernel; the boundary alone stops the search leaking back.",
+  "kind": "diagram",
+  "pages": [
+   200
+  ]
+ },
+ {
+  "fig": "5.26",
+  "file": "fig-5-26.svg",
+  "page": 201,
+  "cap": "SMGS pruning: when PruneClosed runs, the boundary layer becomes the relay layer and the kernel inside is deleted.",
+  "kind": "diagram",
+  "pages": [
+   201
+  ]
+ },
+ {
+  "fig": "5.27",
+  "file": "fig-5-27.svg",
+  "page": 202,
+  "cap": "SMGS at the end: a sparse path through relay layers, plus a dense path in the part of CLOSED never pruned.",
+  "kind": "diagram",
+  "pages": [
+   202
+  ]
+ },
+ {
+  "fig": "5.28",
+  "file": "fig-5-28.svg",
+  "page": 203,
+  "cap": "Breadth-first OPEN vs best-first OPEN vs BFHS OPEN, the part of a breadth-first layer under the upper bound on f.",
+  "kind": "diagram",
+  "pages": [
+   203
+  ]
+ },
+ {
+  "fig": "5.29",
+  "file": "fig-5-29.svg",
+  "page": 204,
+  "cap": "Beam Search keeps only a band w nodes wide, against the whole layer (OPEN) and region behind it (CLOSED) of BFHS.",
+  "kind": "diagram",
+  "pages": [
+   204
+  ]
+ },
+ {
+  "fig": "5.30",
+  "file": "fig-5-30.svg",
+  "page": 205,
+  "cap": "Divide-and-conquer BFHS / Beam Search store just four layers: RELAY, CLOSED, OPEN and CLOSED, and OPEN.",
+  "kind": "diagram",
+  "pages": [
+   205
+  ]
+ },
+ {
+  "fig": "5.31",
+  "file": "fig-5-31.svg",
+  "page": 206,
+  "cap": "Beam Stack Search: each layer sorted by f, a sliding [f_min, f_max) window per layer, never beyond the upper bound U.",
+  "kind": "diagram",
+  "pages": [
+   206
+  ]
+ },
+ {
+  "fig": "5.32",
+  "file": "fig-5-32.svg",
+  "page": 207,
+  "cap": "Divide-and-conquer Beam Stack Search deep in the space: four stored layers of width w under the upper bound U.",
+  "kind": "diagram",
+  "pages": [
+   207
+  ]
+ },
+ {
+  "fig": "5.33",
+  "file": "fig-5-33.svg",
+  "page": 209,
+  "cap": "Exercise graph: A* is about to expand N (g 60); g-values, CLOSED/OPEN status, edge costs and two new successors.",
+  "kind": "diagram",
+  "pages": [
+   209,
+   210
+  ]
+ },
+ {
+  "fig": "5.34",
+  "file": "fig-5-34.svg",
+  "page": 210,
+  "cap": "Exercise grid graph: 20 nodes S to G on a 10 km grid with 26 weighted edges (the Fig 3.22 graph).",
+  "kind": "diagram",
+  "pages": [
+   210
+  ]
+ },
+ {
+  "fig": "5.35",
+  "file": "fig-5-35.svg",
+  "page": 211,
+  "cap": "Exercise grid graph: 19 nodes S to G on a 10 km grid with 25 edges (the Fig 3.23 graph); E-H has no weight printed.",
+  "kind": "diagram",
+  "pages": [
+   211
+  ]
+ },
+ {
+  "fig": "5.36",
+  "file": "fig-5-36.svg",
+  "page": 211,
+  "cap": "Exercise 8-puzzle pair: a state and a goal; what heuristic value should the state get?",
+  "kind": "board",
+  "pages": [
+   211
+  ]
+ },
+ {
+  "fig": "5.37",
+  "file": "fig-5-37.svg",
+  "page": 212,
+  "cap": "Exercise tree for RBFS: f-values in every node; CLOSED path 500-550-570-590, OPEN siblings, ungenerated children.",
+  "kind": "diagram",
+  "pages": [
+   212
+  ]
+ },
+ {
+  "fig": "5.38",
+  "file": "fig-5-38.svg",
+  "page": 213,
+  "cap": "Exercise graph: start A, goal I, nine nodes and eleven costed undirected edges.",
+  "kind": "diagram",
+  "pages": [
+   213
+  ]
+ }
+]

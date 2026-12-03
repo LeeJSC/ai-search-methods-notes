@@ -1,0 +1,232 @@
+[
+ {
+  "fig": "8.1",
+  "file": "fig-8-1.svg",
+  "page": 307,
+  "cap": "Prisoner's Dilemma in normal form: each cell gives your payoff and his for one pair of choices.",
+  "kind": "table",
+  "pages": [
+   307
+  ]
+ },
+ {
+  "fig": "8.2",
+  "file": "fig-8-2.svg",
+  "page": 308,
+  "cap": "Prisoner's Dilemma as a tree with you choosing first; your payoff then depends on his reply.",
+  "kind": "diagram",
+  "pages": [
+   308
+  ]
+ },
+ {
+  "fig": "8.3",
+  "file": "fig-8-3.svg",
+  "page": 308,
+  "cap": "The same game with his choice on top: in both branches, confessing pays you more than denying.",
+  "kind": "diagram",
+  "pages": [
+   308
+  ]
+ },
+ {
+  "fig": "8.4",
+  "file": "fig-8-4.svg",
+  "page": 309,
+  "cap": "Simultaneous choice drawn as one information set: you pick a move without knowing which branch he took.",
+  "kind": "diagram",
+  "pages": [
+   309
+  ]
+ },
+ {
+  "fig": "8.5",
+  "file": "fig-8-5.svg",
+  "page": 312,
+  "cap": "An irregular game tree: MAX boxes, MIN circles, leaves marked W, D or L from MAX's point of view.",
+  "kind": "diagram",
+  "pages": [
+   312
+  ]
+ },
+ {
+  "fig": "8.6",
+  "file": "fig-8-6.svg",
+  "page": 313,
+  "cap": "Algorithm card: the minimax rule takes the largest child value at MAX nodes and the smallest at MIN nodes.",
+  "kind": "pseudocode",
+  "pages": [
+   313
+  ]
+ },
+ {
+  "fig": "8.7",
+  "file": "fig-8-7.svg",
+  "page": 313,
+  "cap": "The same tree with every value backed up; arrows mark the best moves, and the root is W, a win for MAX.",
+  "kind": "diagram",
+  "pages": [
+   313
+  ]
+ },
+ {
+  "fig": "8.8",
+  "file": "fig-8-8.svg",
+  "page": 314,
+  "cap": "Algorithm card: build a MAX strategy by keeping one branch at MAX nodes and all branches at MIN nodes.",
+  "kind": "pseudocode",
+  "pages": [
+   314
+  ]
+ },
+ {
+  "fig": "8.9",
+  "file": "fig-8-9.svg",
+  "page": 314,
+  "cap": "Two different strategies for MAX drawn in the same tree; the middle one wins, the left one only draws.",
+  "kind": "diagram",
+  "pages": [
+   314
+  ]
+ },
+ {
+  "fig": "8.10",
+  "file": "fig-8-10.svg",
+  "page": 315,
+  "cap": "A MAX strategy and a MIN strategy overlap in exactly one path, the game actually played, ending in a draw.",
+  "kind": "diagram",
+  "pages": [
+   315
+  ]
+ },
+ {
+  "fig": "8.11",
+  "file": "fig-8-11.svg",
+  "page": 316,
+  "cap": "Noughts and crosses: empty board, a win for Cross, and the 'drawn' board as printed (bottom row is O O O).",
+  "kind": "board",
+  "pages": [
+   316
+  ]
+ },
+ {
+  "fig": "8.12",
+  "file": "fig-8-12.svg",
+  "page": 318,
+  "cap": "Knight fork: one knight attacks the queen and the rook at once, so one of them is lost.",
+  "kind": "board",
+  "pages": [
+   318
+  ]
+ },
+ {
+  "fig": "8.13",
+  "file": "fig-8-13.svg",
+  "page": 319,
+  "cap": "One-ply look-ahead: score every child with the evaluation function and pick the largest (228).",
+  "kind": "diagram",
+  "pages": [
+   319
+  ]
+ },
+ {
+  "fig": "8.14",
+  "file": "fig-8-14.svg",
+  "page": 319,
+  "cap": "Branching factor 4: 1, 4, 16, 64 nodes at plies 0 to 3, then 256, 1024, 4096.",
+  "kind": "diagram",
+  "pages": [
+   319
+  ]
+ },
+ {
+  "fig": "8.15",
+  "file": "fig-8-15.svg",
+  "page": 320,
+  "cap": "Algorithm card: GamePlay repeats a k-ply search, plays the best move and waits for the reply.",
+  "kind": "pseudocode",
+  "pages": [
+   320
+  ]
+ },
+ {
+  "fig": "8.16",
+  "file": "fig-8-16.svg",
+  "page": 321,
+  "cap": "Each move gets its own k-ply search cone, starting two plies below the previous one.",
+  "kind": "diagram",
+  "pages": [
+   321
+  ]
+ },
+ {
+  "fig": "8.17",
+  "file": "fig-8-17.svg",
+  "page": 322,
+  "cap": "Algorithm card: recursive depth-first Minimax that backs up max or min values from the horizon.",
+  "kind": "pseudocode",
+  "pages": [
+   322
+  ]
+ },
+ {
+  "fig": "8.18",
+  "file": "fig-8-18.svg",
+  "page": 322,
+  "cap": "Algorithm card: BestMove runs Minimax on every child of the root and keeps the best one.",
+  "kind": "pseudocode",
+  "pages": [
+   322
+  ]
+ },
+ {
+  "fig": "8.19",
+  "file": "fig-8-19.svg",
+  "page": 323,
+  "cap": "BestMove on a 4-ply tree: the children back up 6 and -9, so the left move is chosen.",
+  "kind": "diagram",
+  "pages": [
+   323
+  ]
+ },
+ {
+  "fig": "8.20",
+  "file": "fig-8-20.svg",
+  "page": 323,
+  "cap": "Once one child is a forced win (+Large), the remaining moves need not be searched.",
+  "kind": "diagram",
+  "pages": [
+   323
+  ]
+ },
+ {
+  "fig": "8.21",
+  "file": "fig-8-21.svg",
+  "page": 324,
+  "cap": "The search frontier: the current path holds partly evaluated alpha (MAX) and beta (MIN) bounds.",
+  "kind": "diagram",
+  "pages": [
+   324
+  ]
+ },
+ {
+  "fig": "8.22",
+  "file": "fig-8-22.svg",
+  "page": 325,
+  "cap": "Alpha-beta on noughts and crosses: A gives the root alpha -1; B's first reply scores -1, so B is cut off.",
+  "kind": "diagram",
+  "pages": [
+   325
+  ]
+ },
+ {
+  "fig": "8.23",
+  "file": "fig-8-23.svg",
+  "page": 326,
+  "cap": "Alpha cutoff below a MIN node and beta cutoff below a MAX node, with the bounds that trigger them.",
+  "kind": "diagram",
+  "pages": [
+   326
+  ]
+ }
+]

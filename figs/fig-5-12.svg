@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f5_12-t f5_12-d">
+<title id="f5_12-t">f(n) = g(n) + h(n)</title>
+<desc id="f5_12-d">Schematic: three nodes on the OPEN list. For each, g(n) is the known cost of the path back to Start (curved arrows) and h(n) is the estimated cost onward to the Goal (dotted lines); f(n) is their sum.</desc>
+<defs><marker id="f5_12a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f5_12m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f5_12t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f5_12o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f5_12r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker></defs>
+<rect width="760" height="470" fill="#ffffff"/>
+<path d="M170.0,30.0 C186.7,38.3 243.3,60.0 270.0,80.0 C296.7,100.0 308.3,126.7 330.0,150.0 C351.7,173.3 381.7,195.0 400.0,220.0 C418.3,245.0 435.0,275.0 440.0,300.0 C445.0,325.0 448.3,346.7 430.0,370.0 C411.7,393.3 346.7,428.3 330.0,440.0" fill="none" stroke="#b7c4cc" stroke-width="7"/>
+<text x="185.0" y="28.0" font-size="14" text-anchor="start" fill="#54646f" font-weight="600" font-style="italic">OPEN list</text>
+<path d="M327,164 C295,246 130,240 106,345" fill="none" stroke="#0b7285" stroke-width="1.8" marker-end="url(#f5_12t)"/>
+<path d="M409,244 C358,308 180,270 112,351" fill="none" stroke="#0b7285" stroke-width="1.8" marker-end="url(#f5_12t)"/>
+<line x1="427.0" y1="346.0" x2="114.0" y2="359.0" stroke="#0b7285" stroke-width="1.8" marker-end="url(#f5_12t)"/>
+<line x1="344.8" y1="153.9" x2="678.3" y2="82.5" stroke="#b45309" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="426.6" y1="233.0" x2="679.6" y2="86.0" stroke="#b45309" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="444.9" y1="337.8" x2="681.7" y2="88.7" stroke="#b45309" stroke-width="1.6" stroke-dasharray="3 3"/>
+<circle cx="335.0" cy="156.0" r="10" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="418.0" cy="238.0" r="10" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="438.0" cy="345.0" r="10" fill="#ffffff" stroke="#0b7285" stroke-width="1.8"/>
+<circle cx="100.0" cy="360.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="3"/>
+<circle cx="690.0" cy="80.0" r="10" fill="#b45309" stroke="#b45309" stroke-width="2"/>
+<text x="100.0" y="390.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600">Start</text>
+<text x="708.0" y="85.0" font-size="14" text-anchor="start" fill="#b45309" font-weight="600">Goal</text>
+<text x="205.0" y="220.0" font-size="16" text-anchor="start" fill="#0b7285" font-weight="600" font-style="italic">g(n)</text>
+<text x="520.0" y="110.0" font-size="16" text-anchor="start" fill="#b45309" font-weight="600" font-style="italic">h(n)</text>
+<text x="470.0" y="352.0" font-size="14" text-anchor="start" fill="#142029" font-weight="600" font-style="italic">n</text>
+<rect x="470.0" y="380.0" width="270.0" height="64.0" rx="8" fill="#e8eef2" stroke="none" stroke-width="0"/>
+<text x="484.0" y="404.0" font-size="15" text-anchor="start" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">f(n) = g(n) + h(n)</text>
+<text x="484.0" y="428.0" font-size="12.5" text-anchor="start" fill="#54646f">known cost so far + estimate to go</text>
+</svg>

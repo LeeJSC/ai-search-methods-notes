@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590" viewBox="0 0 1000 590" role="img" aria-label="Small undirected graph, start A, goal I: A-B 2, A-C 1, A-D 1, A-E 2, B-F 2, C-F 1, D-G 1, E-G 2, F-H 8, G-H 7, H-I 8." font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">
+<title>Small undirected graph, start A, goal I: A-B 2, A-C 1, A-D 1, A-E 2, B-F 2, C-F 1, D-G 1, E-G 2, F-H 8, G-H 7, H-I 8.</title>
+<defs><marker id="f5-38-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f5-38-t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f5-38-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fb5c2"/></marker><marker id="f5-38-o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f5-38-k" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker></defs>
+<rect x="0" y="0" width="1000" height="590" fill="#ffffff"/>
+<line x1="436.9" y1="86.5" x2="278.1" y2="131.5" stroke="#5b6b75" stroke-width="1.8"/>
+<line x1="447.7" y1="100.6" x2="412.3" y2="159.4" stroke="#5b6b75" stroke-width="1.8"/>
+<line x1="469.3" y1="102.1" x2="492.7" y2="157.9" stroke="#5b6b75" stroke-width="1.8"/>
+<line x1="482.8" y1="87.6" x2="612.2" y2="130.4" stroke="#5b6b75" stroke-width="1.8"/>
+<line x1="267.7" y1="158.4" x2="327.3" y2="254.6" stroke="#5b6b75" stroke-width="1.8"/>
+<line x1="387.2" y1="200.3" x2="352.8" y2="254.7" stroke="#5b6b75" stroke-width="1.8"/>
+<line x1="515.3" y1="200" x2="551.7" y2="255" stroke="#5b6b75" stroke-width="1.8"/>
+<line x1="624.1" y1="159.4" x2="575.9" y2="253.6" stroke="#5b6b75" stroke-width="1.8"/>
+<line x1="362.7" y1="282.7" x2="952.3" y2="482.3" stroke="#5b6b75" stroke-width="1.8"/>
+<line x1="586.3" y1="286.1" x2="953.7" y2="478.9" stroke="#5b6b75" stroke-width="1.8"/>
+<line x1="951" y1="491.2" x2="419" y2="518.8" stroke="#5b6b75" stroke-width="1.8"/>
+<text x="353.7" y="101.1" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="442" y="142.8" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="468.1" y="141" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="551.9" y="101.3" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="309.4" y="204.7" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="381.8" y="240.6" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="545.2" y="225.4" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="612.5" y="218.5" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="662" y="374.8" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="776.5" y="375.7" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">7</text>
+<text x="684.3" y="496.6" font-size="16" fill="#142029" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">8</text>
+<circle cx="460" cy="80" r="24" fill="#ffffff" stroke="#142029" stroke-width="3"/>
+<text x="460" y="86" font-size="17" fill="#142029" text-anchor="middle" font-weight="600">A</text>
+<circle cx="255" cy="138" r="24" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="255" y="143.9" font-size="17" fill="#142029" text-anchor="middle" font-weight="600">B</text>
+<circle cx="400" cy="180" r="24" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="400" y="185.9" font-size="17" fill="#142029" text-anchor="middle" font-weight="600">C</text>
+<circle cx="502" cy="180" r="24" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="502" y="185.9" font-size="17" fill="#142029" text-anchor="middle" font-weight="600">D</text>
+<circle cx="635" cy="138" r="24" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="635" y="143.9" font-size="17" fill="#142029" text-anchor="middle" font-weight="600">E</text>
+<circle cx="340" cy="275" r="24" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="340" y="280.9" font-size="17" fill="#142029" text-anchor="middle" font-weight="600">F</text>
+<circle cx="565" cy="275" r="24" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="565" y="280.9" font-size="17" fill="#142029" text-anchor="middle" font-weight="600">G</text>
+<circle cx="975" cy="490" r="24" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="975" y="495.9" font-size="17" fill="#142029" text-anchor="middle" font-weight="600">H</text>
+<circle cx="395" cy="520" r="24" fill="#142029" stroke="#142029" stroke-width="1.6"/>
+<text x="395" y="526" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="600">I</text>
+<text x="426" y="66" font-size="14" fill="#54646f" text-anchor="end">start</text>
+<text x="357" y="526" font-size="14" fill="#54646f" text-anchor="end">goal</text>
+<text x="20" y="575" font-size="13" fill="#54646f" text-anchor="start">Edges are undirected; the numbers are move costs.</text>
+</svg>

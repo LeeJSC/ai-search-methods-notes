@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="829" height="458" viewBox="0 0 829 458" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f711-t f711-d">
+<title id="f711-t">RecursiveGSP: AND/OR view of GSP (own-words pseudocode)</title>
+<desc id="f711-d">Algorithm card: RecursiveGSP loops until the whole goal holds; each unsatisfied subgoal (AND) chooses an achieving action (OR), plans for its preconditions recursively, then progresses the state.</desc>
+<defs></defs>
+<rect width="829" height="458" fill="#ffffff"/>
+<rect x="1.0" y="1.0" width="827.0" height="456.0" rx="10" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<path d="M1,11 Q1,1 11,1 H818 Q828,1 828,11 V52 H1 z" fill="#d3edf2"/>
+<line x1="1.0" y1="52.0" x2="828.0" y2="52.0" stroke="#5b6b75" stroke-width="1"/>
+<text x="22.0" y="33.0" font-size="18" text-anchor="start" fill="#142029" font-weight="600">RecursiveGSP: AND/OR view of GSP</text>
+<text x="807.0" y="33.0" font-size="13" text-anchor="end" fill="#0b7285">cf. Fig 7.11, p. 278</text>
+<line x1="53.2" y1="64.0" x2="53.2" y2="398.0" stroke="#e8eef2" stroke-width="2"/>
+<text x="61.2" y="84" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" font-weight="600" xml:space="preserve">RecursiveGSP(state, goal, actions)</text>
+<text x="38.8" y="106.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1</text>
+<text x="61.2" y="106" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  plan ← ()</text>
+<text x="38.8" y="128.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">2</text>
+<text x="61.2" y="128" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  loop</text>
+<text x="38.8" y="150.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">3</text>
+<text x="61.2" y="150" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     if Satisfies(state, goal)                  <tspan fill="#54646f" font-style="italic">// the WHOLE goal: the extra check</tspan></text>
+<text x="38.8" y="172.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">4</text>
+<text x="61.2" y="172" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">        return plan</text>
+<text x="38.8" y="194.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">5</text>
+<text x="61.2" y="194" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     for each subgoal g ∈ goal                  <tspan fill="#54646f" font-style="italic">// AND node: every subgoal is needed</tspan></text>
+<text x="38.8" y="216.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">6</text>
+<text x="61.2" y="216" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">        if g ∉ state                            <tspan fill="#54646f" font-style="italic">// skip a subgoal that already holds</tspan></text>
+<text x="38.8" y="238.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">7</text>
+<text x="61.2" y="238" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           CHOOSE an action a whose add list contains g  <tspan fill="#54646f" font-style="italic">// OR node</tspan></text>
+<text x="38.8" y="260.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">8</text>
+<text x="61.2" y="260" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           if there is no such action</text>
+<text x="38.8" y="282.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">9</text>
+<text x="61.2" y="282" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">              return FAIL</text>
+<text x="38.8" y="304.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">10</text>
+<text x="61.2" y="304" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           subPlan ← RecursiveGSP(state, Preconditions(a), actions)  <tspan fill="#54646f" font-style="italic">// backward</tspan></text>
+<text x="38.8" y="326.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11</text>
+<text x="61.2" y="326" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           if subPlan = FAIL</text>
+<text x="38.8" y="348.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">12</text>
+<text x="61.2" y="348" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">              return FAIL                       <tspan fill="#54646f" font-style="italic">// a deterministic version backtracks</tspan></text>
+<text x="38.8" y="370.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">13</text>
+<text x="61.2" y="370" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           state ← Progress(a, PlanProgress(subPlan, state))  <tspan fill="#54646f" font-style="italic">// forward</tspan></text>
+<text x="38.8" y="392.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">14</text>
+<text x="61.2" y="392" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           plan ← (plan · subPlan · a)</text>
+<text x="22.0" y="440.0" font-size="12" text-anchor="start" fill="#54646f" font-style="italic">Course page’s own-words pseudocode (not the book’s listing). Backward on preconditions, forward on the state.</text>
+</svg>

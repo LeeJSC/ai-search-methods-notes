@@ -1,0 +1,214 @@
+[
+ {
+  "fig": "2.18",
+  "file": "fig-2-18.svg",
+  "page": 69,
+  "cap": "Depth First Search as an algorithm card: OPEN is a stack of (node, parent) pairs, with helpers RemoveSeen, OccursIn and MakePairs.",
+  "kind": "pseudocode",
+  "pages": [
+   69
+  ]
+ },
+ {
+  "fig": "3.5",
+  "file": "fig-3-5.svg",
+  "page": 95,
+  "cap": "Best First reaches the goal in five moves through nodes that each look closer, missing a two-move route via a node that looked worse.",
+  "kind": "diagram",
+  "pages": [
+   95
+  ]
+ },
+ {
+  "fig": "5.1",
+  "file": "fig-5-1.svg",
+  "page": 168,
+  "cap": "British Museum Procedure as an algorithm card: enumerate every solution and keep the cheapest one.",
+  "kind": "pseudocode",
+  "pages": [
+   168
+  ]
+ },
+ {
+  "fig": "5.2",
+  "file": "fig-5-2.svg",
+  "page": 169,
+  "cap": "Branch & Bound as an algorithm card: always extend the cheapest partial path; test for the goal only when a path is picked.",
+  "kind": "pseudocode",
+  "pages": [
+   169
+  ]
+ },
+ {
+  "fig": "5.3",
+  "file": "fig-5-3.svg",
+  "page": 170,
+  "cap": "The tiny graph S, A, B, C, D, E, G with its eleven edge costs; reused for the Branch & Bound and Dijkstra traces.",
+  "kind": "diagram",
+  "pages": [
+   170
+  ]
+ },
+ {
+  "fig": "5.4",
+  "file": "fig-5-4.svg",
+  "page": 171,
+  "cap": "Branch & Bound on the tiny graph in 12 snapshots: 11 picks; G appears at cost 11 but the search stops only on S-A-E-G = 10.",
+  "kind": "diagram",
+  "pages": [
+   171,
+   172,
+   173
+  ]
+ },
+ {
+  "fig": "5.5",
+  "file": "fig-5-5.svg",
+  "page": 175,
+  "cap": "Two city clusters joined by two long edges: every tour uses both, yet the row-minimum lower bound never counts them.",
+  "kind": "illustration",
+  "pages": [
+   175
+  ]
+ },
+ {
+  "fig": "5.6",
+  "file": "fig-5-6.svg",
+  "page": 176,
+  "cap": "TSP refinement tree with lower bounds and tour sketches; B&B stops at the complete tour C-B-G-M-D-C = 5250.",
+  "kind": "diagram",
+  "pages": [
+   176
+  ]
+ },
+ {
+  "fig": "5.7",
+  "file": "fig-5-7.svg",
+  "page": 177,
+  "cap": "Generalized Branch & Bound as an algorithm card: keep refining the candidate with the lowest lower-bound estimate.",
+  "kind": "pseudocode",
+  "pages": [
+   177
+  ]
+ },
+ {
+  "fig": "5.8",
+  "file": "fig-5-8.svg",
+  "page": 178,
+  "cap": "Map sketch: Branch & Bound grows outward by cost in every direction, so it explores the dense side away from the goal.",
+  "kind": "illustration",
+  "pages": [
+   178
+  ]
+ },
+ {
+  "fig": "5.9",
+  "file": "fig-5-9.svg",
+  "page": 178,
+  "cap": "Dijkstra's algorithm as an algorithm card: blacken the cheapest white node, relax its white neighbours, re-point parents.",
+  "kind": "pseudocode",
+  "pages": [
+   178
+  ]
+ },
+ {
+  "fig": "5.10",
+  "file": "fig-5-10.svg",
+  "page": 180,
+  "cap": "Dijkstra on the tiny graph in 7 snapshots: black order S A B D C E G; G gets 11 via D, then 10 via E.",
+  "kind": "diagram",
+  "pages": [
+   180
+  ]
+ },
+ {
+  "fig": "5.11",
+  "file": "fig-5-11.svg",
+  "page": 180,
+  "cap": "Best First picks the OPEN node nearest the goal, which sits at the end of a long detour, so it can return a costlier path.",
+  "kind": "illustration",
+  "pages": [
+   180
+  ]
+ },
+ {
+  "fig": "5.12",
+  "file": "fig-5-12.svg",
+  "page": 181,
+  "cap": "For each node on OPEN, f(n) adds g(n), the known cost back to Start, and h(n), the estimated cost on to the Goal.",
+  "kind": "diagram",
+  "pages": [
+   181
+  ]
+ },
+ {
+  "fig": "5.13",
+  "file": "fig-5-13.svg",
+  "page": 182,
+  "cap": "A* near the end: P and Q on OPEN with g(P) = g(Q) = 100, one move from G at costs 30 and 40.",
+  "kind": "diagram",
+  "pages": [
+   182
+  ]
+ },
+ {
+  "fig": "5.14",
+  "file": "fig-5-14.svg",
+  "page": 184,
+  "cap": "A* with PropagateImprovement as an algorithm card: order OPEN by f; handle new, on-OPEN and on-CLOSED neighbours.",
+  "kind": "pseudocode",
+  "pages": [
+   184
+  ]
+ },
+ {
+  "fig": "5.15",
+  "file": "fig-5-15.svg",
+  "page": 185,
+  "cap": "A* graph of g-values just before node N (g 25) is expanded: CLOSED and OPEN boxes, parent pointers, N's four edges.",
+  "kind": "diagram",
+  "pages": [
+   185
+  ]
+ },
+ {
+  "fig": "5.16",
+  "file": "fig-5-16.svg",
+  "page": 186,
+  "cap": "The same graph after expanding N: new node 32, OPEN 36 to 32, CLOSED 30/38/40 to 27/35/39, children to 45/44/43.",
+  "kind": "diagram",
+  "pages": [
+   186
+  ]
+ },
+ {
+  "fig": "5.17",
+  "file": "fig-5-17.svg",
+  "page": 187,
+  "cap": "OPEN rings Start and always holds a node n' of the optimal path; the rest of that path is not yet generated.",
+  "kind": "diagram",
+  "pages": [
+   187
+  ]
+ },
+ {
+  "fig": "5.18",
+  "file": "fig-5-18.svg",
+  "page": 189,
+  "cap": "With h2 > h1 everywhere (both admissible), A2's search region lies inside A1's between Start and Goal.",
+  "kind": "diagram",
+  "pages": [
+   189
+  ]
+ },
+ {
+  "fig": "5.19",
+  "file": "fig-5-19.svg",
+  "page": 191,
+  "cap": "Lemma L7 setup: A* is about to pick n; n_L is the last expanded node on an optimal path to n and n_L+1 is on OPEN.",
+  "kind": "diagram",
+  "pages": [
+   191
+  ]
+ }
+]

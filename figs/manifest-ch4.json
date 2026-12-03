@@ -1,0 +1,253 @@
+[
+ {
+  "fig": "4.1",
+  "file": "fig-4-1.svg",
+  "page": 122,
+  "cap": "Algorithm card: Iterated Hill Climbing in our own words: hill-climb from n random starts and keep the highest top reached.",
+  "kind": "pseudocode",
+  "pages": [
+   122
+  ]
+ },
+ {
+  "fig": "4.2",
+  "file": "fig-4-2.svg",
+  "page": 122,
+  "cap": "Smooth landscape with few local maxima; shaded start nodes are the footprint from which hill climbing reaches the global top.",
+  "kind": "plot",
+  "pages": [
+   122,
+   123
+  ]
+ },
+ {
+  "fig": "4.3",
+  "file": "fig-4-3.svg",
+  "page": 123,
+  "cap": "Algorithm card: Random Walk in our own words: make n moves to random neighbours, ignoring h, and keep the best node seen.",
+  "kind": "pseudocode",
+  "pages": [
+   123
+  ]
+ },
+ {
+  "fig": "4.4",
+  "file": "fig-4-4.svg",
+  "page": 124,
+  "cap": "Peaks A (lower) and B (higher) with valley C between: the drop A→C is smaller than B→C, so SA drifts A→C→B more readily.",
+  "kind": "plot",
+  "pages": [
+   124
+  ]
+ },
+ {
+  "fig": "4.5",
+  "file": "fig-4-5.svg",
+  "page": 125,
+  "cap": "Jagged landscape with a broad upward trend: many tiny local maxima, and only a very narrow hill-climbing footprint for the top.",
+  "kind": "plot",
+  "pages": [
+   125
+  ]
+ },
+ {
+  "fig": "4.6",
+  "file": "fig-4-6.svg",
+  "page": 126,
+  "cap": "Acceptance probability 1/(1+e^(−ΔE/T)) against ΔE for several T: every curve passes through 0.5; lower T gives a steeper curve.",
+  "kind": "plot",
+  "pages": [
+   126
+  ]
+ },
+ {
+  "fig": "4.7",
+  "file": "fig-4-7.svg",
+  "page": 127,
+  "cap": "Algorithm card: Simulated Annealing in our own words: try one random neighbour, accept it with the sigmoid probability, cool.",
+  "kind": "pseudocode",
+  "pages": [
+   127
+  ]
+ },
+ {
+  "fig": "4.8",
+  "file": "fig-4-8.svg",
+  "page": 128,
+  "cap": "A small food web of 17 species: each arrow means more of one species helps another's population; decomposers close the loop.",
+  "kind": "diagram",
+  "pages": [
+   128
+  ]
+ },
+ {
+  "fig": "4.9",
+  "file": "fig-4-9.svg",
+  "page": 132,
+  "cap": "Algorithm card: the Genetic Algorithm in our own words: fitness-proportional selection, crossover, rare mutation, replace k.",
+  "kind": "pseudocode",
+  "pages": [
+   132
+  ]
+ },
+ {
+  "fig": "4.10",
+  "file": "fig-4-10.svg",
+  "page": 132,
+  "cap": "Multi-peaked fitness landscape: as the GA runs, the population members (shaded) gather near the peaks.",
+  "kind": "plot",
+  "pages": [
+   132
+  ]
+ },
+ {
+  "fig": "4.11",
+  "file": "fig-4-11.svg",
+  "page": 133,
+  "cap": "With one dominant peak the GA population piles up around it, so its members become genetically very similar.",
+  "kind": "plot",
+  "pages": [
+   133
+  ]
+ },
+ {
+  "fig": "4.12",
+  "file": "fig-4-12.svg",
+  "page": 135,
+  "cap": "Algorithm card: Nearest Neighbour tour construction in our own words: keep moving to the closest unvisited city.",
+  "kind": "pseudocode",
+  "pages": [
+   135
+  ]
+ },
+ {
+  "fig": "4.13",
+  "file": "fig-4-13.svg",
+  "page": 136,
+  "cap": "Fourteen cities: twelve lie roughly on a convex ring and two lie far out to the left and right; distances are straight-line.",
+  "kind": "diagram",
+  "pages": [
+   136
+  ]
+ },
+ {
+  "fig": "4.14",
+  "file": "fig-4-14.svg",
+  "page": 137,
+  "cap": "Savings heuristic on 5 cities: start with 4 out-and-back tours from base city b, then 3 merges join them into one tour.",
+  "kind": "diagram",
+  "pages": [
+   137
+  ]
+ },
+ {
+  "fig": "4.15",
+  "file": "fig-4-15.svg",
+  "page": 137,
+  "cap": "Greedy, nearest-neighbour, savings and optimal tours on one 80-city set (illustrative instance, not the book's data).",
+  "kind": "illustration",
+  "pages": [
+   137
+  ]
+ },
+ {
+  "fig": "4.16",
+  "file": "fig-4-16.svg",
+  "page": 138,
+  "cap": "2-city exchange on a path of 18 cities: two shaded cities swap places, so four edges are replaced by four new (dashed) ones.",
+  "kind": "diagram",
+  "pages": [
+   138
+  ]
+ },
+ {
+  "fig": "4.17",
+  "file": "fig-4-17.svg",
+  "page": 138,
+  "cap": "2-edge exchange: drop two tour edges and reconnect the two paths the only other way, which reverses one of them.",
+  "kind": "diagram",
+  "pages": [
+   138
+  ]
+ },
+ {
+  "fig": "4.18",
+  "file": "fig-4-18.svg",
+  "page": 139,
+  "cap": "3-edge exchange: removing three edges leaves three paths, which can be rejoined into a new tour in four ways.",
+  "kind": "diagram",
+  "pages": [
+   139
+  ]
+ },
+ {
+  "fig": "4.19",
+  "file": "fig-4-19.svg",
+  "page": 151,
+  "cap": "Labelled neuron schematic: dendrites feed the soma, the signal runs down the myelinated axon and its branches to synapses.",
+  "kind": "illustration",
+  "pages": [
+   151
+  ]
+ },
+ {
+  "fig": "4.20",
+  "file": "fig-4-20.svg",
+  "page": 152,
+  "cap": "An artificial neuron as a unit f that combines inputs x1 … xn into one output y = f(x1, …, xn).",
+  "kind": "diagram",
+  "pages": [
+   152
+  ]
+ },
+ {
+  "fig": "4.21",
+  "file": "fig-4-21.svg",
+  "page": 155,
+  "cap": "Game of Life glider, generations 0–4: after four steps the same shape reappears one cell down and one cell right.",
+  "kind": "diagram",
+  "pages": [
+   155
+  ]
+ },
+ {
+  "fig": "4.22",
+  "file": "fig-4-22.svg",
+  "page": 156,
+  "cap": "Recurrent genotype graphs and the bodies they grow: a self-linked segment gives a branching tree; body + leg nodes a legged body.",
+  "kind": "illustration",
+  "pages": [
+   156
+  ]
+ },
+ {
+  "fig": "4.23",
+  "file": "fig-4-23.svg",
+  "page": 157,
+  "cap": "Original sketch of evolved walking creatures: each is a different assembly of rigid blocks joined at hinges.",
+  "kind": "illustration",
+  "pages": [
+   157
+  ]
+ },
+ {
+  "fig": "4.24",
+  "file": "fig-4-24.svg",
+  "page": 159,
+  "cap": "An obstacle cuts an ant trail: ants try both detours, but the shorter one is reinforced faster and wins the traffic.",
+  "kind": "illustration",
+  "pages": [
+   159
+  ]
+ },
+ {
+  "fig": "4.25",
+  "file": "fig-4-25.svg",
+  "page": 160,
+  "cap": "Algorithm card: TSP ant colony optimisation in our own words: m ants build tours; pheromone evaporates and gets Q/L added.",
+  "kind": "pseudocode",
+  "pages": [
+   160
+  ]
+ }
+]

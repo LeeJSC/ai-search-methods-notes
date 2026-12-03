@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="430" viewBox="0 0 660 430" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f71-t f71-d">
+<title id="f71-t">A planning agent</title>
+<desc id="f71-d">Schematic: an agent perceives the domain (dashed arrow from the domain to the agent) and acts on it (dashed arrow from the agent to the domain), guided by its objectives (thought cloud). Dashed arrows labelled Other events also enter the domain from outside, which makes it dynamic.</desc>
+<defs><marker id="f71a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f71m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#54646f"/></marker></defs>
+<rect width="660" height="430" fill="#ffffff"/>
+<ellipse cx="330" cy="78" rx="120" ry="40" fill="#e8eef2" stroke="#142029" stroke-width="1.6"/>
+<text x="330.0" y="85.0" font-size="20" text-anchor="middle" fill="#142029" font-weight="600">Domain</text>
+<circle cx="330" cy="262" r="22" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8"/>
+<path d="M292,350 Q292,296 330,292 Q368,296 368,350 z" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8"/>
+<text x="330.0" y="374.0" font-size="15" text-anchor="middle" fill="#0b7285" font-weight="600">Agent</text>
+<path d="M304,246 C250,210 236,160 262,120" stroke="#142029" stroke-width="2.6" fill="none" stroke-dasharray="7 6" marker-end="url(#f71a)"/>
+<text x="214.0" y="196.0" font-size="17" text-anchor="middle" fill="#142029" font-weight="600">Act</text>
+<path d="M398,120 C424,160 410,212 356,246" stroke="#54646f" stroke-width="2.6" fill="none" stroke-dasharray="7 6" marker-end="url(#f71m)"/>
+<text x="452.0" y="196.0" font-size="17" text-anchor="middle" fill="#54646f" font-weight="600">Perceive</text>
+<path d="M40,52 L200,70" stroke="#142029" stroke-width="2.6" fill="none" stroke-dasharray="7 6" marker-end="url(#f71a)"/>
+<path d="M620,52 L460,70" stroke="#142029" stroke-width="2.6" fill="none" stroke-dasharray="7 6" marker-end="url(#f71a)"/>
+<text x="110.0" y="100.0" font-size="16" text-anchor="middle" fill="#142029" font-weight="600">Other events</text>
+<text x="550.0" y="100.0" font-size="16" text-anchor="middle" fill="#142029" font-weight="600">Other events</text>
+<circle cx="368" cy="250" r="3.5" fill="#fbead6" stroke="#b45309"/>
+<circle cx="382" cy="258" r="5" fill="#fbead6" stroke="#b45309"/>
+<circle cx="402" cy="268" r="7" fill="#fbead6" stroke="#b45309"/>
+<ellipse cx="502" cy="296" rx="82" ry="30" fill="#fbead6" stroke="#b45309" stroke-width="1.6"/>
+<text x="502.0" y="302.0" font-size="17" text-anchor="middle" fill="#b45309" font-weight="600">Objectives</text>
+<text x="330.0" y="408.0" font-size="13" text-anchor="middle" fill="#54646f">Static domain: only the agent’s actions change it.  Dynamic domain: other events change it too.</text>
+</svg>

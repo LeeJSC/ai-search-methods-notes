@@ -1,0 +1,233 @@
+[
+ {
+  "fig": "8.24",
+  "file": "fig-8-24.svg",
+  "page": 326,
+  "cap": "Algorithm card: AlphaBeta searching left to right inside an (α, β) window, with β cutoffs at MAX and α cutoffs at MIN nodes.",
+  "kind": "pseudocode",
+  "pages": [
+   326
+  ]
+ },
+ {
+  "fig": "8.25",
+  "file": "fig-8-25.svg",
+  "page": 327,
+  "cap": "AlphaBeta on a 16-leaf, 4-ply tree: 12 leaves evaluated, one β cutoff and two α cutoffs, root value 8 (move right).",
+  "kind": "diagram",
+  "pages": [
+   327
+  ]
+ },
+ {
+  "fig": "8.26",
+  "file": "fig-8-26.svg",
+  "page": 328,
+  "cap": "The same tree mirrored: AlphaBeta now evaluates only 8 leaves; the cut under the right MIN node is an α cutoff.",
+  "kind": "diagram",
+  "pages": [
+   328
+  ]
+ },
+ {
+  "fig": "8.27",
+  "file": "fig-8-27.svg",
+  "page": 329,
+  "cap": "One MAX strategy in the 4-ply tree (one move per MAX node, all replies per MIN node); its value is its worst leaf, 5.",
+  "kind": "diagram",
+  "pages": [
+   329,
+   330
+  ]
+ },
+ {
+  "fig": "8.28",
+  "file": "fig-8-28.svg",
+  "page": 331,
+  "cap": "Two MAX strategies S1 and S2 that share the leaf 10, so that leaf is an upper bound on both.",
+  "kind": "diagram",
+  "pages": [
+   331
+  ]
+ },
+ {
+  "fig": "8.29",
+  "file": "fig-8-29.svg",
+  "page": 332,
+  "cap": "SSS* start: every MAX move and the first MIN reply give four clusters A, B, C, D with bounds 10, 7, 5, 11.",
+  "kind": "diagram",
+  "pages": [
+   332
+  ]
+ },
+ {
+  "fig": "8.30",
+  "file": "fig-8-30.svg",
+  "page": 333,
+  "cap": "SSS* refines cluster D: its second leaf is 12, D keeps bound 11, cluster C drops out, node X is next.",
+  "kind": "diagram",
+  "pages": [
+   333
+  ]
+ },
+ {
+  "fig": "8.31",
+  "file": "fig-8-31.svg",
+  "page": 333,
+  "cap": "SSS* searches X's subtree with bound 11: clusters D1 (9, then 8) and D2 (7); D's bound falls to 8.",
+  "kind": "diagram",
+  "pages": [
+   333
+  ]
+ },
+ {
+  "fig": "8.32",
+  "file": "fig-8-32.svg",
+  "page": 334,
+  "cap": "SSS* finishes: A falls to 5, the root gets 8; numbers under the leaves give the order of the 9 inspections.",
+  "kind": "diagram",
+  "pages": [
+   334
+  ]
+ },
+ {
+  "fig": "8.33",
+  "file": "fig-8-33.svg",
+  "page": 336,
+  "cap": "Algorithm card: SSS* with an OPEN list of (node, LIVE/SOLVED, upper bound) triples and its six cases.",
+  "kind": "pseudocode",
+  "pages": [
+   336
+  ]
+ },
+ {
+  "fig": "8.34",
+  "file": "fig-8-34.svg",
+  "page": 337,
+  "cap": "The SSS* example tree with node names (root, DD1, D, D1, D12, ...) and the nodes ever marked SOLVED shaded.",
+  "kind": "diagram",
+  "pages": [
+   337
+  ]
+ },
+ {
+  "fig": "8.35",
+  "file": "fig-8-35.svg",
+  "page": 340,
+  "cap": "A small B* tree: each move carries a probability of reaching the target and a real value; A and then D are explored.",
+  "kind": "diagram",
+  "pages": [
+   340
+  ]
+ },
+ {
+  "fig": "8.36",
+  "file": "fig-8-36.svg",
+  "page": 342,
+  "cap": "Schematic: a full fixed-depth search envelope versus B*'s narrow chain of small probe searches.",
+  "kind": "diagram",
+  "pages": [
+   342
+  ]
+ },
+ {
+  "fig": "8.37",
+  "file": "fig-8-37.svg",
+  "page": 343,
+  "cap": "Two chess positions where having to move is a disadvantage (Zugzwang); the right one shows triangulation.",
+  "kind": "board",
+  "pages": [
+   343
+  ]
+ },
+ {
+  "fig": "8.38",
+  "file": "fig-8-38.svg",
+  "page": 344,
+  "cap": "A locked-pawn chess position where taking the offered rook on a5 looks good but loses beyond the horizon.",
+  "kind": "board",
+  "pages": [
+   344
+  ]
+ },
+ {
+  "fig": "8.39",
+  "file": "fig-8-39.svg",
+  "page": 352,
+  "cap": "And-Or task network for a bridge finesse (Tignum 2), with opponent replies as ovals and the order of play.",
+  "kind": "diagram",
+  "pages": [
+   352
+  ]
+ },
+ {
+  "fig": "8.40",
+  "file": "fig-8-40.svg",
+  "page": 354,
+  "cap": "Word graph for 16 words: prefixes branch from the top, the shared ending -ING is merged; teal nodes end words.",
+  "kind": "diagram",
+  "pages": [
+   354
+  ]
+ },
+ {
+  "fig": "8.41",
+  "file": "fig-8-41.svg",
+  "page": 356,
+  "cap": "Scrabble move generation: cross-check squares above and below LATE and an anchor square beside T.",
+  "kind": "diagram",
+  "pages": [
+   356
+  ]
+ },
+ {
+  "fig": "8.42",
+  "file": "fig-8-42.svg",
+  "page": 360,
+  "cap": "Backgammon starting position: checker counts on points 24, 13, 8, 6 (Black) and 1, 12, 17, 19 (White); dice 4-1.",
+  "kind": "board",
+  "pages": [
+   360
+  ]
+ },
+ {
+  "fig": "8.43",
+  "file": "fig-8-43.svg",
+  "page": 363,
+  "cap": "TD-Gammon 2.0's two-ply search: prune first-ply states, take the best reply for each of 21 rolls, average by probability.",
+  "kind": "diagram",
+  "pages": [
+   363
+  ]
+ },
+ {
+  "fig": "8.44",
+  "file": "fig-8-44.svg",
+  "page": 366,
+  "cap": "Pic123 game graph: 1 + 4n coins is a losing (unsafe) state; the reply 4 - k always returns to the next one.",
+  "kind": "diagram",
+  "pages": [
+   366
+  ]
+ },
+ {
+  "fig": "8.45",
+  "file": "fig-8-45.svg",
+  "page": 369,
+  "cap": "Exercise: a 4-ply game tree with 25 leaf values, MAX to move at the root.",
+  "kind": "diagram",
+  "pages": [
+   369
+  ]
+ },
+ {
+  "fig": "8.46",
+  "file": "fig-8-46.svg",
+  "page": 369,
+  "cap": "Exercise: a 4-ply game tree with 24 leaves named A to X and their values, MAX to move at the root.",
+  "kind": "diagram",
+  "pages": [
+   369
+  ]
+ }
+]

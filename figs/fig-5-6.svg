@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f5_6-t f5_6-d">
+<title id="f5_6-t">Branch and Bound on the TSP refinement tree</title>
+<desc id="f5_6-d">Refinement tree for the five-city TSP. Root S splits on edge CB, then BG, GM and GD. Leaves with costs: CB BG GM 5250 (optimal tour C-B-G-M-D-C), CB BG notGM 5830, CB notBG GM GD 6430 (printed notGD in the book), CB notBG GM notGD 5724, CB notBG notGM 7380 (as printed), notCB BG GM 7064, notCB BG notGM 5670, notCB notBG 6267. Small graphs show included, excluded and forced edges.</desc>
+<defs><marker id="f5_6a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f5_6m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f5_6t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f5_6o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f5_6r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker></defs>
+<rect width="1100" height="560" fill="#ffffff"/>
+<line x1="581.0" y1="49.8" x2="338.0" y2="106.0" stroke="#b45309" stroke-width="2.6" marker-end="url(#f5_6o)"/>
+<line x1="631.0" y1="49.7" x2="879.0" y2="106.1" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<line x1="287.0" y1="121.6" x2="161.0" y2="170.0" stroke="#b45309" stroke-width="2.6" marker-end="url(#f5_6o)"/>
+<line x1="337.0" y1="121.6" x2="464.0" y2="170.1" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<line x1="122.6" y1="193.0" x2="83.4" y2="234.0" stroke="#b45309" stroke-width="2.6" marker-end="url(#f5_6o)"/>
+<line x1="147.4" y1="193.0" x2="186.6" y2="234.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<line x1="471.8" y1="193.0" x2="414.6" y2="234.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<line x1="509.1" y1="193.0" x2="569.4" y2="234.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<line x1="382.6" y1="261.0" x2="343.4" y2="302.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<line x1="407.4" y1="261.0" x2="446.6" y2="302.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<line x1="885.9" y1="125.0" x2="825.6" y2="166.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<line x1="925.1" y1="125.0" x2="988.4" y2="166.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<line x1="792.6" y1="193.0" x2="753.4" y2="234.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<line x1="817.4" y1="193.0" x2="856.6" y2="234.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5_6m)"/>
+<rect x="580.0" y="30.0" width="52.0" height="28.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<rect x="583.0" y="33.0" width="46.0" height="22.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<text x="606.0" y="49.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">S</text>
+<rect x="286.0" y="98.0" width="52.0" height="28.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<rect x="289.0" y="101.0" width="46.0" height="22.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<text x="312.0" y="117.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">CB</text>
+<rect x="879.0" y="98.0" width="52.0" height="28.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<rect x="882.0" y="101.0" width="46.0" height="22.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<text x="905.0" y="117.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">¬CB</text>
+<rect x="109.0" y="166.0" width="52.0" height="28.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<rect x="112.0" y="169.0" width="46.0" height="22.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<text x="135.0" y="185.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">BG</text>
+<rect x="464.0" y="166.0" width="52.0" height="28.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<rect x="467.0" y="169.0" width="46.0" height="22.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<text x="490.0" y="185.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">¬BG</text>
+<rect x="779.0" y="166.0" width="52.0" height="28.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<rect x="782.0" y="169.0" width="46.0" height="22.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<text x="805.0" y="185.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">BG</text>
+<rect x="987.0" y="169.0" width="46.0" height="22.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="1010.0" y="185.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">¬BG</text>
+<rect x="47.0" y="237.0" width="46.0" height="22.0" rx="4" fill="#fbead6" stroke="#b45309" stroke-width="2.2"/>
+<text x="70.0" y="253.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">GM</text>
+<rect x="177.0" y="237.0" width="46.0" height="22.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="200.0" y="253.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">¬GM</text>
+<rect x="369.0" y="234.0" width="52.0" height="28.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<rect x="372.0" y="237.0" width="46.0" height="22.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<text x="395.0" y="253.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">GM</text>
+<rect x="567.0" y="237.0" width="46.0" height="22.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="590.0" y="253.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">¬GM</text>
+<rect x="717.0" y="237.0" width="46.0" height="22.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="740.0" y="253.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">GM</text>
+<rect x="847.0" y="237.0" width="46.0" height="22.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="870.0" y="253.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">¬GM</text>
+<rect x="307.0" y="305.0" width="46.0" height="22.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2" stroke-dasharray="4 2"/>
+<text x="330.0" y="321.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">GD*</text>
+<rect x="437.0" y="305.0" width="46.0" height="22.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="460.0" y="321.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">¬GD</text>
+<text x="99.0" y="246.0" font-size="14" text-anchor="start" fill="#b45309" font-weight="700">5250</text>
+<line x1="38.4" y1="310.6" x2="61.6" y2="295.4" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="73.7" y1="299.3" x2="92.3" y2="346.7" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="40.0" y1="316.0" x2="100.0" y2="316.0" stroke="#142029" stroke-width="3.2"/>
+<line x1="52.6" y1="350.8" x2="101.4" y2="321.2" stroke="#142029" stroke-width="3.2"/>
+<line x1="54.0" y1="356.0" x2="86.0" y2="356.0" stroke="#142029" stroke-width="3.2"/>
+<circle cx="70.0" cy="290.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="70.0" y="294.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">D</text>
+<circle cx="30.0" cy="316.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="30.0" y="320.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">M</text>
+<circle cx="110.0" cy="316.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="110.0" y="320.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">G</text>
+<circle cx="44.0" cy="356.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="44.0" y="360.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">B</text>
+<circle cx="96.0" cy="356.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="96.0" y="360.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">C</text>
+<text x="229.0" y="246.0" font-size="14" text-anchor="start" fill="#142029" font-weight="700">5830</text>
+<line x1="168.4" y1="310.6" x2="191.6" y2="295.4" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="208.4" y1="295.4" x2="231.6" y2="310.6" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="168.6" y1="321.2" x2="217.4" y2="350.8" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="170.0" y1="316.0" x2="230.0" y2="316.0" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="182.6" y1="350.8" x2="231.4" y2="321.2" stroke="#142029" stroke-width="3.2"/>
+<line x1="184.0" y1="356.0" x2="216.0" y2="356.0" stroke="#142029" stroke-width="3.2"/>
+<circle cx="200.0" cy="290.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="200.0" y="294.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">D</text>
+<circle cx="160.0" cy="316.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="160.0" y="320.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">M</text>
+<circle cx="240.0" cy="316.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="240.0" y="320.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">G</text>
+<circle cx="174.0" cy="356.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="174.0" y="360.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">B</text>
+<circle cx="226.0" cy="356.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="226.0" y="360.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">C</text>
+<text x="359.0" y="314.0" font-size="14" text-anchor="start" fill="#142029" font-weight="700">6430</text>
+<line x1="312.6" y1="418.8" x2="361.4" y2="389.2" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="300.0" y1="384.0" x2="360.0" y2="384.0" stroke="#142029" stroke-width="3.2"/>
+<line x1="314.0" y1="424.0" x2="346.0" y2="424.0" stroke="#142029" stroke-width="3.2"/>
+<line x1="338.4" y1="363.4" x2="361.6" y2="378.6" stroke="#142029" stroke-width="3.2"/>
+<circle cx="330.0" cy="358.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="330.0" y="362.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">D</text>
+<circle cx="290.0" cy="384.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="290.0" y="388.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">M</text>
+<circle cx="370.0" cy="384.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="370.0" y="388.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">G</text>
+<circle cx="304.0" cy="424.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="304.0" y="428.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">B</text>
+<circle cx="356.0" cy="424.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="356.0" y="428.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">C</text>
+<text x="489.0" y="314.0" font-size="14" text-anchor="start" fill="#142029" font-weight="700">5724</text>
+<line x1="428.4" y1="378.6" x2="451.6" y2="363.4" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="496.7" y1="393.4" x2="489.3" y2="414.6" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="456.3" y1="367.3" x2="437.7" y2="414.7" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="442.6" y1="418.8" x2="491.4" y2="389.2" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="491.6" y1="378.6" x2="468.4" y2="363.4" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="430.0" y1="384.0" x2="490.0" y2="384.0" stroke="#142029" stroke-width="3.2"/>
+<line x1="444.0" y1="424.0" x2="476.0" y2="424.0" stroke="#142029" stroke-width="3.2"/>
+<circle cx="460.0" cy="358.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="460.0" y="362.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">D</text>
+<circle cx="420.0" cy="384.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="420.0" y="388.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">M</text>
+<circle cx="500.0" cy="384.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="500.0" y="388.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">G</text>
+<circle cx="434.0" cy="424.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="434.0" y="428.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">B</text>
+<circle cx="486.0" cy="424.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="486.0" y="428.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">C</text>
+<text x="619.0" y="246.0" font-size="14" text-anchor="start" fill="#142029" font-weight="700">7380</text>
+<text x="655.0" y="246.0" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">†</text>
+<line x1="560.0" y1="316.0" x2="620.0" y2="316.0" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="572.6" y1="350.8" x2="621.4" y2="321.2" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="574.0" y1="356.0" x2="606.0" y2="356.0" stroke="#142029" stroke-width="3.2"/>
+<circle cx="590.0" cy="290.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="590.0" y="294.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">D</text>
+<circle cx="550.0" cy="316.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="550.0" y="320.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">M</text>
+<circle cx="630.0" cy="316.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="630.0" y="320.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">G</text>
+<circle cx="564.0" cy="356.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="564.0" y="360.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">B</text>
+<circle cx="616.0" cy="356.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="616.0" y="360.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">C</text>
+<text x="769.0" y="246.0" font-size="14" text-anchor="start" fill="#142029" font-weight="700">7064</text>
+<line x1="736.3" y1="299.3" x2="717.7" y2="346.7" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="743.7" y1="299.3" x2="762.3" y2="346.7" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="708.6" y1="321.2" x2="757.4" y2="350.8" stroke="#0b7285" stroke-width="1.2"/>
+<line x1="724.0" y1="356.0" x2="756.0" y2="356.0" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="710.0" y1="316.0" x2="770.0" y2="316.0" stroke="#142029" stroke-width="3.2"/>
+<line x1="722.6" y1="350.8" x2="771.4" y2="321.2" stroke="#142029" stroke-width="3.2"/>
+<circle cx="740.0" cy="290.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="740.0" y="294.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">D</text>
+<circle cx="700.0" cy="316.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="700.0" y="320.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">M</text>
+<circle cx="780.0" cy="316.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="780.0" y="320.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">G</text>
+<circle cx="714.0" cy="356.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="714.0" y="360.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">B</text>
+<circle cx="766.0" cy="356.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="766.0" y="360.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">C</text>
+<text x="899.0" y="246.0" font-size="14" text-anchor="start" fill="#142029" font-weight="700">5670</text>
+<line x1="840.0" y1="316.0" x2="900.0" y2="316.0" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="854.0" y1="356.0" x2="886.0" y2="356.0" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="852.6" y1="350.8" x2="901.4" y2="321.2" stroke="#142029" stroke-width="3.2"/>
+<circle cx="870.0" cy="290.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="870.0" y="294.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">D</text>
+<circle cx="830.0" cy="316.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="830.0" y="320.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">M</text>
+<circle cx="910.0" cy="316.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="910.0" y="320.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">G</text>
+<circle cx="844.0" cy="356.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="844.0" y="360.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">B</text>
+<circle cx="896.0" cy="356.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="896.0" y="360.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">C</text>
+<text x="1039.0" y="178.0" font-size="14" text-anchor="start" fill="#142029" font-weight="700">6267</text>
+<line x1="992.6" y1="282.8" x2="1041.4" y2="253.2" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="994.0" y1="288.0" x2="1026.0" y2="288.0" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="1010.0" cy="222.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="1010.0" y="226.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">D</text>
+<circle cx="970.0" cy="248.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="970.0" y="252.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">M</text>
+<circle cx="1050.0" cy="248.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="1050.0" y="252.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">G</text>
+<circle cx="984.0" cy="288.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="984.0" y="292.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">B</text>
+<circle cx="1036.0" cy="288.0" r="10" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="1036.0" y="292.2" font-size="11.5" text-anchor="middle" fill="#142029" font-weight="700">C</text>
+<rect x="14.0" y="14.0" width="236.0" height="76.0" rx="8" fill="#fbead6" stroke="#b45309" stroke-width="1.2"/>
+<text x="24.0" y="34.0" font-size="12.5" text-anchor="start" fill="#142029">B&amp;B stops here: the cheapest item on</text>
+<text x="24.0" y="52.0" font-size="12.5" text-anchor="start" fill="#142029">its list is a complete tour (5250), and</text>
+<text x="24.0" y="70.0" font-size="12.5" text-anchor="start" fill="#142029">every other estimate is higher.</text>
+<line x1="60.0" y1="90.0" x2="66.0" y2="233.0" stroke="#b45309" stroke-width="1.4" marker-end="url(#f5_6o)"/>
+<text x="640.0" y="140.0" font-size="12.5" text-anchor="middle" fill="#54646f">Dearer tours turned up earlier in the</text>
+<text x="640.0" y="157.0" font-size="12.5" text-anchor="middle" fill="#54646f">search; B&amp;B simply never picked them.</text>
+<text x="880.0" y="432.0" font-size="13" text-anchor="start" fill="#142029" font-weight="600">Edges in the small tour graphs</text>
+<line x1="880.0" y1="452.0" x2="920.0" y2="452.0" stroke="#142029" stroke-width="3.2"/>
+<text x="930.0" y="457.0" font-size="12.5" text-anchor="start" fill="#142029">included (chosen)</text>
+<line x1="880.0" y1="474.0" x2="920.0" y2="474.0" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="930.0" y="479.0" font-size="12.5" text-anchor="start" fill="#142029">excluded (ruled out)</text>
+<line x1="880.0" y1="496.0" x2="920.0" y2="496.0" stroke="#0b7285" stroke-width="1.2"/>
+<text x="930.0" y="501.0" font-size="12.5" text-anchor="start" fill="#142029">forced (follows from the rest)</text>
+<rect x="877.0" y="512.0" width="30.0" height="18.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<rect x="880.0" y="515.0" width="24.0" height="12.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.1"/>
+<text x="930.0" y="526.0" font-size="12.5" text-anchor="start" fill="#142029">refined (split) by B&amp;B</text>
+<text x="14.0" y="526.0" font-size="11.5" text-anchor="start" fill="#54646f">* The book prints &quot;¬GD&quot; on both children of this GM node; this one must be GD (its tour C-B-M-G-D-C uses G–D and costs 6430).</text>
+<text x="14.0" y="544.0" font-size="11.5" text-anchor="start" fill="#54646f">† 7380 as printed; it cannot be reproduced from Table 5.1 (the one tour left here, C-B-M-D-G-C, costs 5990). Either way it exceeds 5250.</text>
+</svg>

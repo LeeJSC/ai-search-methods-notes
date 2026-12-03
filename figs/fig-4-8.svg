@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="800" viewBox="0 0 1010 800" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Food web of 17 species with positive-influence arrows">
+<title>Food web of 17 species with positive-influence arrows</title>
+<defs><marker id="a48" viewBox="0 0 10 10" refX="9.5" refY="5.0" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5.0 L0,10 z" fill="#5b6b75"/></marker></defs>
+<rect width="1010" height="800" fill="#ffffff"/>
+<path d="M176.6,227.5 C176.6,186.8 352.2,186.8 352.2,146" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Snake → Hawk</title></path>
+<path d="M318.5,300.1 C318.5,223.1 352.2,223.1 352.2,146" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Sparrow → Hawk</title></path>
+<path d="M318.5,300.1 C318.5,280.8 176.6,280.8 176.6,261.5" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Sparrow → Snake</title></path>
+<path d="M236,394.5 C236,328 176.6,328 176.6,261.5" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Mouse → Snake</title></path>
+<path d="M401.7,394.5 C401.7,364.3 318.5,364.3 318.5,334.1" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Grasshopper → Sparrow</title></path>
+<path d="M401.7,394.5 C401.7,338.2 534.3,338.2 534.3,282" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Grasshopper → Robin</title></path>
+<path d="M626.1,392.5 C626.1,337.2 534.3,337.2 534.3,282" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Beetle → Robin</title></path>
+<path d="M771.3,199.1 C771.3,172.6 672.3,172.6 672.3,146" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Fox → Lion</title></path>
+<path d="M799,384.6 C799,308.9 771.3,308.9 771.3,233.1" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Squirrel → Fox</title></path>
+<path d="M901.3,319.2 C901.3,276.2 771.3,276.2 771.3,233.1" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Rabbit → Fox</title></path>
+<path d="M416.9,513.3 C416.9,470.9 236,470.9 236,428.5" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Grass → Mouse</title></path>
+<path d="M416.9,513.3 C416.9,470.9 401.7,470.9 401.7,428.5" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Grass → Grasshopper</title></path>
+<path d="M416.9,513.3 C416.9,469.9 626.1,469.9 626.1,426.5" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Grass → Beetle</title></path>
+<path d="M574.6,510 C574.6,469.2 401.7,469.2 401.7,428.5" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Wildflowers → Grasshopper</title></path>
+<path d="M574.6,510 C574.6,468.2 626.1,468.2 626.1,426.5" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Wildflowers → Beetle</title></path>
+<path d="M742.9,510 C742.9,468.2 626.1,468.2 626.1,426.5" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Trees → Beetle</title></path>
+<path d="M742.9,510 C742.9,464.3 799,464.3 799,418.6" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Trees → Squirrel</title></path>
+<path d="M871.6,510 C871.6,431.6 901.3,431.6 901.3,353.2" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Carrot → Rabbit</title></path>
+<path d="M389.8,689.5 C389.8,618.4 416.9,618.4 416.9,547.3" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Fungi → Grass</title></path>
+<path d="M638,674.3 C638,610.8 416.9,610.8 416.9,547.3" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Bacteria → Grass</title></path>
+<path d="M638,674.3 C638,609.2 742.9,609.2 742.9,544" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Bacteria → Trees</title></path>
+<path d="M638,674.3 C638,609.2 871.6,609.2 871.6,544" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Bacteria → Carrot</title></path>
+<path d="M544.3,248 C544.3,186.8 352.2,186.8 352.2,146" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Robin → Hawk</title></path>
+<path d="M448.8,706.5 C508.8,706.5 519,691.3 579,691.3" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Fungi → Bacteria</title></path>
+<path d="M332.2,112 C292.2,57 150,40 95,280 S150,708.5 330.8,702.5" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Hawk → Fungi</title></path>
+<path d="M564.3,248 C574.3,20 160,-5 55,270 S110,714.5 330.8,710.5" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Robin → Fungi</title></path>
+<path d="M672.3,112 C672.3,52 985,30 990,350 S860,691.3 697,691.3" fill="none" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#a48)"><title>Lion → Bacteria</title></path>
+<path d="M574.6,544 C574.6,616.7 399.8,616.7 399.8,689.5" fill="none" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="2 0"><title>Wildflowers – Fungi (no arrowhead)</title></path>
+<rect x="293.2" y="112" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="352.2" y="134" font-size="14" fill="#142029" text-anchor="middle">Hawk</text>
+<rect x="613.3" y="112" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="672.3" y="134" font-size="14" fill="#142029" text-anchor="middle">Lion</text>
+<rect x="117.6" y="227.5" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="176.6" y="249.5" font-size="14" fill="#142029" text-anchor="middle">Snake</text>
+<rect x="712.3" y="199.1" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="771.3" y="221.1" font-size="14" fill="#142029" text-anchor="middle">Fox</text>
+<rect x="475.3" y="248" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="534.3" y="270" font-size="14" fill="#142029" text-anchor="middle">Robin</text>
+<rect x="259.5" y="300.1" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="318.5" y="322.1" font-size="14" fill="#142029" text-anchor="middle">Sparrow</text>
+<rect x="842.3" y="319.2" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="901.3" y="341.2" font-size="14" fill="#142029" text-anchor="middle">Rabbit</text>
+<rect x="177" y="394.5" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="236" y="416.5" font-size="14" fill="#142029" text-anchor="middle">Mouse</text>
+<rect x="342.7" y="394.5" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="401.7" y="416.5" font-size="14" fill="#142029" text-anchor="middle">Grasshopper</text>
+<rect x="567.1" y="392.5" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="626.1" y="414.5" font-size="14" fill="#142029" text-anchor="middle">Beetle</text>
+<rect x="740" y="384.6" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="799" y="406.6" font-size="14" fill="#142029" text-anchor="middle">Squirrel</text>
+<rect x="357.9" y="513.3" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="416.9" y="535.3" font-size="14" fill="#142029" text-anchor="middle">Grass</text>
+<rect x="515.6" y="510" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="574.6" y="532" font-size="14" fill="#142029" text-anchor="middle">Wildflowers</text>
+<rect x="683.9" y="510" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="742.9" y="532" font-size="14" fill="#142029" text-anchor="middle">Trees</text>
+<rect x="812.6" y="510" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="871.6" y="532" font-size="14" fill="#142029" text-anchor="middle">Carrot</text>
+<rect x="330.8" y="689.5" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="389.8" y="711.5" font-size="14" fill="#142029" text-anchor="middle">Fungi</text>
+<rect x="579" y="674.3" width="118" height="34" rx="7" fill="#d3edf2" stroke="#0b7285" stroke-width="1.4"/>
+<text x="638" y="696.3" font-size="14" fill="#142029" text-anchor="middle">Bacteria</text>
+<text x="16" y="766" font-size="12.5" fill="#54646f">Arrow X → Y: more X helps the population of Y (prey feeds predator; dead matter feeds fungi and bacteria; decomposers feed plants).</text>
+<text x="16" y="784" font-size="12.5" fill="#54646f">The Wildflowers–Fungi link is printed without an arrowhead in the book, so it is drawn here as a plain line.</text>
+</svg>

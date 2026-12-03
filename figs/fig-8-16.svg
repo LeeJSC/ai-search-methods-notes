@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" role="img" aria-label="Successive k-ply searches, one per move">
+<title>Successive k-ply searches, one per move</title>
+<defs><marker id="f8-16-ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#142029"/></marker></defs>
+<rect x="0" y="0" width="900" height="580" fill="#ffffff"/>
+<path d="M300,40 Q262,330 40,470" stroke="#9aa7b0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M300,40 Q350,300 610,410" stroke="#9aa7b0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M300,40 Q275.7,205.6 165,270 L435,270 Q324.3,205.6 300,40" stroke="#0b7285" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="165" y1="270" x2="435" y2="270" stroke="#0b7285" stroke-width="2" stroke-linecap="round"/>
+<path d="M318,170 Q292.3,335.6 175,400 L461,400 Q343.7,335.6 318,170" stroke="#b45309" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="175" y1="400" x2="461" y2="400" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+<path d="M320,300 Q292.8,465.6 169,530 L471,530 Q347.2,465.6 320,300" stroke="#17703d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="169" y1="530" x2="471" y2="530" stroke="#17703d" stroke-width="2" stroke-linecap="round"/>
+<line x1="300.7" y1="48" x2="305.1" y2="95" stroke="#142029" stroke-width="1.8" stroke-linecap="round" marker-end="url(#f8-16-ah0)"/>
+<line x1="307.6" y1="113.9" x2="316.3" y2="161" stroke="#142029" stroke-width="1.8" stroke-linecap="round" marker-end="url(#f8-16-ah0)"/>
+<line x1="319" y1="178" x2="324.8" y2="225.1" stroke="#142029" stroke-width="1.8" stroke-linecap="round" marker-end="url(#f8-16-ah0)"/>
+<line x1="325.2" y1="244" x2="320.8" y2="291" stroke="#142029" stroke-width="1.8" stroke-linecap="round" marker-end="url(#f8-16-ah0)"/>
+<rect x="291" y="33" width="18" height="14" rx="1.5" fill="#e8eef2" stroke="#142029" stroke-width="1.6"/>
+<circle cx="306" cy="105" r="8" fill="#e8eef2" stroke="#142029" stroke-width="1.6"/>
+<rect x="309" y="163" width="18" height="14" rx="1.5" fill="#e8eef2" stroke="#142029" stroke-width="1.6"/>
+<circle cx="326" cy="235" r="8" fill="#e8eef2" stroke="#142029" stroke-width="1.6"/>
+<rect x="311" y="293" width="18" height="14" rx="1.5" fill="#e8eef2" stroke="#142029" stroke-width="1.6"/>
+<line x1="314" y1="40" x2="552" y2="40" stroke="#0b7285" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="552" y="23" width="300" height="32" rx="14" fill="#ffffff" stroke="#0b7285" stroke-width="1.6"/>
+<text x="702" y="44" font-size="13" text-anchor="middle" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">First call to the k-ply search</text>
+<line x1="332" y1="170" x2="552" y2="170" stroke="#b45309" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="552" y="153" width="300" height="32" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+<text x="702" y="174" font-size="13" text-anchor="middle" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">Second call, two plies further down</text>
+<line x1="334" y1="300" x2="552" y2="300" stroke="#17703d" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="552" y="283" width="300" height="32" rx="14" fill="#ffffff" stroke="#17703d" stroke-width="1.6"/>
+<text x="702" y="304" font-size="13" text-anchor="middle" fill="#142029" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">Third call, two more plies down</text>
+<text x="702" y="445" font-size="12" text-anchor="middle" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">Each cone = one search, k plies deep</text>
+<text x="702" y="463" font-size="12" text-anchor="middle" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">from the position on the board.</text>
+<line x1="470" y1="490" x2="500" y2="490" stroke="#142029" stroke-width="1.8" stroke-linecap="round" marker-end="url(#f8-16-ah0)"/>
+<text x="508" y="494" font-size="12" text-anchor="start" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">moves actually played: MAX moves, MIN replies</text>
+<line x1="470" y1="512" x2="500" y2="512" stroke="#9aa7b0" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="508" y="516" font-size="12" text-anchor="start" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">the full game tree (never searched as a whole)</text>
+<rect x="476" y="529" width="18" height="14" rx="1.5" fill="#e8eef2" stroke="#142029" stroke-width="1.6"/>
+<text x="508" y="540" font-size="12" text-anchor="start" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">MAX to move</text>
+<circle cx="640" cy="536" r="8" fill="#e8eef2" stroke="#142029" stroke-width="1.6"/>
+<text x="654" y="540" font-size="12" text-anchor="start" fill="#54646f" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">MIN to move</text>
+</svg>

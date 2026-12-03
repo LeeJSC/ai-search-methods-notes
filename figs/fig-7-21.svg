@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="m7_21-t m7_21-d">
+<title id="m7_21-t">One partial plan, six linear plans</title>
+<desc id="m7_21-d">Comb-hair first; then left sock before left shoe and right sock before right shoe; both shoes before A-infinity. Six consistent linearizations are listed.</desc>
+<defs><marker id="m7_21-ln" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#5b6b75"/></marker><marker id="m7_21-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#142029"/></marker><marker id="m7_21-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#0b7285"/></marker><marker id="m7_21-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b42318"/></marker><marker id="m7_21-grn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#17703d"/></marker><marker id="m7_21-redbig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b42318" fill-opacity="0.75"/></marker></defs>
+<rect width="900" height="500" fill="#ffffff"/>
+<text x="300.0" y="30.0" font-size="14" text-anchor="middle" fill="#54646f">Worn clothes</text>
+<line x1="300.0" y1="36.0" x2="300.0" y2="70.0" stroke="#142029" stroke-width="1.2"/>
+<rect x="225.0" y="70.0" width="150.0" height="40.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.5" />
+<text x="300.0" y="95.5" font-size="15" text-anchor="middle" fill="#142029">Comb-hair</text>
+<circle cx="373.0" cy="68.0" r="11" fill="#0b7285" stroke="none" stroke-width="1"/>
+<text x="373.0" y="72.5" font-size="12.5" text-anchor="middle" fill="#ffffff" font-weight="700">1</text>
+<rect x="55.0" y="190.0" width="190.0" height="40.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.5" />
+<text x="150.0" y="215.5" font-size="15" text-anchor="middle" fill="#142029">Wear(left, sock)</text>
+<circle cx="243.0" cy="188.0" r="11" fill="#0b7285" stroke="none" stroke-width="1"/>
+<text x="243.0" y="192.5" font-size="12.5" text-anchor="middle" fill="#ffffff" font-weight="700">2</text>
+<rect x="55.0" y="300.0" width="190.0" height="40.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.5" />
+<text x="150.0" y="325.5" font-size="15" text-anchor="middle" fill="#142029">Wear(left, shoe)</text>
+<circle cx="243.0" cy="298.0" r="11" fill="#0b7285" stroke="none" stroke-width="1"/>
+<text x="243.0" y="302.5" font-size="12.5" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+<rect x="355.0" y="190.0" width="190.0" height="40.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.5" />
+<text x="450.0" y="215.5" font-size="15" text-anchor="middle" fill="#142029">Wear(right, sock)</text>
+<circle cx="543.0" cy="188.0" r="11" fill="#0b7285" stroke="none" stroke-width="1"/>
+<text x="543.0" y="192.5" font-size="12.5" text-anchor="middle" fill="#ffffff" font-weight="700">4</text>
+<rect x="355.0" y="300.0" width="190.0" height="40.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.5" />
+<text x="450.0" y="325.5" font-size="15" text-anchor="middle" fill="#142029">Wear(right, shoe)</text>
+<circle cx="543.0" cy="298.0" r="11" fill="#0b7285" stroke="none" stroke-width="1"/>
+<text x="543.0" y="302.5" font-size="12.5" text-anchor="middle" fill="#ffffff" font-weight="700">5</text>
+<rect x="272.0" y="400.0" width="56.0" height="34.0" rx="4" fill="#e8eef2" stroke="#142029" stroke-width="1.5" />
+<text x="300.0" y="423.0" font-size="15" text-anchor="middle" fill="#142029">A<tspan font-size="0.72em" dy="0.32em">∞</tspan></text>
+<line x1="300.0" y1="434.0" x2="300.0" y2="456.0" stroke="#142029" stroke-width="1.2"/>
+<text x="300.0" y="474.0" font-size="13" text-anchor="middle" fill="#54646f" font-style="italic">nil</text>
+<path d="M225,92 C175,100 150,140 150,188" fill="none" stroke="#5b6b75" stroke-width="1.6" marker-end="url(#m7_21-ln)"/>
+<path d="M375,92 C425,100 450,140 450,188" fill="none" stroke="#5b6b75" stroke-width="1.6" marker-end="url(#m7_21-ln)"/>
+<line x1="150.0" y1="230.0" x2="150.0" y2="298.0" stroke="#5b6b75" stroke-width="1.6" marker-end="url(#m7_21-ln)"/>
+<line x1="450.0" y1="230.0" x2="450.0" y2="298.0" stroke="#5b6b75" stroke-width="1.6" marker-end="url(#m7_21-ln)"/>
+<path d="M150,340 C150,390 200,416 270,417" fill="none" stroke="#5b6b75" stroke-width="1.6" marker-end="url(#m7_21-ln)"/>
+<path d="M450,340 C450,390 400,416 330,417" fill="none" stroke="#5b6b75" stroke-width="1.6" marker-end="url(#m7_21-ln)"/>
+<text x="640.0" y="110.0" font-size="16" text-anchor="start" fill="#142029" font-weight="700">Consistent linearizations</text>
+<text x="640.0" y="145.0" font-size="16" text-anchor="start" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1-2-3-4-5</text>
+<text x="640.0" y="175.0" font-size="16" text-anchor="start" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1-2-4-3-5</text>
+<text x="640.0" y="205.0" font-size="16" text-anchor="start" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1-2-4-5-3</text>
+<text x="640.0" y="235.0" font-size="16" text-anchor="start" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1-4-2-3-5</text>
+<text x="640.0" y="265.0" font-size="16" text-anchor="start" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1-4-5-2-3</text>
+<text x="640.0" y="295.0" font-size="16" text-anchor="start" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1-4-2-5-3</text>
+<text x="640.0" y="345.0" font-size="12.5" text-anchor="start" fill="#54646f">6 orders = C(4, 2): interleave two</text>
+<text x="640.0" y="363.0" font-size="12.5" text-anchor="start" fill="#54646f">chains of length 2 after step 1</text>
+</svg>

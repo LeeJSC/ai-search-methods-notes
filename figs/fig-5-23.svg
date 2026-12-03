@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="880" viewBox="0 0 1080 880" role="img" aria-label="RBFS backs up values: on the path 50-55-56-56-57-58 every child of 58 exceeds the bound 59, so the smallest child values 61, 60, 60, 60, 60 are copied upward; 55 becomes 60 and the search moves to 59." font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">
+<title>RBFS backs up values: on the path 50-55-56-56-57-58 every child of 58 exceeds the bound 59, so the smallest child values 61, 60, 60, 60, 60 are copied upward; 55 becomes 60 and the search moves to 59.</title>
+<defs><marker id="f5-23-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f5-23-t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f5-23-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fb5c2"/></marker><marker id="f5-23-o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f5-23-k" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker></defs>
+<rect x="0" y="0" width="1080" height="880" fill="#ffffff"/>
+<line x1="106" y1="158.4" x2="201.7" y2="77.5" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="220" y1="151" x2="220" y2="86" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="334" y1="158.4" x2="238.3" y2="77.5" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="105.4" y1="277.8" x2="202.4" y2="188.3" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="220" y1="271" x2="220" y2="196" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="334.6" y1="277.8" x2="237.6" y2="188.3" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="244.8" y1="397.2" x2="333" y2="309" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="350" y1="391" x2="350" y2="316" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="455.2" y1="397.2" x2="367" y2="309" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="244.8" y1="517.2" x2="333" y2="429" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="350" y1="511" x2="350" y2="436" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="455.2" y1="517.2" x2="367" y2="429" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="124.8" y1="637.2" x2="213" y2="549" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="230" y1="631" x2="230" y2="556" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="335.2" y1="637.2" x2="247" y2="549" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="244.8" y1="757.2" x2="333" y2="669" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="350" y1="751" x2="350" y2="676" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="455.2" y1="757.2" x2="367" y2="669" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="366" y1="754" x2="398.6" y2="669.7" stroke="#7fb5c2" stroke-width="6" marker-end="url(#f5-23-s)" stroke-linecap="round"/>
+<line x1="246" y1="634" x2="278.6" y2="549.7" stroke="#7fb5c2" stroke-width="6" marker-end="url(#f5-23-s)" stroke-linecap="round"/>
+<line x1="282" y1="519" x2="396.9" y2="428.5" stroke="#7fb5c2" stroke-width="6" marker-end="url(#f5-23-s)" stroke-linecap="round"/>
+<line x1="402" y1="399" x2="400.1" y2="310" stroke="#7fb5c2" stroke-width="6" marker-end="url(#f5-23-s)" stroke-linecap="round"/>
+<line x1="402" y1="279" x2="273.3" y2="188.3" stroke="#7fb5c2" stroke-width="6" marker-end="url(#f5-23-s)" stroke-linecap="round"/>
+<circle cx="220" cy="62" r="21" fill="#ffffff" stroke="#142029" stroke-width="3"/>
+<text x="220" y="67.2" font-size="15" fill="#142029" text-anchor="middle">50</text>
+<circle cx="90" cy="172" r="21" fill="#fdf0c8" stroke="#b45309" stroke-width="1.8"/>
+<text x="90" y="177.2" font-size="15" fill="#142029" text-anchor="middle">59</text>
+<circle cx="220" cy="172" r="21" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="220" cy="172" r="17" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="220" y="177.2" font-size="15" fill="#142029" text-anchor="middle">55</text>
+<circle cx="350" cy="172" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="350" y="177.2" font-size="15" fill="#142029" text-anchor="middle">62</text>
+<circle cx="90" cy="292" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="90" y="297.2" font-size="15" fill="#142029" text-anchor="middle">61</text>
+<circle cx="220" cy="292" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="220" y="297.2" font-size="15" fill="#142029" text-anchor="middle">61</text>
+<circle cx="350" cy="292" r="21" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="350" cy="292" r="17" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="350" y="297.2" font-size="15" fill="#142029" text-anchor="middle">56</text>
+<circle cx="230" cy="412" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="230" y="417.2" font-size="15" fill="#142029" text-anchor="middle">60</text>
+<circle cx="350" cy="412" r="21" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="350" cy="412" r="17" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="350" y="417.2" font-size="15" fill="#142029" text-anchor="middle">56</text>
+<circle cx="470" cy="412" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="470" y="417.2" font-size="15" fill="#142029" text-anchor="middle">62</text>
+<circle cx="230" cy="532" r="21" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="230" cy="532" r="17" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="230" y="537.2" font-size="15" fill="#142029" text-anchor="middle">57</text>
+<circle cx="350" cy="532" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="350" y="537.2" font-size="15" fill="#142029" text-anchor="middle">67</text>
+<circle cx="470" cy="532" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="470" y="537.2" font-size="15" fill="#142029" text-anchor="middle">60</text>
+<circle cx="110" cy="652" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="110" y="657.2" font-size="15" fill="#142029" text-anchor="middle">64</text>
+<circle cx="230" cy="652" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="230" y="657.2" font-size="15" fill="#142029" text-anchor="middle">60</text>
+<circle cx="350" cy="652" r="21" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="350" cy="652" r="17" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="350" y="657.2" font-size="15" fill="#142029" text-anchor="middle">58</text>
+<circle cx="230" cy="772" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="230" y="777.2" font-size="15" fill="#142029" text-anchor="middle">63</text>
+<circle cx="350" cy="772" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="350" y="777.2" font-size="15" fill="#142029" text-anchor="middle">61</text>
+<circle cx="470" cy="772" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="470" y="777.2" font-size="15" fill="#142029" text-anchor="middle">62</text>
+<rect x="381" y="639" width="38" height="26" rx="6" fill="#fdf0c8" stroke="#b45309" stroke-width="1.3"/>
+<text x="400" y="657.5" font-size="15" fill="#b45309" text-anchor="middle" font-weight="700">61</text>
+<rect x="261" y="519" width="38" height="26" rx="6" fill="#fdf0c8" stroke="#b45309" stroke-width="1.3"/>
+<text x="280" y="537.5" font-size="15" fill="#b45309" text-anchor="middle" font-weight="700">60</text>
+<rect x="381" y="399" width="38" height="26" rx="6" fill="#fdf0c8" stroke="#b45309" stroke-width="1.3"/>
+<text x="400" y="417.5" font-size="15" fill="#b45309" text-anchor="middle" font-weight="700">60</text>
+<rect x="381" y="279" width="38" height="26" rx="6" fill="#fdf0c8" stroke="#b45309" stroke-width="1.3"/>
+<text x="400" y="297.5" font-size="15" fill="#b45309" text-anchor="middle" font-weight="700">60</text>
+<rect x="251" y="159" width="38" height="26" rx="6" fill="#fdf0c8" stroke="#b45309" stroke-width="1.3"/>
+<text x="270" y="177.5" font-size="15" fill="#b45309" text-anchor="middle" font-weight="700">60</text>
+<circle cx="350" cy="772" r="25" fill="none" stroke="#0b7285" stroke-width="1.6" stroke-dasharray="3 2"/>
+<circle cx="230" cy="652" r="25" fill="none" stroke="#0b7285" stroke-width="1.6" stroke-dasharray="3 2"/>
+<line x1="570" y1="690" x2="420" y2="656" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="420" cy="656" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="560" y="690" width="307.4" height="52.5" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="713.7" y="712.3" font-size="14" fill="#142029" text-anchor="middle">Each node on the path gets the smallest</text>
+<text x="713.7" y="730.8" font-size="14" fill="#142029" text-anchor="middle">value among its children, passed upward</text>
+<text x="290" y="840" font-size="13.5" fill="#54646f" text-anchor="middle">Before: every child of 58 is above the bound 59 (the best alternative, at the root).</text>
+<path d="M560,170 L615,170 L615,150 L655,190 L615,230 L615,210 L560,210 Z" stroke="#5b6b75" stroke-width="1.6" fill="#ffffff"/>
+<line x1="714.8" y1="167.2" x2="803" y2="79" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="820" y1="161" x2="820" y2="86" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="925.2" y1="167.2" x2="837" y2="79" stroke="#5b6b75" stroke-width="1.5" marker-end="url(#f5-23-a)"/>
+<line x1="679" y1="203" x2="640" y2="282" stroke="#5b6b75" stroke-width="1.4"/>
+<line x1="700" y1="203" x2="700" y2="282" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="721" y1="203" x2="760" y2="282" stroke="#5b6b75" stroke-width="1.4"/>
+<circle cx="820" cy="62" r="21" fill="#ffffff" stroke="#142029" stroke-width="3"/>
+<text x="820" y="67.2" font-size="15" fill="#142029" text-anchor="middle">50</text>
+<circle cx="700" cy="182" r="21" fill="#fdf0c8" stroke="#b45309" stroke-width="1.8"/>
+<text x="700" y="187.2" font-size="15" fill="#142029" text-anchor="middle">59</text>
+<circle cx="820" cy="182" r="21" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="820" cy="182" r="17" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="820" y="187.2" font-size="15" fill="#142029" text-anchor="middle">60</text>
+<circle cx="940" cy="182" r="21" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="940" y="187.2" font-size="15" fill="#142029" text-anchor="middle">62</text>
+<line x1="870" y1="250" x2="834" y2="198" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="834" cy="198" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="860" y="250" width="144.1" height="52.5" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="932.1" y="272.3" font-size="14" fill="#142029" text-anchor="middle">backed-up f-value</text>
+<text x="932.1" y="290.8" font-size="14" fill="#142029" text-anchor="middle">(was 55)</text>
+<path d="M684.6,294.9 L641.9,395.6 L633.1,391.8 L636,430 L665.5,405.6 L656.6,401.8 L699.4,301.1 Z" stroke="none" stroke-width="1" fill="#a9cfd8"/>
+<rect x="700" y="360" width="225.8" height="52.5" rx="7" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="812.9" y="382.3" font-size="14" fill="#142029" text-anchor="middle">New search: expand 59 next,</text>
+<text x="812.9" y="400.8" font-size="14" fill="#142029" text-anchor="middle">with 60 as the bound to beat</text>
+<text x="820" y="470" font-size="13.5" fill="#54646f" text-anchor="middle">After: the abandoned subtree is</text>
+<text x="820" y="490" font-size="13.5" fill="#54646f" text-anchor="middle">remembered by one number, 60.</text>
+<circle cx="769" cy="560" r="8" fill="#ffffff" stroke="#142029" stroke-width="3"/>
+<text x="786" y="564.5" font-size="13" fill="#54646f" text-anchor="start">root</text>
+<circle cx="769" cy="582" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="769" cy="582" r="4" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="786" y="586.5" font-size="13" fill="#54646f" text-anchor="start">expanded, on the current path</text>
+<circle cx="769" cy="604" r="8" fill="#fdf0c8" stroke="#b45309" stroke-width="1.8"/>
+<text x="786" y="608.5" font-size="13" fill="#54646f" text-anchor="start">best alternative (59)</text>
+<circle cx="769" cy="626" r="8" fill="#ffffff" stroke="#5b6b75" stroke-width="1.6"/>
+<text x="786" y="630.5" font-size="13" fill="#54646f" text-anchor="start">generated, not expanded</text>
+<rect x="751" y="652" width="18" height="14" rx="3" fill="#fdf0c8" stroke="#b45309" stroke-width="1.2"/>
+<text x="786" y="664" font-size="13" fill="#54646f" text-anchor="start">backed-up value</text>
+</svg>

@@ -1,0 +1,173 @@
+[
+ {
+  "fig": "3.15",
+  "file": "fig-3-15.svg",
+  "page": 106,
+  "cap": "Rubik’s cube: h(n) along a human solution keeps dipping and rising; dips mark top row, middle row, bottom cross, solved",
+  "kind": "plot",
+  "pages": [
+   106
+  ]
+ },
+ {
+  "fig": "7.1",
+  "file": "fig-7-1.svg",
+  "page": 257,
+  "cap": "An agent perceives the domain and acts on it to meet its objectives; other events can also change a dynamic domain",
+  "kind": "illustration",
+  "pages": [
+   257
+  ]
+ },
+ {
+  "fig": "7.2",
+  "file": "fig-7-2.svg",
+  "page": 260,
+  "cap": "Blocks world: a fully specified 17-block given state and a partial goal, on(G, A) ∧ on(B, J)",
+  "kind": "board",
+  "pages": [
+   260
+  ]
+ },
+ {
+  "fig": "7.3",
+  "file": "fig-7-3.svg",
+  "page": 264,
+  "cap": "Three-block problem (Sussman): start C on A with B on the table; goal on(A, B) ∧ on(B, C)",
+  "kind": "board",
+  "pages": [
+   264
+  ]
+ },
+ {
+  "fig": "7.4",
+  "file": "fig-7-4.svg",
+  "page": 265,
+  "cap": "Forward search from the 17-block state: six first moves, seven successors after Unstack(F, G), and it keeps fanning out",
+  "kind": "diagram",
+  "pages": [
+   265
+  ]
+ },
+ {
+  "fig": "7.5",
+  "file": "fig-7-5.svg",
+  "page": 267,
+  "cap": "Regressing on(G, A) ∧ on(B, J): relevant actions raise awkward questions because no concrete state is known",
+  "kind": "diagram",
+  "pages": [
+   267
+  ]
+ },
+ {
+  "fig": "7.6",
+  "file": "fig-7-6.svg",
+  "page": 269,
+  "cap": "Regression reaches a goal true in the start state, yet pickup(B), pickup(A), stack(B, C), stack(A, B) cannot run",
+  "kind": "diagram",
+  "pages": [
+   269
+  ]
+ },
+ {
+  "fig": "7.7",
+  "file": "fig-7-7.svg",
+  "page": 270,
+  "cap": "Algorithm card (own words): ValidPlan steps through a plan, checking applicability, then tests the goal",
+  "kind": "pseudocode",
+  "pages": [
+   270
+  ]
+ },
+ {
+  "fig": "7.8",
+  "file": "fig-7-8.svg",
+  "page": 271,
+  "cap": "Algorithm card (own words): BSSP regresses goals depth first, prunes inconsistent sets, validates before returning",
+  "kind": "pseudocode",
+  "pages": [
+   271
+  ]
+ },
+ {
+  "fig": "7.9",
+  "file": "fig-7-9.svg",
+  "page": 272,
+  "cap": "Algorithm card (own words): Goal Stack Planning with a stack of goals and actions, progressing the state forward",
+  "kind": "pseudocode",
+  "pages": [
+   272
+  ]
+ },
+ {
+  "fig": "7.10",
+  "file": "fig-7-10.svg",
+  "page": 276,
+  "cap": "Sussman’s anomaly: achieving on(B, C) first or on(A, B) first, the second subgoal undoes the first",
+  "kind": "diagram",
+  "pages": [
+   276
+  ]
+ },
+ {
+  "fig": "7.11",
+  "file": "fig-7-11.svg",
+  "page": 278,
+  "cap": "Algorithm card (own words): RecursiveGSP, AND over subgoals, OR over actions, backward then forward",
+  "kind": "pseudocode",
+  "pages": [
+   278
+  ]
+ },
+ {
+  "fig": "7.12",
+  "file": "fig-7-12.svg",
+  "page": 278,
+  "cap": "Algorithm card (own words): PlanProgress applies each action of a plan to the state in turn",
+  "kind": "pseudocode",
+  "pages": [
+   278
+  ]
+ },
+ {
+  "fig": "7.13",
+  "file": "fig-7-13.svg",
+  "page": 279,
+  "cap": "Sussman’s anomaly solved in 6 steps by interleaving: start on(A, B), switch to on(B, C), then finish on(A, B)",
+  "kind": "diagram",
+  "pages": [
+   279
+  ]
+ },
+ {
+  "fig": "7.14",
+  "file": "fig-7-14.svg",
+  "page": 279,
+  "cap": "Empty partial plan: A₀ has the start facts as effects, A∞ has the goal facts as preconditions",
+  "kind": "diagram",
+  "pages": [
+   279,
+   280
+  ]
+ },
+ {
+  "fig": "7.15",
+  "file": "fig-7-15.svg",
+  "page": 280,
+  "cap": "Causal link pickupA → holdingA → stackAB (dotted) and the ordering link pickupA ≺ stackAB (curved arrow)",
+  "kind": "diagram",
+  "pages": [
+   280
+  ]
+ },
+ {
+  "fig": "7.16",
+  "file": "fig-7-16.svg",
+  "page": 282,
+  "cap": "stack(B, ?Y) deletes clear(?Y): a threat to the clear(A) link unstack(?X, A) → pickup(A). Shows ¬on(?X, A) where the book misprints ¬onBC",
+  "kind": "diagram",
+  "pages": [
+   282
+  ]
+ }
+]

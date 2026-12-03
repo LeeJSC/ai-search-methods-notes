@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="366" viewBox="0 0 720 366" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Fourteen cities: a near-polygon of twelve plus two outliers">
+<title>Fourteen cities: a near-polygon of twelve plus two outliers</title>
+<rect width="720" height="366" fill="#ffffff"/>
+<circle cx="316.9" cy="38" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="399.5" cy="45.7" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="254.6" cy="66.7" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="449.2" cy="76.5" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="209.1" cy="123.4" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="483.5" cy="136" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="37.6" cy="157.7" r="9" fill="#fbead6" stroke="#b45309" stroke-width="2"/>
+<circle cx="674.6" cy="168.9" r="9" fill="#fbead6" stroke="#b45309" stroke-width="2"/>
+<circle cx="482.1" cy="208.1" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="200" cy="209.5" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="451.3" cy="266.2" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="251.1" cy="287.9" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="384.8" cy="306.8" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<circle cx="313.4" cy="310.3" r="9" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<text x="37.6" y="187.7" font-size="13" fill="#b45309" text-anchor="middle">outlier</text>
+<text x="674.6" y="198.9" font-size="13" fill="#b45309" text-anchor="middle">outlier</text>
+<text x="340" y="174.5" font-size="13" fill="#54646f" text-anchor="middle">12 cities on a</text>
+<text x="340" y="191.5" font-size="13" fill="#54646f" text-anchor="middle">near-convex ring</text>
+<text x="20" y="352" font-size="12.5" fill="#54646f">Distances are straight-line (Euclidean) distances in the plane.</text>
+</svg>

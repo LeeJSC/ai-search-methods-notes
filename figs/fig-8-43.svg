@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">TD-Gammon two-ply search (Fig 8.43)</title>
+<desc id="d">Root with eight first-ply states, four of them pruned (dotted). For one kept state, 21 dice rolls (1, 2, ... 21) each lead to a set of replies, of which the best state is picked; the best states' values are averaged by probability and backed up.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker>
+<marker id="ahT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker>
+<marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="ahI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="660" fill="#ffffff"/>
+<text x="30" y="30" font-size="15" fill="#142029" font-weight="600">TD-Gammon 2.0: selective two-ply search with a probability-weighted average</text>
+<line x1="440" y1="86" x2="140.5" y2="202.1" stroke="#142029" stroke-width="1.5"/>
+<line x1="440" y1="86" x2="239.2" y2="199.2" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="2 4"/>
+<line x1="440" y1="86" x2="335.3" y2="194.2" stroke="#142029" stroke-width="1.5"/>
+<line x1="440" y1="86" x2="423.5" y2="188.3" stroke="#142029" stroke-width="1.5"/>
+<line x1="440" y1="86" x2="508.1" y2="191.5" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="2 4"/>
+<line x1="440" y1="86" x2="601.9" y2="197.5" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="2 4"/>
+<line x1="440" y1="86" x2="699.9" y2="201.1" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="2 4"/>
+<line x1="440" y1="86" x2="799.1" y2="203.2" stroke="#142029" stroke-width="1.5"/>
+<rect x="408" y="52" width="64" height="34" fill="#e8eef2" stroke="#142029" stroke-width="1.5"/>
+<text x="484" y="75" font-size="13" fill="#54646f">position to move from</text>
+<circle cx="120" cy="210" r="22" fill="#d3edf2" stroke="#142029" stroke-width="1.5"/>
+<circle cx="220" cy="210" r="22" fill="#fff" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="320" cy="210" r="22" fill="#d3edf2" stroke="#142029" stroke-width="1.5"/>
+<circle cx="420" cy="210" r="22" fill="#d3edf2" stroke="#142029" stroke-width="1.5"/>
+<circle cx="520" cy="210" r="22" fill="#fff" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="620" cy="210" r="22" fill="#fff" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="720" cy="210" r="22" fill="#fff" stroke="#5b6b75" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="820" cy="210" r="22" fill="#d3edf2" stroke="#142029" stroke-width="1.5"/>
+<line x1="738" y1="226" x2="820" y2="300" stroke="#5b6b75" stroke-width="1.2"/>
+<rect x="829.3" y="297" width="101.4" height="23" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2" rx="4"/><text x="880" y="314" font-size="13" fill="#142029" text-anchor="middle" font-weight="500">pruned state</text>
+<path d="M320,232 Q255,330.0 251.3,367" stroke="#142029" stroke-width="1.6" fill="none" marker-end="url(#ahI)"/>
+<text x="241" y="310" font-size="15" fill="#142029" text-anchor="middle" font-weight="600">1</text>
+<path d="M320,232 Q360,330.0 345,367.5" stroke="#142029" stroke-width="1.6" fill="none" marker-end="url(#ahI)"/>
+<text x="374" y="310" font-size="15" fill="#142029" text-anchor="middle" font-weight="600">2</text>
+<path d="M320,232 Q470,330.0 543.7,373.7" stroke="#142029" stroke-width="1.6" fill="none" marker-end="url(#ahI)"/>
+<text x="484" y="310" font-size="15" fill="#142029" text-anchor="middle" font-weight="600">21</text>
+<circle cx="250" cy="390" r="22" fill="#d3edf2" stroke="#142029" stroke-width="1.5"/>
+<circle cx="340" cy="390" r="22" fill="#d3edf2" stroke="#142029" stroke-width="1.5"/>
+<circle cx="560" cy="390" r="22" fill="#d3edf2" stroke="#142029" stroke-width="1.5"/>
+<text x="450" y="396" font-size="18" fill="#142029" text-anchor="middle">• • •</text>
+<path d="M40,300 L170,300 L170,330 L150,330 L150,350 L172,350 L105,380 L38,350 L60,350 L60,330 L40,330 Z" stroke="#142029" stroke-width="1.3" fill="#fff"/>
+<text x="105" y="322" font-size="14" fill="#142029" text-anchor="middle" font-weight="600">21 dice rolls</text>
+<line x1="340" y1="412" x2="170" y2="544" stroke="#5b6b75" stroke-width="1.2" stroke-dasharray="2 4"/>
+<line x1="340" y1="412" x2="230" y2="544" stroke="#5b6b75" stroke-width="1.2" stroke-dasharray="2 4"/>
+<line x1="340" y1="412" x2="290" y2="544" stroke="#0b7285" stroke-width="3"/>
+<line x1="340" y1="412" x2="350" y2="544" stroke="#5b6b75" stroke-width="1.2" stroke-dasharray="2 4"/>
+<line x1="340" y1="412" x2="470" y2="544" stroke="#5b6b75" stroke-width="1.2" stroke-dasharray="2 4"/>
+<line x1="340" y1="412" x2="530" y2="544" stroke="#5b6b75" stroke-width="1.2" stroke-dasharray="2 4"/>
+<rect x="144" y="544" width="52" height="32" fill="#fff" stroke="#142029" stroke-width="1.5"/>
+<rect x="204" y="544" width="52" height="32" fill="#fff" stroke="#142029" stroke-width="1.5"/>
+<rect x="264" y="544" width="52" height="32" fill="#fbead6" stroke="#b45309" stroke-width="1.5"/>
+<rect x="324" y="544" width="52" height="32" fill="#fff" stroke="#142029" stroke-width="1.5"/>
+<rect x="444" y="544" width="52" height="32" fill="#fff" stroke="#142029" stroke-width="1.5"/>
+<rect x="504" y="544" width="52" height="32" fill="#fff" stroke="#142029" stroke-width="1.5"/>
+<text x="410" y="566" font-size="18" fill="#142029" text-anchor="middle">• • •</text>
+<text x="290" y="600" font-size="14" fill="#b45309" text-anchor="middle" font-weight="600">best state</text>
+<text x="290" y="618" font-size="13" fill="#54646f" text-anchor="middle">for this roll</text>
+<path d="M760,470 L760,420 L735,420 L800,360 L865,420 L840,420 L840,470 Z" stroke="#142029" stroke-width="1.3" fill="#e8eef2"/>
+<rect x="700" y="470" width="200" height="80" fill="#e8eef2" stroke="#142029" stroke-width="1.3"/>
+<text x="800" y="500" font-size="14" fill="#142029" text-anchor="middle" font-weight="600">probability-weighted</text>
+<text x="800" y="520" font-size="14" fill="#142029" text-anchor="middle">average of the best</text>
+<text x="800" y="540" font-size="14" fill="#142029" text-anchor="middle">states, backed up</text>
+<text x="30" y="642" font-size="13" fill="#54646f">Non-double rolls are twice as likely as doubles, so they weigh 2/36 against 1/36 in the average.</text>
+</svg>

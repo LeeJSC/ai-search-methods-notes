@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-label="Divide-and-conquer BFHS / Beam Search keeps only four layers: a RELAY layer near halfway, the previous layer (CLOSED), the layer being expanded (OPEN and CLOSED) and the next layer (OPEN)." font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif">
+<title>Divide-and-conquer BFHS / Beam Search keeps only four layers: a RELAY layer near halfway, the previous layer (CLOSED), the layer being expanded (OPEN and CLOSED) and the next layer (OPEN).</title>
+<defs><marker id="f5-30-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f5-30-t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f5-30-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fb5c2"/></marker><marker id="f5-30-o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f5-30-k" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker></defs>
+<rect x="0" y="0" width="1000" height="560" fill="#ffffff"/>
+<text x="30" y="34" font-size="16" fill="#142029" text-anchor="start" font-weight="700">Divide-and-conquer BFHS keeps just four layers (DCBS: the same four, each w wide)</text>
+<ellipse cx="530" cy="310" rx="420" ry="150" fill="none" stroke="#142029" stroke-width="1.6"/>
+<path d="M162.8,313 L828.8,362 L831.2,328 L165.2,279 Z" stroke="none" stroke-width="0" fill="#e8eef2"/>
+<rect x="425" y="159.3" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="437.6" y="170.5" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="449.1" y="181.7" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="459.7" y="192.9" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="469.3" y="204.1" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="477.8" y="215.3" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="485.4" y="226.6" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="491.9" y="237.8" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="497.4" y="249" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="502" y="260.2" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="505.5" y="271.4" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="508" y="282.6" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="509.5" y="293.8" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="510" y="305" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="509.5" y="316.2" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="508" y="327.4" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="505.5" y="338.6" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="502" y="349.8" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="497.4" y="361" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="491.9" y="372.2" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="485.4" y="383.4" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="477.8" y="394.7" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="469.3" y="405.9" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="459.7" y="417.1" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="449.1" y="428.3" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="437.6" y="439.5" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<rect x="425" y="450.7" width="10" height="10" rx="0" fill="#ffffff" stroke="#0b7285" stroke-width="1.4"/>
+<path d="M690,171.3 L693.2,175.1 L696.4,178.9 L699.4,182.7 L702.4,186.5 L705.3,190.3 L708.1,194.1 L710.8,197.8 L713.4,201.6 L715.9,205.4 L718.3,209.2 L720.7,213 L722.9,216.8 L725.1,220.6 L727.1,224.4 L729.1,228.2 L731,232 L732.8,235.8 L734.5,239.5 L736.1,243.3 L737.7,247.1 L739.1,250.9 L740.5,254.7 L741.7,258.5 L742.9,262.3 L744,266.1 L745,269.9 L745.9,273.7 L746.7,277.5 L747.4,281.2 L748.1,285 L748.6,288.8 L749.1,292.6 L749.4,296.4 L749.7,300.2 L749.9,304 L750,307.8 L750,311.6 L749.9,315.4 L749.7,319.2 L749.5,322.9 L749.1,326.7 L748.7,330.5 L748.2,334.3 L747.5,338.1 L746.8,341.9 L746,345.7 L745.1,349.5 L744.2,353.3 L743.1,357.1 L741.9,360.9 L740.7,364.6 L739.3,368.4 L737.9,372.2 L736.4,376 L734.8,379.8 L733.1,383.6 L731.3,387.4 L729.4,391.2 L727.5,395 L725.4,398.8" stroke="#5b6b75" stroke-width="7" fill="none"/>
+<path d="M690,171.3 L693.2,175.1 L696.4,178.9 L699.4,182.7 L702.4,186.5 L705.3,190.3 L708.1,194.1 L710.8,197.8 L713.4,201.6 L715.9,205.4 L718.3,209.2 L720.7,213 L722.9,216.8 L725.1,220.6 L727.1,224.4 L729.1,228.2 L731,232 L732.8,235.8 L734.5,239.5 L736.1,243.3 L737.7,247.1 L739.1,250.9 L740.5,254.7 L741.7,258.5 L742.9,262.3 L744,266.1 L745,269.9 L745.9,273.7 L746.7,277.5 L747.4,281.2 L748.1,285 L748.6,288.8 L749.1,292.6 L749.4,296.4 L749.7,300.2 L749.9,304 L750,307.8 L750,311.6 L749.9,315.4 L749.7,319.2 L749.5,322.9 L749.1,326.7 L748.7,330.5 L748.2,334.3 L747.5,338.1 L746.8,341.9 L746,345.7 L745.1,349.5 L744.2,353.3 L743.1,357.1 L741.9,360.9 L740.7,364.6 L739.3,368.4 L737.9,372.2 L736.4,376 L734.8,379.8 L733.1,383.6 L731.3,387.4 L729.4,391.2 L727.5,395 L725.4,398.8" stroke="#ffffff" stroke-width="2.6" fill="none"/>
+<path d="M712,174.8 L715.9,179.3 L719.7,183.8 L723.4,188.3 L726.9,192.8 L730.3,197.3 L733.6,201.9 L736.7,206.4 L739.7,210.9 L742.6,215.4 L745.3,219.9 L747.9,224.4 L750.4,228.9 L752.7,233.4 L754.9,237.9 L757,242.4 L758.9,246.9 L760.7,251.4 L762.4,255.9 L763.9,260.4 L765.3,264.9 L766.6,269.4 L767.7,274 L768.7,278.5 L769.6,283 L770.3,287.5 L770.9,292 L771.4,296.5 L771.7,301 L771.9,305.5 L772,310 L771.9,314.5 L771.7,319 L771.4,323.5 L770.9,328 L770.3,332.5 L769.6,337 L768.7,341.5 L767.7,346 L766.6,350.6 L765.3,355.1 L763.9,359.6 L762.4,364.1 L760.7,368.6 L758.9,373.1 L757,377.6 L754.9,382.1 L752.7,386.6 L750.4,391.1 L747.9,395.6 L745.3,400.1 L742.6,404.6 L739.7,409.1 L736.7,413.6 L733.6,418.1 L730.3,422.7 L726.9,427.2 L723.4,431.7 L719.7,436.2 L715.9,440.7 L712,445.2" stroke="#5b6b75" stroke-width="7" fill="none"/>
+<path d="M712,174.8 L715.9,179.3 L719.7,183.8 L723.4,188.3 L726.9,192.8 L730.3,197.3 L733.6,201.9 L736.7,206.4 L739.7,210.9 L742.6,215.4 L745.3,219.9 L747.9,224.4 L750.4,228.9 L752.7,233.4 L754.9,237.9 L757,242.4 L758.9,246.9 L760.7,251.4 L762.4,255.9 L763.9,260.4 L765.3,264.9 L766.6,269.4 L767.7,274 L768.7,278.5 L769.6,283 L770.3,287.5 L770.9,292 L771.4,296.5 L771.7,301 L771.9,305.5 L772,310 L771.9,314.5 L771.7,319 L771.4,323.5 L770.9,328 L770.3,332.5 L769.6,337 L768.7,341.5 L767.7,346 L766.6,350.6 L765.3,355.1 L763.9,359.6 L762.4,364.1 L760.7,368.6 L758.9,373.1 L757,377.6 L754.9,382.1 L752.7,386.6 L750.4,391.1 L747.9,395.6 L745.3,400.1 L742.6,404.6 L739.7,409.1 L736.7,413.6 L733.6,418.1 L730.3,422.7 L726.9,427.2 L723.4,431.7 L719.7,436.2 L715.9,440.7 L712,445.2" stroke="#ffffff" stroke-width="2.6" fill="none"/>
+<path d="M792.5,289 L792.8,291.6 L793.1,294.1 L793.4,296.6 L793.6,299.2 L793.8,301.7 L793.9,304.2 L794,306.8 L794,309.3 L794,311.8 L793.9,314.4 L793.8,316.9 L793.7,319.4 L793.5,322 L793.3,324.5 L793,327 L792.7,329.6 L792.3,332.1 L791.9,334.7 L791.4,337.2 L790.9,339.7 L790.4,342.3 L789.8,344.8 L789.1,347.3 L788.5,349.9 L787.7,352.4 L787,354.9 L786.1,357.5 L785.3,360 L784.4,362.5 L783.4,365.1 L782.4,367.6 L781.4,370.1 L780.3,372.7 L779.2,375.2 L778,377.7 L776.8,380.3 L775.5,382.8 L774.2,385.3 L772.8,387.9 L771.4,390.4 L770,393 L768.5,395.5 L767,398 L765.4,400.6 L763.8,403.1 L762.1,405.6 L760.4,408.2 L758.6,410.7 L756.8,413.2 L755,415.8 L753.1,418.3 L751.1,420.8 L749.1,423.4 L747.1,425.9 L745,428.4 L742.9,431 L740.8,433.5 L738.6,436 L736.3,438.6 L734,441.1" stroke="#5b6b75" stroke-width="7" fill="none"/>
+<path d="M792.5,289 L792.8,291.6 L793.1,294.1 L793.4,296.6 L793.6,299.2 L793.8,301.7 L793.9,304.2 L794,306.8 L794,309.3 L794,311.8 L793.9,314.4 L793.8,316.9 L793.7,319.4 L793.5,322 L793.3,324.5 L793,327 L792.7,329.6 L792.3,332.1 L791.9,334.7 L791.4,337.2 L790.9,339.7 L790.4,342.3 L789.8,344.8 L789.1,347.3 L788.5,349.9 L787.7,352.4 L787,354.9 L786.1,357.5 L785.3,360 L784.4,362.5 L783.4,365.1 L782.4,367.6 L781.4,370.1 L780.3,372.7 L779.2,375.2 L778,377.7 L776.8,380.3 L775.5,382.8 L774.2,385.3 L772.8,387.9 L771.4,390.4 L770,393 L768.5,395.5 L767,398 L765.4,400.6 L763.8,403.1 L762.1,405.6 L760.4,408.2 L758.6,410.7 L756.8,413.2 L755,415.8 L753.1,418.3 L751.1,420.8 L749.1,423.4 L747.1,425.9 L745,428.4 L742.9,431 L740.8,433.5 L738.6,436 L736.3,438.6 L734,441.1" stroke="#ffffff" stroke-width="2.6" fill="none"/>
+<circle cx="150" cy="300" r="9" fill="#ffffff" stroke="#142029" stroke-width="2"/>
+<text x="150" y="282" font-size="15" fill="#142029" text-anchor="middle" font-weight="600">Start</text>
+<circle cx="860" cy="300" r="10" fill="#142029" stroke="#142029" stroke-width="1.6"/>
+<text x="878" y="306" font-size="15" fill="#142029" text-anchor="start" font-weight="600">Goal</text>
+<line x1="406.4" y1="98" x2="442.6" y2="175.5" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="442.6" cy="175.5" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="250" y="64" width="166.4" height="34" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="333.2" y="86.3" font-size="14" fill="#142029" text-anchor="middle">RELAY (near halfway)</text>
+<line x1="648.7" y1="98" x2="696.4" y2="178.9" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="696.4" cy="178.9" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="470" y="64" width="188.7" height="34" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="564.3" y="86.3" font-size="14" fill="#142029" text-anchor="middle">CLOSED (previous layer)</text>
+<line x1="723.4" y1="116.5" x2="723.4" y2="188.3" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="723.4" cy="188.3" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="690" y="64" width="181.2" height="52.5" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="780.6" y="86.3" font-size="14" fill="#142029" text-anchor="middle">OPEN and CLOSED</text>
+<text x="780.6" y="104.8" font-size="14" fill="#142029" text-anchor="middle">(layer being expanded)</text>
+<line x1="830" y1="212.5" x2="792.8" y2="291.6" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="792.8" cy="291.6" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="820" y="160" width="107" height="52.5" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="873.5" y="182.3" font-size="14" fill="#142029" text-anchor="middle">OPEN</text>
+<text x="873.5" y="200.8" font-size="14" fill="#142029" text-anchor="middle">(next layer)</text>
+<line x1="203.8" y1="480" x2="330" y2="318" stroke="#5b6b75" stroke-width="1.3"/>
+<circle cx="330" cy="318" r="3.2" fill="#5b6b75" stroke="none" stroke-width="0"/>
+<rect x="40" y="480" width="173.8" height="52.5" rx="7" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2"/>
+<text x="126.9" y="502.3" font-size="14" fill="#142029" text-anchor="middle">Beam Search: the band</text>
+<text x="126.9" y="520.8" font-size="14" fill="#142029" text-anchor="middle">is w nodes wide</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="436" viewBox="0 0 820 436" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f78-t f78-d">
+<title id="f78-t">BSSP: backward state space search (own-words pseudocode)</title>
+<desc id="f78-d">Algorithm card: BSSP regresses the goal over relevant actions, prunes inconsistent goal sets, and validates a plan forward before returning it.</desc>
+<defs></defs>
+<rect width="820" height="436" fill="#ffffff"/>
+<rect x="1.0" y="1.0" width="818.0" height="434.0" rx="10" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<path d="M1,11 Q1,1 11,1 H809 Q819,1 819,11 V52 H1 z" fill="#d3edf2"/>
+<line x1="1.0" y1="52.0" x2="819.0" y2="52.0" stroke="#5b6b75" stroke-width="1"/>
+<text x="22.0" y="33.0" font-size="18" text-anchor="start" fill="#142029" font-weight="600">BSSP: backward state space search</text>
+<text x="798.0" y="33.0" font-size="13" text-anchor="end" fill="#0b7285">cf. Fig 7.8, p. 271</text>
+<line x1="53.2" y1="64.0" x2="53.2" y2="376.0" stroke="#e8eef2" stroke-width="2"/>
+<text x="61.2" y="84" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" font-weight="600" xml:space="preserve">BSSP(givenState, givenGoal, actions)</text>
+<text x="38.8" y="106.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">1</text>
+<text x="61.2" y="106" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  open ← ( (givenGoal, ()) )                    <tspan fill="#54646f" font-style="italic">// one node: (goal, empty plan)</tspan></text>
+<text x="38.8" y="128.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">2</text>
+<text x="61.2" y="128" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  while open is not empty</text>
+<text x="38.8" y="150.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">3</text>
+<text x="61.2" y="150" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     n ← Head(open);  open ← Tail(open)</text>
+<text x="38.8" y="172.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">4</text>
+<text x="61.2" y="172" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     goal ← Goal(n);  plan ← Plan(n)</text>
+<text x="38.8" y="194.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">5</text>
+<text x="61.2" y="194" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     if Satisfies(givenState, goal)             <tspan fill="#54646f" font-style="italic">// regressed goal true at the start?</tspan></text>
+<text x="38.8" y="216.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">6</text>
+<text x="61.2" y="216" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">        if ValidPlan(plan, givenState, givenGoal)  <tspan fill="#54646f" font-style="italic">// validate it forward</tspan></text>
+<text x="38.8" y="238.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">7</text>
+<text x="61.2" y="238" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           return plan</text>
+<text x="38.8" y="260.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">8</text>
+<text x="61.2" y="260" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">     else</text>
+<text x="38.8" y="282.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">9</text>
+<text x="61.2" y="282" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">        for each action a ∈ actions that is relevant to goal</text>
+<text x="38.8" y="304.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">10</text>
+<text x="61.2" y="304" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           g ← Regress(a, goal)</text>
+<text x="38.8" y="326.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11</text>
+<text x="61.2" y="326" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">           if Consistent(g)                     <tspan fill="#54646f" font-style="italic">// skip impossible goal sets</tspan></text>
+<text x="38.8" y="348.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">12</text>
+<text x="61.2" y="348" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">              open ← Cons( (g, Cons(a, plan)), open )  <tspan fill="#54646f" font-style="italic">// in front: depth first</tspan></text>
+<text x="38.8" y="370.0" font-size="13" text-anchor="middle" fill="#54646f" font-family="IBM Plex Mono, Consolas, Menlo, monospace">13</text>
+<text x="61.2" y="370" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14" fill="#142029" xml:space="preserve">  return FAILURE                                <tspan fill="#54646f" font-style="italic">// OPEN exhausted: no plan</tspan></text>
+<text x="22.0" y="418.0" font-size="12" text-anchor="start" fill="#54646f" font-style="italic">Course page’s own-words pseudocode (not the book’s listing). Nodes are (goal, plan) pairs; OPEN is depth first.</text>
+</svg>
