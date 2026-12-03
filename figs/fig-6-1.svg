@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6-1-t f6-1-d">
+<title id="f6-1-t">Forward search tree for an evening out</title>
+<desc id="f6-1-d">Start branches to Visit Mall and Visit Beach; each to The Matrix, Artificial Intelligence: AI, Bhuvan Shome and Seven Samurai; each movie to Pizza Hut and Saravana Bhavan. The wanted plan is Visit Beach, The Matrix, Saravana Bhavan; DFS reaches all eight Visit Mall plans first.</desc>
+<defs><marker id="f6-1-ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#5b6b75"/></marker><marker id="f6-1-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#142029"/></marker></defs>
+<rect width="1100" height="480" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" text-anchor="start" fill="#142029" font-weight="600">Planning an evening by forward search</text>
+<text x="20" y="50" font-size="12.5" text-anchor="start" fill="#54646f">Choose an outing, then a movie, then a dinner: 16 complete plans. DFS works left to right; the shaded leaf is the plan wanted.</text>
+<rect x="505" y="72" width="90" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="550" y="90.7" font-size="13" text-anchor="middle" fill="#142029">Start</text>
+<rect x="225" y="132" width="110" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="280" y="150.7" font-size="13" text-anchor="middle" fill="#142029">Visit Mall</text>
+<rect x="763" y="132" width="114" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="820" y="150.7" font-size="13" text-anchor="middle" fill="#142029">Visit Beach</text>
+<line x1="504.5" y1="96.1" x2="336.5" y2="133.5" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<line x1="595.5" y1="96.1" x2="761.5" y2="133" stroke="#142029" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f6-1-ah1)"/>
+<rect x="36" y="214" width="90" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="81" y="232.5" font-size="12.5" text-anchor="middle" fill="#142029">The Matrix</text>
+<line x1="245.6" y1="160.2" x2="116.4" y2="213.4" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<rect x="9" y="304" width="76" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="47" y="322.5" font-size="12.5" text-anchor="middle" fill="#142029">Pizza Hut</text>
+<rect x="45" y="370" width="112" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="101" y="388.5" font-size="12.5" text-anchor="middle" fill="#142029">Saravana Bhavan</text>
+<line x1="75.5" y1="242.5" x2="52.8" y2="302.6" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<line x1="95" y1="242" x2="100.3" y2="368.5" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<text x="47" y="346" font-size="10.5" text-anchor="middle" fill="#54646f">1</text>
+<text x="101" y="412" font-size="10.5" text-anchor="middle" fill="#54646f">2</text>
+<rect x="156" y="209" width="118" height="38" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="215" y="224.5" font-size="12.5" text-anchor="middle" fill="#142029">Artificial</text>
+<text x="215" y="240.5" font-size="12.5" text-anchor="middle" fill="#142029">Intelligence: AI</text>
+<line x1="268.6" y1="160.4" x2="231" y2="207.8" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<rect x="143" y="304" width="76" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="181" y="322.5" font-size="12.5" text-anchor="middle" fill="#142029">Pizza Hut</text>
+<rect x="179" y="370" width="112" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="235" y="388.5" font-size="12.5" text-anchor="middle" fill="#142029">Saravana Bhavan</text>
+<line x1="207.6" y1="247.5" x2="186.8" y2="302.6" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<line x1="229" y1="247" x2="234.3" y2="368.5" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<text x="181" y="346" font-size="10.5" text-anchor="middle" fill="#54646f">3</text>
+<text x="235" y="412" font-size="10.5" text-anchor="middle" fill="#54646f">4</text>
+<rect x="297" y="214" width="104" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="349" y="232.5" font-size="12.5" text-anchor="middle" fill="#142029">Bhuvan Shome</text>
+<line x1="292.1" y1="160.4" x2="336.3" y2="212.9" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<rect x="277" y="304" width="76" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="315" y="322.5" font-size="12.5" text-anchor="middle" fill="#142029">Pizza Hut</text>
+<rect x="313" y="370" width="112" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="369" y="388.5" font-size="12.5" text-anchor="middle" fill="#142029">Saravana Bhavan</text>
+<line x1="343.5" y1="242.5" x2="320.8" y2="302.6" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<line x1="363" y1="242" x2="368.3" y2="368.5" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<text x="315" y="346" font-size="10.5" text-anchor="middle" fill="#54646f">5</text>
+<text x="369" y="412" font-size="10.5" text-anchor="middle" fill="#54646f">6</text>
+<rect x="427.5" y="214" width="111" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="483" y="232.5" font-size="12.5" text-anchor="middle" fill="#142029">Seven Samurai</text>
+<line x1="315.1" y1="160.2" x2="447" y2="213.4" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<rect x="411" y="304" width="76" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="449" y="322.5" font-size="12.5" text-anchor="middle" fill="#142029">Pizza Hut</text>
+<rect x="447" y="370" width="112" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="503" y="388.5" font-size="12.5" text-anchor="middle" fill="#142029">Saravana Bhavan</text>
+<line x1="477.5" y1="242.5" x2="454.8" y2="302.6" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<line x1="497" y1="242" x2="502.3" y2="368.5" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<text x="449" y="346" font-size="10.5" text-anchor="middle" fill="#54646f">7</text>
+<text x="503" y="412" font-size="10.5" text-anchor="middle" fill="#54646f">8</text>
+<rect x="572" y="214" width="90" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="617" y="232.5" font-size="12.5" text-anchor="middle" fill="#142029">The Matrix</text>
+<line x1="784.9" y1="160.2" x2="653" y2="213.4" stroke="#142029" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f6-1-ah1)"/>
+<rect x="545" y="304" width="76" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="583" y="322.5" font-size="12.5" text-anchor="middle" fill="#142029">Pizza Hut</text>
+<rect x="581" y="370" width="112" height="28" rx="3" fill="#fbead6" stroke="#b45309" stroke-width="2"/>
+<text x="637" y="388.5" font-size="12.5" text-anchor="middle" fill="#142029">Saravana Bhavan</text>
+<line x1="611.5" y1="242.5" x2="588.8" y2="302.6" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<line x1="631" y1="242" x2="636.3" y2="368.5" stroke="#142029" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f6-1-ah1)"/>
+<text x="583" y="346" font-size="10.5" text-anchor="middle" fill="#54646f">9</text>
+<text x="637" y="412" font-size="10.5" text-anchor="middle" fill="#54646f">10</text>
+<rect x="692" y="209" width="118" height="38" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="751" y="224.5" font-size="12.5" text-anchor="middle" fill="#142029">Artificial</text>
+<text x="751" y="240.5" font-size="12.5" text-anchor="middle" fill="#142029">Intelligence: AI</text>
+<line x1="807.9" y1="160.4" x2="768" y2="207.9" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<rect x="679" y="304" width="76" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="717" y="322.5" font-size="12.5" text-anchor="middle" fill="#142029">Pizza Hut</text>
+<rect x="715" y="370" width="112" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="771" y="388.5" font-size="12.5" text-anchor="middle" fill="#142029">Saravana Bhavan</text>
+<line x1="743.6" y1="247.5" x2="722.8" y2="302.6" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<line x1="765" y1="247" x2="770.3" y2="368.5" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<text x="717" y="346" font-size="10.5" text-anchor="middle" fill="#54646f">11</text>
+<text x="771" y="412" font-size="10.5" text-anchor="middle" fill="#54646f">12</text>
+<rect x="833" y="214" width="104" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="885" y="232.5" font-size="12.5" text-anchor="middle" fill="#142029">Bhuvan Shome</text>
+<line x1="831.4" y1="160.4" x2="873" y2="212.8" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<rect x="813" y="304" width="76" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="851" y="322.5" font-size="12.5" text-anchor="middle" fill="#142029">Pizza Hut</text>
+<rect x="849" y="370" width="112" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="905" y="388.5" font-size="12.5" text-anchor="middle" fill="#142029">Saravana Bhavan</text>
+<line x1="879.5" y1="242.5" x2="856.8" y2="302.6" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<line x1="899" y1="242" x2="904.3" y2="368.5" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<text x="851" y="346" font-size="10.5" text-anchor="middle" fill="#54646f">13</text>
+<text x="905" y="412" font-size="10.5" text-anchor="middle" fill="#54646f">14</text>
+<rect x="963.5" y="214" width="111" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="1019" y="232.5" font-size="12.5" text-anchor="middle" fill="#142029">Seven Samurai</text>
+<line x1="854.4" y1="160.2" x2="983.6" y2="213.4" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<rect x="947" y="304" width="76" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="985" y="322.5" font-size="12.5" text-anchor="middle" fill="#142029">Pizza Hut</text>
+<rect x="983" y="370" width="112" height="28" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="1039" y="388.5" font-size="12.5" text-anchor="middle" fill="#142029">Saravana Bhavan</text>
+<line x1="1013.5" y1="242.5" x2="990.8" y2="302.6" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<line x1="1033" y1="242" x2="1038.3" y2="368.5" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<text x="985" y="346" font-size="10.5" text-anchor="middle" fill="#54646f">15</text>
+<text x="1039" y="412" font-size="10.5" text-anchor="middle" fill="#54646f">16</text>
+<line x1="20" y1="450" x2="50" y2="450" stroke="#142029" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f6-1-ah1)"/>
+<text x="58" y="454" font-size="12" text-anchor="start" fill="#142029">path to the wanted plan</text>
+<line x1="240" y1="450" x2="270" y2="450" stroke="#5b6b75" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#f6-1-ah0)"/>
+<text x="278" y="454" font-size="12" text-anchor="start" fill="#142029">other branches</text>
+<text x="420" y="454" font-size="12" text-anchor="start" fill="#54646f">Small grey numbers: the order in which DFS reaches the 16 plans (the wanted one is 10th).</text>
+</svg>

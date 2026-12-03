@@ -1,0 +1,213 @@
+[
+ {
+  "fig": "3.1",
+  "file": "fig-3-1.svg",
+  "page": 88,
+  "cap": "Schematic: DFS dives down one branch of the state space in a fixed order, whichever direction the goal actually lies in.",
+  "kind": "illustration",
+  "pages": [
+   88
+  ]
+ },
+ {
+  "fig": "3.2",
+  "file": "fig-3-2.svg",
+  "page": 89,
+  "cap": "Schematic: a heuristic gives each child of the expanded node an estimate of its distance to the goal.",
+  "kind": "diagram",
+  "pages": [
+   89
+  ]
+ },
+ {
+  "fig": "3.3",
+  "file": "fig-3-3.svg",
+  "page": 92,
+  "cap": "8-puzzle start with its three moves R, U, L and the goal; h1 rates them 6, 5, 5 and h2 rates all three 10.",
+  "kind": "diagram",
+  "pages": [
+   92
+  ]
+ },
+ {
+  "fig": "3.4",
+  "file": "fig-3-4.svg",
+  "page": 93,
+  "cap": "Best First on a 1 km grid map with Manhattan h: expansion order 0 to 9, a branch blocked by a river, final path to G.",
+  "kind": "diagram",
+  "pages": [
+   93
+  ]
+ },
+ {
+  "fig": "3.6",
+  "file": "fig-3-6.svg",
+  "page": 96,
+  "cap": "Schematic frontiers: DFS grows linearly, BFS exponentially, Best First depends on how good the heuristic is.",
+  "kind": "illustration",
+  "pages": [
+   96
+  ]
+ },
+ {
+  "fig": "3.7",
+  "file": "fig-3-7.svg",
+  "page": 98,
+  "cap": "Algorithm card: steepest-ascent Hill Climbing in our own words; move to the best neighbour until none is better.",
+  "kind": "pseudocode",
+  "pages": [
+   98
+  ]
+ },
+ {
+  "fig": "3.8",
+  "file": "fig-3-8.svg",
+  "page": 99,
+  "cap": "Schematic: hill climbing feels only nearby ground, steps up the steepest way, and stops where every step goes down.",
+  "kind": "illustration",
+  "pages": [
+   99
+  ]
+ },
+ {
+  "fig": "3.9",
+  "file": "fig-3-9.svg",
+  "page": 100,
+  "cap": "Schematic: hill climbing halts on a low hilltop (local maximum) while a higher peak lies beyond a valley.",
+  "kind": "illustration",
+  "pages": [
+   100
+  ]
+ },
+ {
+  "fig": "3.10",
+  "file": "fig-3-10.svg",
+  "page": 100,
+  "cap": "Blocks world task: start piles ABCD and EF, goal pile AEBCD with F alone; h1 and h2 values shown.",
+  "kind": "board",
+  "pages": [
+   100
+  ]
+ },
+ {
+  "fig": "3.11",
+  "file": "fig-3-11.svg",
+  "page": 102,
+  "cap": "The four first moves (states P, Q, R, T) with h1 and h2 scores: h1 prefers Q, h2 prefers P.",
+  "kind": "board",
+  "pages": [
+   102
+  ]
+ },
+ {
+  "fig": "3.12",
+  "file": "fig-3-12.svg",
+  "page": 103,
+  "cap": "Moves from Q scored by h1: every neighbour scores 2 against Q’s 4, so Q is a local maximum.",
+  "kind": "board",
+  "pages": [
+   103
+  ]
+ },
+ {
+  "fig": "3.13",
+  "file": "fig-3-13.svg",
+  "page": 103,
+  "cap": "Moves from P scored by h2: X (E onto B) scores 6 and is chosen; one more move reaches the goal.",
+  "kind": "board",
+  "pages": [
+   103
+  ]
+ },
+ {
+  "fig": "3.14",
+  "file": "fig-3-14.svg",
+  "page": 104,
+  "cap": "A bumpy h(n) with a local maximum and a plateau, against a smooth single-peaked function (dashed).",
+  "kind": "plot",
+  "pages": [
+   104
+  ]
+ },
+ {
+  "fig": "3.16",
+  "file": "fig-3-16.svg",
+  "page": 109,
+  "cap": "Algorithm card: Variable Neighbourhood Descent in our own words; hill-climb with ever denser MoveGen functions.",
+  "kind": "pseudocode",
+  "pages": [
+   109
+  ]
+ },
+ {
+  "fig": "3.17",
+  "file": "fig-3-17.svg",
+  "page": 110,
+  "cap": "Schematic: beam search of width 2 expands two nodes per level and keeps only the best two children.",
+  "kind": "diagram",
+  "pages": [
+   110
+  ]
+ },
+ {
+  "fig": "3.18",
+  "file": "fig-3-18.svg",
+  "page": 111,
+  "cap": "Beam search, width 2, on the 5-variable SAT example from 11111: the beam fills with 01101 (5) and stops unsolved.",
+  "kind": "diagram",
+  "pages": [
+   111
+  ]
+ },
+ {
+  "fig": "3.19",
+  "file": "fig-3-19.svg",
+  "page": 113,
+  "cap": "Tabu search tables for a 4-variable SAT problem from 0000 with tenure 2: two runs, tabu bits and M vectors.",
+  "kind": "table",
+  "pages": [
+   113
+  ]
+ },
+ {
+  "fig": "3.20",
+  "file": "fig-3-20.svg",
+  "page": 114,
+  "cap": "Algorithm card: Tabu Search in our own words, with tabu memory, aspiration and frequency-based diversification.",
+  "kind": "pseudocode",
+  "pages": [
+   114
+  ]
+ },
+ {
+  "fig": "3.21",
+  "file": "fig-3-21.svg",
+  "page": 115,
+  "cap": "Algorithm card: MoveTo in our own words; make the move, update best, frequency and tabu counters.",
+  "kind": "pseudocode",
+  "pages": [
+   115
+  ]
+ },
+ {
+  "fig": "3.22",
+  "file": "fig-3-22.svg",
+  "page": 119,
+  "cap": "Exercise map 1: locations S, A to T and G on a 10 km grid joined by curved roads.",
+  "kind": "diagram",
+  "pages": [
+   119
+  ]
+ },
+ {
+  "fig": "3.23",
+  "file": "fig-3-23.svg",
+  "page": 119,
+  "cap": "Exercise map 2: locations S, A to R and G on a 10 km grid joined by curved roads.",
+  "kind": "diagram",
+  "pages": [
+   119,
+   120
+  ]
+ }
+]

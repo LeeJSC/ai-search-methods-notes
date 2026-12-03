@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="364" viewBox="0 0 780 364" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6-7-t f6-7-d">
+<title id="f6-7-t">Choosing the next node by backed-up values</title>
+<desc id="f6-7-d">Before: G with h 45. After expansion: OR edge of cost 4 to A (h 42); AND arc with costs 3 to B (h 22) and 2 to C (h 24). Backed-up values 46 via A (best, marked) and 52 via B and C.</desc>
+<defs><marker id="f6-7-ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#0b7285"/></marker><marker id="f6-7-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#142029"/></marker></defs>
+<rect width="780" height="364" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" text-anchor="start" fill="#142029" font-weight="600">Which node next? Compare whole options, not single nodes</text>
+<text x="20" y="50" font-size="12.5" text-anchor="start" fill="#54646f">G is expanded into an OR edge to A and an AND arc to B and C. Numbers on edges are arc costs.</text>
+<g transform="translate(0,34)">
+<circle cx="100" cy="150" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="100" y="155.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">G</text>
+<text x="100" y="192" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 45</text>
+<path d="M165,144 L225,144 L225,132 L255,150 L225,168 L225,156 L165,156 Z" stroke="none" stroke-width="1.4" fill="#5b6b75" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="476.1" y1="115.1" x2="394.5" y2="204.2" stroke="#0b7285" stroke-width="2.4" stroke-linecap="round" marker-end="url(#f6-7-ah0)"/>
+<line x1="490" y1="120.5" x2="490" y2="198.5" stroke="#142029" stroke-width="1.4" stroke-linecap="round" marker-end="url(#f6-7-ah1)"/>
+<line x1="503.9" y1="115.1" x2="585.5" y2="204.2" stroke="#142029" stroke-width="1.4" stroke-linecap="round" marker-end="url(#f6-7-ah1)"/>
+<path d="M514.3,126.5 A36,36 0 0 1 490,136" stroke="#142029" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="426.2" y="156.4" font-size="13.5" text-anchor="middle" fill="#142029">4</text>
+<text x="480" y="164.5" font-size="13.5" text-anchor="middle" fill="#142029">3</text>
+<text x="553.8" y="156.4" font-size="13.5" text-anchor="middle" fill="#142029">2</text>
+<circle cx="490" cy="100" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="490" y="105.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">G</text>
+<circle cx="380" cy="220" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="380" y="225.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">A</text>
+<text x="380" y="262" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 42</text>
+<circle cx="490" cy="220" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="490" y="225.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">B</text>
+<text x="490" y="262" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 22</text>
+<circle cx="600" cy="220" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="600" y="225.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">C</text>
+<text x="600" y="262" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 24</text>
+<rect x="400" y="59" width="40" height="26" rx="13" fill="#0b7285" stroke="#0b7285" stroke-width="1.3"/>
+<text x="420" y="77" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700">46</text>
+<text x="420" y="50" font-size="12" text-anchor="middle" fill="#0b7285" font-weight="600">via A: 4 + 42</text>
+<rect x="548" y="59" width="40" height="26" rx="13" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.3"/>
+<text x="568" y="77" font-size="14" text-anchor="middle" fill="#142029" font-weight="700">52</text>
+<text x="590" y="66" font-size="12" text-anchor="start" fill="#b42318" font-weight="700">a</text>
+<text x="575" y="50" font-size="12" text-anchor="middle" fill="#54646f">via (B, C)</text>
+<text x="640" y="120" font-size="12" text-anchor="start" fill="#54646f">B has the lowest h,</text>
+<text x="640" y="136" font-size="12" text-anchor="start" fill="#54646f">but it belongs to the</text>
+<text x="640" y="152" font-size="12" text-anchor="start" fill="#54646f">dearer AND option.</text>
+</g>
+<rect x="20" y="316" width="26" height="16" rx="8" fill="#0b7285" stroke="#0b7285" stroke-width="1.4"/>
+<text x="54" y="329" font-size="12" text-anchor="start" fill="#142029">marked best option (teal edge): A is refined next</text>
+<text x="20" y="352" font-size="11.5" text-anchor="start" fill="#b42318" font-weight="700">a</text>
+<text x="34" y="352" font-size="11.5" text-anchor="start" fill="#54646f">With the arc costs as drawn (3 and 2) this option sums to 22 + 3 + 24 + 2 = 51; the book’s 52 counts 3 for the arc to C too.</text>
+</svg>

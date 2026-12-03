@@ -1,0 +1,122 @@
+[
+ {
+  "fig": "6.16",
+  "file": "fig-6-16.svg",
+  "page": 228,
+  "cap": "A rule matches one part of the state and rewrites just that part, giving the next state.",
+  "kind": "diagram",
+  "pages": [
+   228
+  ]
+ },
+ {
+  "fig": "6.17",
+  "file": "fig-6-17.svg",
+  "page": 231,
+  "cap": "Card: structure of an XCON rule in our words: six context and device conditions, then assign the disk drive to a massbus.",
+  "kind": "pseudocode",
+  "pages": [
+   231
+  ]
+ },
+ {
+  "fig": "6.18",
+  "file": "fig-6-18.svg",
+  "page": 242,
+  "cap": "Brute-force matching: rules and working memory go into the Match box, which outputs the whole conflict set.",
+  "kind": "diagram",
+  "pages": [
+   242
+  ]
+ },
+ {
+  "fig": "6.19",
+  "file": "fig-6-19.svg",
+  "page": 243,
+  "cap": "Rete as a black box: changes in working memory go in, changes in the conflict set come out.",
+  "kind": "diagram",
+  "pages": [
+   243
+  ]
+ },
+ {
+  "fig": "6.20",
+  "file": "fig-6-20.svg",
+  "page": 244,
+  "cap": "Alpha nodes test one attribute each; the east token rests at class = card-rank, the north token at Player = north.",
+  "kind": "diagram",
+  "pages": [
+   244
+  ]
+ },
+ {
+  "fig": "6.21",
+  "file": "fig-6-21.svg",
+  "page": 245,
+  "cap": "Beta (join) nodes B1 to B4 pair tokens whose variables agree; the card-rank token sits at B3 and, joined, at B4.",
+  "kind": "diagram",
+  "pages": [
+   245
+  ]
+ },
+ {
+  "fig": "6.22",
+  "file": "fig-6-22.svg",
+  "page": 248,
+  "cap": "Full Rete net for the four block rules with the 13 WMEs: alpha tests, joins on <x>, stored WMEs and the conflict set.",
+  "kind": "diagram",
+  "pages": [
+   248
+  ]
+ },
+ {
+  "fig": "6.23",
+  "file": "fig-6-23.svg",
+  "page": 250,
+  "cap": "Card: the young woman / old woman illusion in our words, with a two-way wire cube as an original stand-in.",
+  "kind": "illustration",
+  "pages": [
+   250
+  ]
+ },
+ {
+  "fig": "6.24",
+  "file": "fig-6-24.svg",
+  "page": 251,
+  "cap": "Exercise: a small And-Or graph with heuristic values in boxes, arc costs on edges, AND arcs and SOLVED double boxes.",
+  "kind": "diagram",
+  "pages": [
+   251
+  ]
+ },
+ {
+  "fig": "6.25",
+  "file": "fig-6-25.svg",
+  "page": 252,
+  "cap": "Exercise: G needs C and A together; A can use C or D. SOLVED C costs 500, D costs 200.",
+  "kind": "diagram",
+  "pages": [
+   252
+  ]
+ },
+ {
+  "fig": "6.26",
+  "file": "fig-6-26.svg",
+  "page": 252,
+  "cap": "Exercise: AO graph whose SOLVED leaves carry costs; internal numbers are heuristic estimates, AND arcs marked.",
+  "kind": "diagram",
+  "pages": [
+   252
+  ]
+ },
+ {
+  "fig": "6.27",
+  "file": "fig-6-27.svg",
+  "page": 253,
+  "cap": "Exercise: the Fig 6.26 graph with a different set of values (three subtrees under A and N40a change).",
+  "kind": "diagram",
+  "pages": [
+   253
+  ]
+ }
+]

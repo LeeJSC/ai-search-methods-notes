@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f2_26-t f2_26-d">
+<title id="f2_26-t">DFS keeps OPEN small</title>
+<desc id="f2_26-d">Three DFS snapshots on a tree with branching factor 5 and depth 5: OPEN holds 21, then 18, then 10 nodes as the search backtracks and moves right.</desc>
+<defs><marker id="f2_26a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f2_26m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f2_26t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f2_26o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f2_26r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker><marker id="f2_26sa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f2_26sm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f2_26st" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f2_26so" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="1060" height="560" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="16" text-anchor="start" fill="#142029" font-weight="600">How big does OPEN get in DFS?</text>
+<text x="20.0" y="50.0" font-size="12" text-anchor="start" fill="#54646f">Branching factor 5, depth 5. The path to the deepest expanded node, plus the unexplored siblings along it</text>
+<circle cx="205.0" cy="80.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="3.2"/>
+<line x1="205.0" y1="88.0" x2="185.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="205.0" y1="88.0" x2="209.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="205.0" y1="88.0" x2="233.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="205.0" y1="88.0" x2="257.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="205.0" y1="88.0" x2="281.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="185.8" cy="162.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="185.8" cy="162.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="209.8" cy="162.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="233.8" cy="162.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="257.8" cy="162.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="281.8" cy="162.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="185.8" y1="170.0" x2="166.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="185.8" y1="170.0" x2="190.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="185.8" y1="170.0" x2="214.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="185.8" y1="170.0" x2="238.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="185.8" y1="170.0" x2="262.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="166.6" cy="244.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="166.6" cy="244.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="190.6" cy="244.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="214.6" cy="244.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="238.6" cy="244.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="262.6" cy="244.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="166.6" y1="252.0" x2="147.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="166.6" y1="252.0" x2="171.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="166.6" y1="252.0" x2="195.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="166.6" y1="252.0" x2="219.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="166.6" y1="252.0" x2="243.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="147.4" cy="326.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="147.4" cy="326.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="171.4" cy="326.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="195.4" cy="326.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="219.4" cy="326.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="243.4" cy="326.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="147.4" y1="334.0" x2="128.2" y2="400.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="147.4" y1="334.0" x2="152.2" y2="400.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="147.4" y1="334.0" x2="176.2" y2="400.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="147.4" y1="334.0" x2="200.2" y2="400.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="147.4" y1="334.0" x2="224.2" y2="400.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="128.2" cy="408.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="128.2" cy="408.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="152.2" cy="408.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="176.2" cy="408.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="200.2" cy="408.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="224.2" cy="408.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="128.2" y1="416.0" x2="80.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="128.2" y1="416.0" x2="104.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="128.2" y1="416.0" x2="128.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="128.2" y1="416.0" x2="152.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="128.2" y1="416.0" x2="176.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="80.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="104.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="128.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="152.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="176.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="215.0" y="528.0" font-size="13" text-anchor="middle" fill="#0b7285" font-weight="600">OPEN holds 21 nodes</text>
+<line x1="340.0" y1="300.0" x2="400.0" y2="300.0" stroke="#0b7285" stroke-width="3" marker-end="url(#f2_26t)"/>
+<circle cx="560.0" cy="80.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="3.2"/>
+<line x1="560.0" y1="88.0" x2="540.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="560.0" y1="88.0" x2="564.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="560.0" y1="88.0" x2="588.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="560.0" y1="88.0" x2="612.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="560.0" y1="88.0" x2="636.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="540.8" cy="162.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="540.8" cy="162.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="564.8" cy="162.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="588.8" cy="162.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="612.8" cy="162.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="636.8" cy="162.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="540.8" y1="170.0" x2="521.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="540.8" y1="170.0" x2="545.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="540.8" y1="170.0" x2="569.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="540.8" y1="170.0" x2="593.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="540.8" y1="170.0" x2="617.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="521.6" cy="244.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="521.6" cy="244.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="545.6" cy="244.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="569.6" cy="244.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="593.6" cy="244.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="617.6" cy="244.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="521.6" y1="252.0" x2="502.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="521.6" y1="252.0" x2="526.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="521.6" y1="252.0" x2="550.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="521.6" y1="252.0" x2="574.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="521.6" y1="252.0" x2="598.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="502.4" cy="326.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="502.4" cy="326.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="526.4" cy="326.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="550.4" cy="326.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="574.4" cy="326.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="598.4" cy="326.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="502.4" y1="334.0" x2="483.2" y2="400.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="502.4" y1="334.0" x2="507.2" y2="400.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="483.2" cy="408.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="483.2" cy="408.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="507.2" cy="408.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="483.2" y1="416.0" x2="435.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="483.2" y1="416.0" x2="459.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="483.2" y1="416.0" x2="483.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="483.2" y1="416.0" x2="507.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="483.2" y1="416.0" x2="531.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="435.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="459.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="483.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="507.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="531.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="570.0" y="528.0" font-size="13" text-anchor="middle" fill="#0b7285" font-weight="600">OPEN holds 18 nodes</text>
+<line x1="695.0" y1="300.0" x2="755.0" y2="300.0" stroke="#0b7285" stroke-width="3" marker-end="url(#f2_26t)"/>
+<circle cx="915.0" cy="80.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="3.2"/>
+<line x1="915.0" y1="88.0" x2="895.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="915.0" y1="88.0" x2="919.8" y2="154.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="895.8" cy="162.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="895.8" cy="162.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="919.8" cy="162.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="895.8" y1="170.0" x2="876.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="895.8" y1="170.0" x2="900.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="895.8" y1="170.0" x2="924.6" y2="236.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="876.6" cy="244.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="876.6" cy="244.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="900.6" cy="244.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="924.6" cy="244.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="876.6" y1="252.0" x2="857.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="876.6" y1="252.0" x2="881.4" y2="318.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="857.4" cy="326.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="857.4" cy="326.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="881.4" cy="326.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="857.4" y1="334.0" x2="838.2" y2="400.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="857.4" y1="334.0" x2="862.2" y2="400.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="838.2" cy="408.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="838.2" cy="408.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="862.2" cy="408.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<line x1="838.2" y1="416.0" x2="790.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="838.2" y1="416.0" x2="814.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="838.2" y1="416.0" x2="838.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="838.2" y1="416.0" x2="862.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<line x1="838.2" y1="416.0" x2="886.2" y2="482.0" stroke="#5b6b75" stroke-width="1.1"/>
+<circle cx="790.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="814.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="838.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="862.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<circle cx="886.2" cy="490.0" r="8" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="925.0" y="528.0" font-size="13" text-anchor="middle" fill="#0b7285" font-weight="600">OPEN holds 10 nodes</text>
+<text x="40.0" y="548.0" font-size="1" text-anchor="start" fill="#142029"></text>
+<circle cx="40.0" cy="528.0" r="11.5" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<circle cx="40.0" cy="528.0" r="8" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<text x="62.0" y="532.0" font-size="12" text-anchor="start" fill="#142029">expanded</text>
+</svg>

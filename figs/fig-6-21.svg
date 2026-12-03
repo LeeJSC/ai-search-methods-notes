@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 978 650" width="978" height="650" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6_21-t f6_21-d">
+<title id="f6_21-t">Beta (join) nodes</title>
+<desc id="f6_21-d">Alpha nodes player = &lt;var&gt; and of = &lt;var&gt; feed beta node B1, which checks &lt;var&gt; = &lt;var&gt;; B1 feeds B4. player = &lt;var&gt; also feeds B3 (also checking &lt;var&gt; = &lt;var&gt;), whose other parent is B2; B3 leads to the rule node. Token &lt;+ (card-rank ^player south) waits at B3; the joined token &lt;+(card-rank ^player south) AND &lt;+ (turn ^of south)&gt; waits at B4.</desc>
+<defs><marker id="f6_21-ln" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#5b6b75"/></marker><marker id="f6_21-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#142029"/></marker><marker id="f6_21-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#0b7285"/></marker><marker id="f6_21-org" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b45309"/></marker><marker id="f6_21-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b42318"/></marker></defs>
+<rect x="0" y="0" width="978" height="650" fill="#ffffff"/>
+<g transform="scale(0.7)">
+<rect x="152" y="458" width="246" height="54" fill="#ffffff" stroke="#5b6b75" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="262" y="494" font-size="26" fill="#142029" text-anchor="middle">&lt;var&gt; = &lt;var&gt;</text>
+<rect x="635" y="478" width="272" height="54" fill="#ffffff" stroke="#5b6b75" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="750" y="514" font-size="26" fill="#142029" text-anchor="middle">&lt;var&gt; = &lt;var&gt;</text>
+<rect x="63.9" y="201.6" width="248.1" height="60.8" fill="#ffffff" stroke="#142029" stroke-width="2.2" rx="2"/><text x="188" y="241.7" font-size="27" fill="#142029" text-anchor="middle">player = &lt;var&gt;</text>
+<rect x="449.1" y="201.6" width="189.8" height="60.8" fill="#ffffff" stroke="#142029" stroke-width="2.2" rx="2"/><text x="544" y="241.7" font-size="27" fill="#142029" text-anchor="middle">of = &lt;var&gt;</text>
+<circle cx="842" cy="245" r="30" fill="#c9d3da" stroke="#142029" stroke-width="2"/>
+<text x="890" y="288" font-size="28" fill="#142029" text-anchor="middle">B<tspan baseline-shift="sub" font-size="21">2</tspan></text>
+<circle cx="396" cy="485" r="30" fill="#c9d3da" stroke="#142029" stroke-width="2"/>
+<text x="444" y="522" font-size="28" fill="#142029" text-anchor="middle">B<tspan baseline-shift="sub" font-size="21">1</tspan></text>
+<circle cx="878" cy="505" r="30" fill="#c9d3da" stroke="#142029" stroke-width="2"/>
+<text x="928" y="545" font-size="28" fill="#142029" text-anchor="middle">B<tspan baseline-shift="sub" font-size="21">3</tspan></text>
+<circle cx="372" cy="684" r="30" fill="#c9d3da" stroke="#142029" stroke-width="2"/>
+<text x="322" y="700" font-size="28" fill="#142029" text-anchor="middle">B<tspan baseline-shift="sub" font-size="21">4</tspan></text>
+<text x="396" y="495" font-size="27" fill="#142029" text-anchor="middle" font-weight="600">?</text>
+<text x="878" y="515" font-size="27" fill="#142029" text-anchor="middle" font-weight="600">?</text>
+<line x1="30" y1="70" x2="156.4" y2="199.6" stroke="#5b6b75" stroke-width="2" stroke-dasharray="3 6" marker-end="url(#f6_21-ln)"/>
+<line x1="476" y1="25" x2="533.4" y2="199.6" stroke="#5b6b75" stroke-width="2" stroke-dasharray="3 6" marker-end="url(#f6_21-ln)"/>
+<line x1="728" y1="40" x2="826.4" y2="217" stroke="#5b6b75" stroke-width="2" stroke-dasharray="3 6" marker-end="url(#f6_21-ln)"/>
+<line x1="926" y1="40" x2="854.1" y2="215.4" stroke="#5b6b75" stroke-width="2" stroke-dasharray="3 6" marker-end="url(#f6_21-ln)"/>
+<line x1="48" y1="490" x2="344.5" y2="667.6" stroke="#5b6b75" stroke-width="2" stroke-dasharray="3 6" marker-end="url(#f6_21-ln)"/>
+<line x1="377" y1="713.6" x2="401.7" y2="860" stroke="#5b6b75" stroke-width="2" stroke-dasharray="3 6" marker-end="url(#f6_21-ln)"/>
+<line x1="213" y1="262.4" x2="375.7" y2="460.3" stroke="#142029" stroke-width="2.2" marker-end="url(#f6_21-ink)"/>
+<line x1="526.2" y1="262.4" x2="412.2" y2="457.4" stroke="#142029" stroke-width="2.2" marker-end="url(#f6_21-ink)"/>
+<line x1="264.8" y1="262.4" x2="848.2" y2="493.2" stroke="#142029" stroke-width="2.2" marker-end="url(#f6_21-ink)"/>
+<line x1="846.1" y1="274.7" x2="873.6" y2="473.3" stroke="#142029" stroke-width="2.2" marker-end="url(#f6_21-ink)"/>
+<line x1="392.4" y1="514.8" x2="375.8" y2="652.2" stroke="#142029" stroke-width="2.2" marker-end="url(#f6_21-ink)"/>
+<line x1="885" y1="534.2" x2="945.5" y2="788" stroke="#142029" stroke-width="2.2" marker-end="url(#f6_21-ink)"/>
+<text x="946" y="822" font-size="27" fill="#142029" text-anchor="middle" font-weight="600">Rule name</text>
+<path d="M914,377 L900,377 L884,470" stroke="#b45309" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<rect x="914" y="345.1" width="464" height="63.8" fill="#fdf0c8" stroke="#b45309" stroke-width="2" rx="2" stroke-dasharray="8 5"/><text x="1146" y="386" font-size="25" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;+ (card-rank ^player south)</text>
+<path d="M430.5,628 L420,628 L402,668" stroke="#b45309" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<rect x="430.5" y="603.1" width="449" height="93.8" fill="#fdf0c8" stroke="#b45309" stroke-width="2" rx="2" stroke-dasharray="8 5"/><text x="655" y="639" font-size="25" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;+(card-rank ^player south)</text><text x="655" y="679" font-size="25" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">AND &lt;+ (turn ^of south)&gt;</text>
+<text x="30" y="905" font-size="19" fill="#54646f" font-style="italic">Dotted arrows: links to the rest of the network. Yellow dashed boxes: tokens held at a node.</text>
+</g>
+</svg>

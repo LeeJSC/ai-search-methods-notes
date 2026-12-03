@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="510" viewBox="0 0 860 510" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f3_3-t f3_3-d">
+<title id="f3_3-t">Three moves in the 8-puzzle</title>
+<desc id="f3_3-d">From the start state three moves are possible, named for the direction the tile moves: R (6 moves right), U (8 moves up), L (2 moves left). Which resulting state is closest to the goal? Book values: h1 = 6, 5, 5 and h2 = 10, 10, 10.</desc>
+<defs><marker id="f3_3a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f3_3m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f3_3t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f3_3o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f3_3r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker></defs>
+<rect width="860" height="510" fill="#ffffff"/>
+<rect x="36.0" y="196.0" width="98.0" height="98.0" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.6"/>
+<rect x="42.0" y="202.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="55.0" y="220.0" font-size="15" text-anchor="middle" fill="#142029">6</text>
+<rect x="102.0" y="202.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="115.0" y="220.0" font-size="15" text-anchor="middle" fill="#142029">2</text>
+<rect x="42.0" y="232.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="55.0" y="250.0" font-size="15" text-anchor="middle" fill="#142029">1</text>
+<rect x="72.0" y="232.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="85.0" y="250.0" font-size="15" text-anchor="middle" fill="#142029">8</text>
+<rect x="102.0" y="232.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="115.0" y="250.0" font-size="15" text-anchor="middle" fill="#142029">4</text>
+<rect x="42.0" y="262.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="55.0" y="280.0" font-size="15" text-anchor="middle" fill="#142029">7</text>
+<rect x="72.0" y="262.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="85.0" y="280.0" font-size="15" text-anchor="middle" fill="#142029">3</text>
+<rect x="102.0" y="262.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="115.0" y="280.0" font-size="15" text-anchor="middle" fill="#142029">5</text>
+<text x="85.0" y="322.0" font-size="13" text-anchor="middle" fill="#54646f" font-weight="600">start</text>
+<line x1="134.0" y1="245.0" x2="340.0" y2="85.0" stroke="#142029" stroke-width="1.6" marker-end="url(#f3_3a)"/>
+<text x="229.0" y="157.0" font-size="16" text-anchor="middle" fill="#0b7285" font-weight="700" font-style="italic">R</text>
+<rect x="346.0" y="36.0" width="98.0" height="98.0" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.6"/>
+<rect x="382.0" y="42.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="395.0" y="60.0" font-size="15" text-anchor="middle" fill="#142029">6</text>
+<rect x="412.0" y="42.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="425.0" y="60.0" font-size="15" text-anchor="middle" fill="#142029">2</text>
+<rect x="352.0" y="72.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="365.0" y="90.0" font-size="15" text-anchor="middle" fill="#142029">1</text>
+<rect x="382.0" y="72.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="395.0" y="90.0" font-size="15" text-anchor="middle" fill="#142029">8</text>
+<rect x="412.0" y="72.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="425.0" y="90.0" font-size="15" text-anchor="middle" fill="#142029">4</text>
+<rect x="352.0" y="102.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="365.0" y="120.0" font-size="15" text-anchor="middle" fill="#142029">7</text>
+<rect x="382.0" y="102.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="395.0" y="120.0" font-size="15" text-anchor="middle" fill="#142029">3</text>
+<rect x="412.0" y="102.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="425.0" y="120.0" font-size="15" text-anchor="middle" fill="#142029">5</text>
+<line x1="448.0" y1="85.0" x2="708.0" y2="245.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#f3_3m)"/>
+<text x="395.0" y="154.0" font-size="13" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">h1 = 6  ·  h2 = 10</text>
+<line x1="134.0" y1="245.0" x2="340.0" y2="225.0" stroke="#142029" stroke-width="1.6" marker-end="url(#f3_3a)"/>
+<text x="229.0" y="227.0" font-size="16" text-anchor="middle" fill="#0b7285" font-weight="700" font-style="italic">U</text>
+<rect x="346.0" y="176.0" width="98.0" height="98.0" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.6"/>
+<rect x="352.0" y="182.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="365.0" y="200.0" font-size="15" text-anchor="middle" fill="#142029">6</text>
+<rect x="382.0" y="182.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="395.0" y="200.0" font-size="15" text-anchor="middle" fill="#142029">8</text>
+<rect x="412.0" y="182.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="425.0" y="200.0" font-size="15" text-anchor="middle" fill="#142029">2</text>
+<rect x="352.0" y="212.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="365.0" y="230.0" font-size="15" text-anchor="middle" fill="#142029">1</text>
+<rect x="412.0" y="212.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="425.0" y="230.0" font-size="15" text-anchor="middle" fill="#142029">4</text>
+<rect x="352.0" y="242.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="365.0" y="260.0" font-size="15" text-anchor="middle" fill="#142029">7</text>
+<rect x="382.0" y="242.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="395.0" y="260.0" font-size="15" text-anchor="middle" fill="#142029">3</text>
+<rect x="412.0" y="242.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="425.0" y="260.0" font-size="15" text-anchor="middle" fill="#142029">5</text>
+<line x1="448.0" y1="225.0" x2="708.0" y2="245.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#f3_3m)"/>
+<text x="395.0" y="294.0" font-size="13" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">h1 = 5  ·  h2 = 10</text>
+<line x1="134.0" y1="245.0" x2="340.0" y2="365.0" stroke="#142029" stroke-width="1.6" marker-end="url(#f3_3a)"/>
+<text x="229.0" y="323.0" font-size="16" text-anchor="middle" fill="#0b7285" font-weight="700" font-style="italic">L</text>
+<rect x="346.0" y="316.0" width="98.0" height="98.0" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.6"/>
+<rect x="352.0" y="322.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="365.0" y="340.0" font-size="15" text-anchor="middle" fill="#142029">6</text>
+<rect x="382.0" y="322.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="395.0" y="340.0" font-size="15" text-anchor="middle" fill="#142029">2</text>
+<rect x="352.0" y="352.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="365.0" y="370.0" font-size="15" text-anchor="middle" fill="#142029">1</text>
+<rect x="382.0" y="352.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="395.0" y="370.0" font-size="15" text-anchor="middle" fill="#142029">8</text>
+<rect x="412.0" y="352.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="425.0" y="370.0" font-size="15" text-anchor="middle" fill="#142029">4</text>
+<rect x="352.0" y="382.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="365.0" y="400.0" font-size="15" text-anchor="middle" fill="#142029">7</text>
+<rect x="382.0" y="382.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="395.0" y="400.0" font-size="15" text-anchor="middle" fill="#142029">3</text>
+<rect x="412.0" y="382.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="425.0" y="400.0" font-size="15" text-anchor="middle" fill="#142029">5</text>
+<line x1="448.0" y1="365.0" x2="708.0" y2="245.0" stroke="#5b6b75" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#f3_3m)"/>
+<text x="395.0" y="434.0" font-size="13" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">h1 = 5  ·  h2 = 10</text>
+<rect x="716.0" y="196.0" width="98.0" height="98.0" rx="3" fill="#ffffff" stroke="#142029" stroke-width="1.6"/>
+<rect x="722.0" y="202.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="735.0" y="220.0" font-size="15" text-anchor="middle" fill="#142029">1</text>
+<rect x="752.0" y="202.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="765.0" y="220.0" font-size="15" text-anchor="middle" fill="#142029">2</text>
+<rect x="782.0" y="202.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="795.0" y="220.0" font-size="15" text-anchor="middle" fill="#142029">3</text>
+<rect x="722.0" y="232.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="735.0" y="250.0" font-size="15" text-anchor="middle" fill="#142029">8</text>
+<rect x="782.0" y="232.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="795.0" y="250.0" font-size="15" text-anchor="middle" fill="#142029">4</text>
+<rect x="722.0" y="262.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="735.0" y="280.0" font-size="15" text-anchor="middle" fill="#142029">7</text>
+<rect x="752.0" y="262.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="765.0" y="280.0" font-size="15" text-anchor="middle" fill="#142029">6</text>
+<rect x="782.0" y="262.0" width="26.0" height="26.0" rx="4" fill="#e8eef2" stroke="#5b6b75" stroke-width="1"/>
+<text x="795.0" y="280.0" font-size="15" text-anchor="middle" fill="#142029">5</text>
+<text x="765.0" y="322.0" font-size="13" text-anchor="middle" fill="#b45309" font-weight="600">goal</text>
+<text x="30.0" y="482.0" font-size="12" text-anchor="start" fill="#54646f">h1 = tiles out of place, h2 = total Manhattan distance; both count the blank, as the book does (values from p. 91).</text>
+<text x="30.0" y="498.0" font-size="12" text-anchor="start" fill="#54646f">h1 prefers U or L; h2 rates all three moves equally.</text>
+</svg>

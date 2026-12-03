@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f2_32-t f2_32-d">
+<title id="f2_32-t">The rabbits puzzle</title>
+<desc id="f2_32-d">Nine stones in a row: three rabbits on stones 2 to 4 want to cross to the right, three on stones 6 to 8 want to cross to the left; stones 1, 5 and 9 are empty.</desc>
+<defs><marker id="f2_32a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f2_32m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f2_32t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f2_32o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f2_32r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker><marker id="f2_32sa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f2_32sm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f2_32st" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f2_32so" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="900" height="300" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="16" text-anchor="start" fill="#142029" font-weight="600">Rabbits waiting to cross</text>
+<text x="20.0" y="50.0" font-size="12" text-anchor="start" fill="#54646f">Each rabbit steps to the next free stone or jumps over exactly one rabbit. Can the two groups swap sides?</text>
+<path d="M26,230 Q28,205 60,203 Q92,205 94,230 Z" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="60.0" y="250.0" font-size="12" text-anchor="middle" fill="#54646f">1</text>
+<path d="M123,230 Q125,205 157,203 Q189,205 191,230 Z" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="157.0" y="250.0" font-size="12" text-anchor="middle" fill="#54646f">2</text>
+<ellipse cx="157.0" cy="180.0" rx="17" ry="22" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<ellipse cx="157.0" cy="128.0" rx="4.5" ry="14" fill="#d3edf2" stroke="#0b7285" stroke-width="1.5"/>
+<ellipse cx="168.0" cy="128.0" rx="4.5" ry="14" fill="#d3edf2" stroke="#0b7285" stroke-width="1.5"/>
+<circle cx="163.0" cy="150.0" r="12" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="168.0" cy="148.0" r="1.8" fill="#142029" stroke="#142029" stroke-width="0.5"/>
+<path d="M220,230 Q222,205 254,203 Q286,205 288,230 Z" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="254.0" y="250.0" font-size="12" text-anchor="middle" fill="#54646f">3</text>
+<ellipse cx="254.0" cy="180.0" rx="17" ry="22" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<ellipse cx="254.0" cy="128.0" rx="4.5" ry="14" fill="#d3edf2" stroke="#0b7285" stroke-width="1.5"/>
+<ellipse cx="265.0" cy="128.0" rx="4.5" ry="14" fill="#d3edf2" stroke="#0b7285" stroke-width="1.5"/>
+<circle cx="260.0" cy="150.0" r="12" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="265.0" cy="148.0" r="1.8" fill="#142029" stroke="#142029" stroke-width="0.5"/>
+<path d="M317,230 Q319,205 351,203 Q383,205 385,230 Z" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="351.0" y="250.0" font-size="12" text-anchor="middle" fill="#54646f">4</text>
+<ellipse cx="351.0" cy="180.0" rx="17" ry="22" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<ellipse cx="351.0" cy="128.0" rx="4.5" ry="14" fill="#d3edf2" stroke="#0b7285" stroke-width="1.5"/>
+<ellipse cx="362.0" cy="128.0" rx="4.5" ry="14" fill="#d3edf2" stroke="#0b7285" stroke-width="1.5"/>
+<circle cx="357.0" cy="150.0" r="12" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<circle cx="362.0" cy="148.0" r="1.8" fill="#142029" stroke="#142029" stroke-width="0.5"/>
+<path d="M414,230 Q416,205 448,203 Q480,205 482,230 Z" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="448.0" y="250.0" font-size="12" text-anchor="middle" fill="#54646f">5</text>
+<path d="M511,230 Q513,205 545,203 Q577,205 579,230 Z" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="545.0" y="250.0" font-size="12" text-anchor="middle" fill="#54646f">6</text>
+<ellipse cx="545.0" cy="180.0" rx="17" ry="22" fill="#fbead6" stroke="#b45309" stroke-width="1.6"/>
+<ellipse cx="533.0" cy="128.0" rx="4.5" ry="14" fill="#fbead6" stroke="#b45309" stroke-width="1.5"/>
+<ellipse cx="544.0" cy="128.0" rx="4.5" ry="14" fill="#fbead6" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="539.0" cy="150.0" r="12" fill="#fbead6" stroke="#b45309" stroke-width="1.6"/>
+<circle cx="534.0" cy="148.0" r="1.8" fill="#142029" stroke="#142029" stroke-width="0.5"/>
+<path d="M608,230 Q610,205 642,203 Q674,205 676,230 Z" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="642.0" y="250.0" font-size="12" text-anchor="middle" fill="#54646f">7</text>
+<ellipse cx="642.0" cy="180.0" rx="17" ry="22" fill="#fbead6" stroke="#b45309" stroke-width="1.6"/>
+<ellipse cx="630.0" cy="128.0" rx="4.5" ry="14" fill="#fbead6" stroke="#b45309" stroke-width="1.5"/>
+<ellipse cx="641.0" cy="128.0" rx="4.5" ry="14" fill="#fbead6" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="636.0" cy="150.0" r="12" fill="#fbead6" stroke="#b45309" stroke-width="1.6"/>
+<circle cx="631.0" cy="148.0" r="1.8" fill="#142029" stroke="#142029" stroke-width="0.5"/>
+<path d="M705,230 Q707,205 739,203 Q771,205 773,230 Z" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="739.0" y="250.0" font-size="12" text-anchor="middle" fill="#54646f">8</text>
+<ellipse cx="739.0" cy="180.0" rx="17" ry="22" fill="#fbead6" stroke="#b45309" stroke-width="1.6"/>
+<ellipse cx="727.0" cy="128.0" rx="4.5" ry="14" fill="#fbead6" stroke="#b45309" stroke-width="1.5"/>
+<ellipse cx="738.0" cy="128.0" rx="4.5" ry="14" fill="#fbead6" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="733.0" cy="150.0" r="12" fill="#fbead6" stroke="#b45309" stroke-width="1.6"/>
+<circle cx="728.0" cy="148.0" r="1.8" fill="#142029" stroke="#142029" stroke-width="0.5"/>
+<path d="M802,230 Q804,205 836,203 Q868,205 870,230 Z" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.4"/>
+<text x="836.0" y="250.0" font-size="12" text-anchor="middle" fill="#54646f">9</text>
+<line x1="118.2" y1="92.0" x2="370.4" y2="92.0" stroke="#0b7285" stroke-width="2.4" marker-end="url(#f2_32t)"/>
+<text x="244.3" y="84.0" font-size="12" text-anchor="middle" fill="#0b7285" font-weight="600">heading right</text>
+<line x1="777.8" y1="92.0" x2="525.6" y2="92.0" stroke="#b45309" stroke-width="2.4" marker-end="url(#f2_32o)"/>
+<text x="651.7" y="84.0" font-size="12" text-anchor="middle" fill="#b45309" font-weight="600">heading left</text>
+<text x="448.0" y="196.0" font-size="11.5" text-anchor="middle" fill="#54646f" font-style="italic">gap</text>
+<text x="20.0" y="284.0" font-size="11.5" text-anchor="start" fill="#54646f" font-style="italic">Stones 1, 5 and 9 start empty. A wrong order of moves leaves rabbits facing each other with no legal move: a deadlock.</text>
+</svg>

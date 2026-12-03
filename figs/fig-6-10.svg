@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="790" viewBox="0 0 800 790" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6-10-t f6-10-d">
+<title id="f6-10-t">AND/OR graph for the AO* traces</title>
+<desc id="f6-10-d">Root S h 21 has two AND options (A 6, B 7) and (C 4, D 5). A: AND(E 6, F 8) or a SOLVED leaf. B and C both have AND(G 3, H 4); C also has I 7. D: AND of two SOLVED leaves, or L 10. G and H share a SOLVED leaf. I: J 9, K 10 or L 10. J: the SOLVED leaf shared with A, or K. K and L share a SOLVED leaf. E: AND of two SOLVED leaves; F: one of them.</desc>
+<defs><marker id="f6-10-ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#5b6b75"/></marker></defs>
+<rect width="800" height="790" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" text-anchor="start" fill="#142029" font-weight="600">A synthetic AND/OR problem</text>
+<text x="20" y="50" font-size="12.5" text-anchor="start" fill="#54646f">Numbers are heuristic values h. Every arc costs 1. Double boxes are SOLVED (primitive) nodes with cost 0.</text>
+<line x1="382.5" y1="129.2" x2="155.4" y2="218.1" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="391.2" y1="134.3" x2="286.5" y2="236" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<path d="M380.2,145.1 A36,36 0 0 1 372.5,133.1" stroke="#142029" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="415.2" y1="134.4" x2="479.6" y2="235.7" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="429.5" y1="131.1" x2="600.6" y2="212" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<path d="M438.5,135.4 A36,36 0 0 1 425.3,150.4" stroke="#142029" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="124.7" y1="242.5" x2="72" y2="387.6" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="131.6" y1="242.5" x2="148.1" y2="387.5" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<path d="M134.1,263.8 A36,36 0 0 1 117.7,261.8" stroke="#142029" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="136.6" y1="242.5" x2="298.6" y2="599.6" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="274" y1="266.5" x2="297.5" y2="351.6" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="288.3" y1="266.3" x2="397.7" y2="352.1" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<path d="M298.3,274.2 A36,36 0 0 1 279.6,286.7" stroke="#142029" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="466.9" y1="266.3" x2="327.3" y2="352.4" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="481" y1="266.4" x2="428.1" y2="351.7" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<path d="M471,282.6 A36,36 0 0 1 459.4,270.9" stroke="#142029" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="496.6" y1="266.5" x2="542.6" y2="367.6" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="649.4" y1="237.5" x2="704.7" y2="269.4" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="637.5" y1="238.4" x2="717.1" y2="337.8" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<path d="M657.2,242 A36,36 0 0 1 648.5,252.1" stroke="#142029" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="629.5" y1="238.5" x2="690" y2="487.5" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="65.5" y1="418.5" x2="62.5" y2="511.5" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="76.2" y1="418.4" x2="142.5" y2="511.8" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<path d="M86.8,433.4 A36,36 0 0 1 64.8,440" stroke="#142029" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150.5" y1="418.5" x2="153.5" y2="511.5" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="309.2" y1="382.4" x2="351.8" y2="467.7" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="410.8" y1="382.4" x2="368.2" y2="467.7" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="539.1" y1="398.4" x2="468.3" y2="491.8" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)" marker-start="url(#f6-10-ah0)"/>
+<line x1="552.3" y1="398.5" x2="573.4" y2="531.5" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="567.2" y1="398.3" x2="674.8" y2="488" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="436.1" y1="522.3" x2="328.1" y2="600.1" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="479.5" y1="515.8" x2="550.6" y2="539.5" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="586.8" y1="562.4" x2="623.9" y2="611.8" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<line x1="687.2" y1="518.5" x2="643.7" y2="611.6" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round" marker-end="url(#f6-10-ah0)"/>
+<rect x="383" y="106" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="406" y="125.4" font-size="15" text-anchor="middle" fill="#142029">21</text>
+<text x="380" y="124" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">S</text>
+<rect x="107" y="214" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="130" y="233.4" font-size="15" text-anchor="middle" fill="#142029">6</text>
+<text x="105" y="218" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">A</text>
+<rect x="247" y="238" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="270" y="257.4" font-size="15" text-anchor="middle" fill="#142029">7</text>
+<text x="245" y="242" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">B</text>
+<rect x="467" y="238" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="490" y="257.4" font-size="15" text-anchor="middle" fill="#142029">4</text>
+<text x="465" y="242" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">C</text>
+<rect x="603" y="210" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="626" y="229.4" font-size="15" text-anchor="middle" fill="#142029">5</text>
+<text x="650.5" y="213" font-size="14" text-anchor="start" fill="#b42318" font-weight="700">a</text>
+<text x="652" y="231" font-size="11.5" text-anchor="start" fill="#54646f" font-style="italic">D</text>
+<rect x="43" y="390" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="66" y="409.4" font-size="15" text-anchor="middle" fill="#142029">6</text>
+<text x="41" y="394" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">E</text>
+<rect x="127" y="390" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="150" y="409.4" font-size="15" text-anchor="middle" fill="#142029">8</text>
+<text x="125" y="394" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">F</text>
+<rect x="39" y="514" width="46" height="28" rx="2" fill="#ffffff" stroke="#17703d" stroke-width="1.3"/>
+<rect x="42" y="517" width="40" height="22" rx="1" fill="none" stroke="#17703d" stroke-width="1.1"/>
+<text x="36" y="532" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">t<tspan font-size="9.2" dy="2">1</tspan></text>
+<rect x="131" y="514" width="46" height="28" rx="2" fill="#ffffff" stroke="#17703d" stroke-width="1.3"/>
+<rect x="134" y="517" width="40" height="22" rx="1" fill="none" stroke="#17703d" stroke-width="1.1"/>
+<text x="180" y="532" font-size="11.5" text-anchor="start" fill="#54646f" font-style="italic">t<tspan font-size="9.2" dy="2">2</tspan></text>
+<rect x="279" y="354" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="302" y="373.4" font-size="15" text-anchor="middle" fill="#142029">3</text>
+<text x="277" y="358" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">G</text>
+<rect x="395" y="354" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="418" y="373.4" font-size="15" text-anchor="middle" fill="#142029">4</text>
+<text x="392" y="372" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">H</text>
+<rect x="527" y="370" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="550" y="389.4" font-size="15" text-anchor="middle" fill="#142029">7</text>
+<text x="525" y="374" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">I</text>
+<rect x="707" y="270" width="46" height="28" rx="2" fill="#ffffff" stroke="#17703d" stroke-width="1.3"/>
+<rect x="710" y="273" width="40" height="22" rx="1" fill="none" stroke="#17703d" stroke-width="1.1"/>
+<text x="756" y="288" font-size="11.5" text-anchor="start" fill="#54646f" font-style="italic">t<tspan font-size="9.2" dy="2">5</tspan></text>
+<rect x="707" y="340" width="46" height="28" rx="2" fill="#ffffff" stroke="#17703d" stroke-width="1.3"/>
+<rect x="710" y="343" width="40" height="22" rx="1" fill="none" stroke="#17703d" stroke-width="1.1"/>
+<text x="756" y="358" font-size="11.5" text-anchor="start" fill="#54646f" font-style="italic">t<tspan font-size="9.2" dy="2">6</tspan></text>
+<rect x="337" y="470" width="46" height="28" rx="2" fill="#ffffff" stroke="#17703d" stroke-width="1.3"/>
+<rect x="340" y="473" width="40" height="22" rx="1" fill="none" stroke="#17703d" stroke-width="1.1"/>
+<text x="334" y="488" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">t<tspan font-size="9.2" dy="2">4</tspan></text>
+<rect x="433" y="494" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="456" y="513.4" font-size="15" text-anchor="middle" fill="#142029">9</text>
+<text x="480.5" y="497" font-size="14" text-anchor="start" fill="#b42318" font-weight="700">b</text>
+<text x="431" y="498" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">J</text>
+<rect x="553" y="534" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="576" y="553.4" font-size="15" text-anchor="middle" fill="#142029">10</text>
+<text x="602" y="552" font-size="11.5" text-anchor="start" fill="#54646f" font-style="italic">K</text>
+<rect x="671" y="490" width="46" height="28" rx="2" fill="#ffffff" stroke="#142029" stroke-width="1.3"/>
+<text x="694" y="509.4" font-size="15" text-anchor="middle" fill="#142029">10</text>
+<text x="720" y="508" font-size="11.5" text-anchor="start" fill="#54646f" font-style="italic">L</text>
+<rect x="283" y="602" width="46" height="28" rx="2" fill="#ffffff" stroke="#17703d" stroke-width="1.3"/>
+<rect x="286" y="605" width="40" height="22" rx="1" fill="none" stroke="#17703d" stroke-width="1.1"/>
+<text x="280" y="620" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">t<tspan font-size="9.2" dy="2">3</tspan></text>
+<rect x="613" y="614" width="46" height="28" rx="2" fill="#ffffff" stroke="#17703d" stroke-width="1.3"/>
+<rect x="616" y="617" width="40" height="22" rx="1" fill="none" stroke="#17703d" stroke-width="1.1"/>
+<text x="610" y="632" font-size="11.5" text-anchor="end" fill="#54646f" font-style="italic">t<tspan font-size="9.2" dy="2">7</tspan></text>
+<text x="436" y="125" font-size="14" text-anchor="start" fill="#54646f">Start</text>
+<rect x="26" y="668" width="30" height="18" rx="2" fill="#ffffff" stroke="#17703d" stroke-width="1.3"/>
+<rect x="29" y="671" width="24" height="12" rx="1" fill="none" stroke="#17703d" stroke-width="1.1"/>
+<text x="66" y="681.5" font-size="12" text-anchor="start" fill="#142029">double box = SOLVED (an empty one is a primitive problem, cost 0)</text>
+<line x1="41" y1="690" x2="28" y2="708" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round"/>
+<line x1="41" y1="690" x2="54" y2="708" stroke="#5b6b75" stroke-width="1.15" stroke-linecap="round"/>
+<path d="M48.5,699.8 A12,12 0 0 0 33.5,699.8" stroke="#142029" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="703.5" font-size="12" text-anchor="start" fill="#142029">arc across edges = AND (all children needed)</text>
+<text x="41" y="725.5" font-size="10" text-anchor="middle" fill="#54646f" font-style="italic">S, A…</text>
+<text x="66" y="725.5" font-size="12" text-anchor="start" fill="#142029">grey letters: our node names (the book prints only values)</text>
+<text x="26" y="754" font-size="11.5" text-anchor="start" fill="#b42318" font-weight="700">a</text>
+<text x="40" y="754" font-size="11.5" text-anchor="start" fill="#54646f">The book draws no AND arc on D’s two edges to SOLVED boxes; every later frame draws it, and D’s value 2 in the trace needs it.</text>
+<text x="26" y="771" font-size="11.5" text-anchor="start" fill="#b42318" font-weight="700">b</text>
+<text x="40" y="771" font-size="11.5" text-anchor="start" fill="#54646f">The book puts the arrowhead of the 9–7 edge at 7. The traces use 9 as a child of 7; when 9 is expanded, its link back</text>
+<text x="26" y="788" font-size="11.5" text-anchor="start" fill="#54646f">to 7 leads to an ancestor and is discarded as a loop. Hence both arrowheads here.</text>
+</svg>

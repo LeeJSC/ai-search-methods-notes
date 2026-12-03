@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="929" height="908" viewBox="0 0 929 908" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Algorithm card: AO*">
+<title>Algorithm card: AO*</title>
+<rect width="929" height="908" fill="#ffffff"/>
+<rect x="6" y="6" width="916.8" height="896" rx="12" fill="#ffffff" stroke="#5b6b75" stroke-width="1.2"/>
+<path d="M6,52 V18 a12,12 0 0 1 12,-12 H910.8 a12,12 0 0 1 12,12 V52 Z" fill="#d3edf2"/>
+<line x1="6" y1="52" x2="922.8" y2="52" stroke="#5b6b75" stroke-width="1"/>
+<text x="22" y="34" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="14.5" font-weight="700" fill="#142029" xml:space="preserve"><tspan>AO*(start, Futility)</tspan></text>
+<text x="491.8" y="34" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// Futility: the dearest solution we would accept</tspan></text>
+<text x="38.2" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">1</text>
+<text x="54.4" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>G ← {start}</tspan></text>
+<text x="524.2" y="82.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// one explicit graph replaces OPEN and CLOSED</tspan></text>
+<text x="38.2" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">2</text>
+<text x="54.4" y="106.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>h(start) ← heuristic estimate of start</tspan></text>
+<text x="38.2" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">3</text>
+<text x="54.4" y="130.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>while start is not SOLVED and h(start) ≤ Futility</tspan></text>
+<text x="38.2" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">4</text>
+<text x="86.8" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"></text>
+<text x="86.8" y="154.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// forward phase: refine the best partial solution found so far</tspan></text>
+<text x="38.2" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">5</text>
+<text x="86.8" y="178.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>U ← unexpanded, unsolved nodes reached from start along marked connectors</tspan></text>
+<text x="38.2" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">6</text>
+<text x="86.8" y="202.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>n ← any member of U</tspan></text>
+<text x="38.2" y="226.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">7</text>
+<text x="86.8" y="226.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>options ← successors of n, grouped into connectors</tspan></text>
+<text x="524.2" y="226.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// AO*&#x27;s MoveGen</tspan></text>
+<text x="38.2" y="250.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">8</text>
+<text x="86.8" y="250.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>if options is empty</tspan></text>
+<text x="38.2" y="274.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">9</text>
+<text x="119.2" y="274.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>h(n) ← Futility</tspan></text>
+<text x="524.2" y="274.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// dead end: n cannot be solved</tspan></text>
+<text x="38.2" y="298.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">10</text>
+<text x="86.8" y="298.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>else</tspan></text>
+<text x="38.2" y="322.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">11</text>
+<text x="119.2" y="322.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>discard every connector that contains n or an ancestor of n</tspan></text>
+<text x="613.3" y="322.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// loop check</tspan></text>
+<text x="38.2" y="346.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">12</text>
+<text x="119.2" y="346.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>for each child s in the remaining connectors</tspan></text>
+<text x="38.2" y="370.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">13</text>
+<text x="151.6" y="370.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>make n a parent of s</tspan></text>
+<text x="38.2" y="394.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">14</text>
+<text x="151.6" y="394.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>if s is not yet in G</tspan></text>
+<text x="524.2" y="394.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// a node already in G is shared, not copied</tspan></text>
+<text x="38.2" y="418.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">15</text>
+<text x="184" y="418.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>add s to G</tspan></text>
+<text x="38.2" y="442.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">16</text>
+<text x="184" y="442.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>if s is primitive</tspan></text>
+<text x="38.2" y="466.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">17</text>
+<text x="216.4" y="466.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>label s SOLVED;  h(s) ← cost of s</tspan></text>
+<text x="524.2" y="466.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// often 0</tspan></text>
+<text x="38.2" y="490.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">18</text>
+<text x="184" y="490.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>else</tspan></text>
+<text x="38.2" y="514.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">19</text>
+<text x="216.4" y="514.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>h(s) ← heuristic estimate of s</tspan></text>
+<text x="38.2" y="538.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">20</text>
+<text x="86.8" y="538.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"></text>
+<text x="86.8" y="538.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// backward phase: bring the values above n up to date</tspan></text>
+<text x="38.2" y="562.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">21</text>
+<text x="86.8" y="562.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>M ← {n}</tspan></text>
+<text x="524.2" y="562.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// nodes whose value may now be stale</tspan></text>
+<text x="38.2" y="586.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">22</text>
+<text x="86.8" y="586.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>while M is not empty</tspan></text>
+<text x="38.2" y="610.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">23</text>
+<text x="119.2" y="610.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>d ← the deepest node in M;  remove d from M</tspan></text>
+<text x="38.2" y="634.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">24</text>
+<text x="119.2" y="634.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>h(d) ← min over connectors c of d of  Σ_{s ∈ c} ( k(d, s) + h(s) )</tspan></text>
+<text x="38.2" y="658.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">25</text>
+<text x="119.2" y="658.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>mark the connector of d that gives this minimum</tspan></text>
+<text x="38.2" y="682.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">26</text>
+<text x="119.2" y="682.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>if every child on the marked connector of d is SOLVED</tspan></text>
+<text x="38.2" y="706.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">27</text>
+<text x="151.6" y="706.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>label d SOLVED</tspan></text>
+<text x="38.2" y="730.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">28</text>
+<text x="119.2" y="730.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>if d = n, or h(d) or the SOLVED label of d has changed</tspan></text>
+<text x="572.8" y="730.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#0b7285" xml:space="preserve"><tspan>// n always counts: it was just expanded</tspan></text>
+<text x="38.2" y="754.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">29</text>
+<text x="151.6" y="754.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>M ← M ∪ parents(d)</tspan></text>
+<text x="38.2" y="778.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">30</text>
+<text x="54.4" y="778.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>if start is SOLVED</tspan></text>
+<text x="38.2" y="802.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">31</text>
+<text x="86.8" y="802.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>return the marked subgraph hanging from start</tspan></text>
+<text x="38.2" y="826.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">32</text>
+<text x="54.4" y="826.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>else</tspan></text>
+<text x="38.2" y="850.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#54646f" text-anchor="end">33</text>
+<text x="86.8" y="850.7" font-family="IBM Plex Mono, Consolas, Menlo, monospace" font-size="13.5" fill="#142029" xml:space="preserve"><tspan>return FAILURE</tspan></text>
+<text x="22" y="886" font-size="12" fill="#54646f">Our own-words pseudocode from the course notes; it follows Khemani Fig 6.9 (p. 224) but is not the book’s text.</text>
+</svg>

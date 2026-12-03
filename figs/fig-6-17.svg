@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6_17-t f6_17-d">
+<title id="f6_17-t">An XCON rule, structure</title>
+<desc id="f6_17-d">Card for XCON rule DISTRIBUTE-MB-DEVICES-3 in our words: if the active context is distributing massbus devices, an unassigned single-port disk drive exists, no dual-port drive is unassigned, the number of devices per massbus is known, some massbus has a drive and should take more, and the needed cable type is known, then assign the drive to that massbus.</desc>
+<defs><marker id="f6_17-ln" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#5b6b75"/></marker><marker id="f6_17-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#142029"/></marker><marker id="f6_17-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#0b7285"/></marker><marker id="f6_17-org" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b45309"/></marker><marker id="f6_17-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b42318"/></marker></defs>
+<rect x="0" y="0" width="900" height="490" fill="#ffffff"/>
+<text x="30" y="38" font-size="18" fill="#142029" font-weight="600">XCON constraint rule: what it tests and what it does</text>
+<text x="30" y="62" font-size="13" fill="#54646f">Structure of the rule in our own words (paraphrase; conditions numbered by us).</text>
+<rect x="30" y="84" width="840" height="40" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.2" rx="6"/>
+<text x="46" y="110" font-size="13" fill="#54646f">rule name</text>
+<text x="150" y="110" font-size="16" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">DISTRIBUTE-MB-DEVICES-3</text>
+<rect x="30" y="150" width="840" height="38" fill="#f6f9fb" stroke="none" stroke-width="0"/>
+<text x="48" y="175" font-size="15" fill="#0b7285" font-weight="700">IF</text>
+<circle cx="112" cy="169" r="11" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="112" y="174" font-size="13" fill="#0b7285" text-anchor="middle" font-weight="600">1</text>
+<text x="136" y="175" font-size="15" fill="#142029">the active context is “distribute the massbus devices”</text>
+<rect x="757.4" y="158" width="96.6" height="22" fill="#fbead6" stroke="#b45309" stroke-width="1" rx="11"/>
+<text x="805.7" y="173" font-size="12" fill="#b45309" text-anchor="middle">context test</text>
+<text x="48" y="213" font-size="15" fill="#0b7285" font-weight="700">and</text>
+<circle cx="112" cy="207" r="11" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="112" y="212" font-size="13" fill="#0b7285" text-anchor="middle" font-weight="600">2</text>
+<text x="136" y="213" font-size="15" fill="#142029">some single-port disk drive is not yet assigned to a massbus</text>
+<rect x="30" y="226" width="840" height="38" fill="#f6f9fb" stroke="none" stroke-width="0"/>
+<text x="48" y="251" font-size="15" fill="#0b7285" font-weight="700">and</text>
+<circle cx="112" cy="245" r="11" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="112" y="250" font-size="13" fill="#0b7285" text-anchor="middle" font-weight="600">3</text>
+<text x="136" y="251" font-size="15" fill="#142029">no dual-port disk drive is still unassigned</text>
+<rect x="723.8" y="234" width="130.2" height="22" fill="#fbead6" stroke="#b45309" stroke-width="1" rx="11"/>
+<text x="788.9" y="249" font-size="12" fill="#b45309" text-anchor="middle">negated condition</text>
+<text x="48" y="289" font-size="15" fill="#0b7285" font-weight="700">and</text>
+<circle cx="112" cy="283" r="11" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="112" y="288" font-size="13" fill="#0b7285" text-anchor="middle" font-weight="600">4</text>
+<text x="136" y="289" font-size="15" fill="#142029">it is known how many devices each massbus should support</text>
+<rect x="30" y="302" width="840" height="38" fill="#f6f9fb" stroke="none" stroke-width="0"/>
+<text x="48" y="327" font-size="15" fill="#0b7285" font-weight="700">and</text>
+<circle cx="112" cy="321" r="11" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="112" y="326" font-size="13" fill="#0b7285" text-anchor="middle" font-weight="600">5</text>
+<text x="136" y="327" font-size="15" fill="#142029">some massbus already has at least one disk drive and should take more</text>
+<text x="48" y="365" font-size="15" fill="#0b7285" font-weight="700">and</text>
+<circle cx="112" cy="359" r="11" fill="#d3edf2" stroke="#0b7285" stroke-width="1.2"/>
+<text x="112" y="364" font-size="13" fill="#0b7285" text-anchor="middle" font-weight="600">6</text>
+<text x="136" y="365" font-size="15" fill="#142029">the cable type needed to join the drive to the device before it is known</text>
+<rect x="30" y="150" width="840" height="228" fill="none" stroke="#5b6b75" stroke-width="1.2" rx="4"/>
+<text x="854" y="146" font-size="12" fill="#54646f" text-anchor="end" font-style="italic">all six must hold (AND)</text>
+<line x1="70" y1="382" x2="70" y2="398" stroke="#5b6b75" stroke-width="1.6" marker-end="url(#f6_17-ln)"/>
+<rect x="30" y="402" width="840" height="44" fill="#e3f1e8" stroke="#17703d" stroke-width="1.4" rx="6"/>
+<text x="48" y="430" font-size="15" fill="#17703d" font-weight="700">THEN</text>
+<text x="136" y="430" font-size="15" fill="#142029">assign that disk drive to that massbus</text>
+<text x="30" y="472" font-size="12" fill="#54646f" font-style="italic">The book prints the rule as an English sentence list; this card keeps only its structure.</text>
+</svg>

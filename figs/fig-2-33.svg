@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f2_33-t f2_33-d">
+<title id="f2_33-t">A small search tree</title>
+<desc id="f2_33-d">Tree rooted at A with 20 nodes; goal nodes G, J and R are filled black. Children are searched left to right.</desc>
+<defs><marker id="f2_33a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f2_33m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f2_33t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f2_33o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f2_33r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker><marker id="f2_33sa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f2_33sm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f2_33st" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f2_33so" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="760" height="520" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="16" text-anchor="start" fill="#142029" font-weight="600">A small search tree for exercises</text>
+<text x="20.0" y="50.0" font-size="12" text-anchor="start" fill="#54646f">Root A; filled nodes G, J and R are goal nodes; children are visited left to right</text>
+<line x1="384.2" y1="90.5" x2="295.8" y2="149.5" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="415.8" y1="90.5" x2="504.2" y2="149.5" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="263.7" y1="169.8" x2="146.3" y2="240.2" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="268.3" y1="175.0" x2="221.7" y2="235.0" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="289.2" y1="176.6" x2="320.8" y2="233.4" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="510.8" y1="176.6" x2="479.2" y2="233.4" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="531.7" y1="175.0" x2="578.3" y2="235.0" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="123.1" y1="267.7" x2="101.9" y2="322.3" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="138.5" y1="267.0" x2="166.5" y2="323.0" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="323.1" y1="267.7" x2="301.9" y2="322.3" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="338.5" y1="267.0" x2="366.5" y2="323.0" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="581.5" y1="267.0" x2="553.5" y2="323.0" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="598.5" y1="267.0" x2="626.5" y2="323.0" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="87.3" y1="357.4" x2="62.7" y2="412.6" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="102.7" y1="357.4" x2="127.3" y2="412.6" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="287.3" y1="357.4" x2="262.7" y2="412.6" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="302.7" y1="357.4" x2="327.3" y2="412.6" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="627.3" y1="357.4" x2="602.7" y2="412.6" stroke="#5b6b75" stroke-width="1.5"/>
+<line x1="642.7" y1="357.4" x2="667.3" y2="412.6" stroke="#5b6b75" stroke-width="1.5"/>
+<circle cx="400.0" cy="80.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="3.2"/>
+<text x="400.0" y="85.4" font-size="15" text-anchor="middle" fill="#142029">A</text>
+<circle cx="280.0" cy="160.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="280.0" y="165.4" font-size="15" text-anchor="middle" fill="#142029">B</text>
+<circle cx="520.0" cy="160.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="520.0" y="165.4" font-size="15" text-anchor="middle" fill="#142029">C</text>
+<circle cx="130.0" cy="250.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="130.0" y="255.4" font-size="15" text-anchor="middle" fill="#142029">D</text>
+<circle cx="210.0" cy="250.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="210.0" y="255.4" font-size="15" text-anchor="middle" fill="#142029">E</text>
+<circle cx="330.0" cy="250.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="330.0" y="255.4" font-size="15" text-anchor="middle" fill="#142029">F</text>
+<circle cx="470.0" cy="250.0" r="19" fill="#142029" stroke="#142029" stroke-width="1.4"/>
+<text x="470.0" y="255.4" font-size="15" text-anchor="middle" fill="#ffffff">G</text>
+<circle cx="590.0" cy="250.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="590.0" y="255.4" font-size="15" text-anchor="middle" fill="#142029">H</text>
+<circle cx="95.0" cy="340.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="95.0" y="345.4" font-size="15" text-anchor="middle" fill="#142029">I</text>
+<circle cx="175.0" cy="340.0" r="19" fill="#142029" stroke="#142029" stroke-width="1.4"/>
+<text x="175.0" y="345.4" font-size="15" text-anchor="middle" fill="#ffffff">J</text>
+<circle cx="295.0" cy="340.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="295.0" y="345.4" font-size="15" text-anchor="middle" fill="#142029">K</text>
+<circle cx="375.0" cy="340.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="375.0" y="345.4" font-size="15" text-anchor="middle" fill="#142029">L</text>
+<circle cx="545.0" cy="340.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="545.0" y="345.4" font-size="15" text-anchor="middle" fill="#142029">M</text>
+<circle cx="635.0" cy="340.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="635.0" y="345.4" font-size="15" text-anchor="middle" fill="#142029">N</text>
+<circle cx="55.0" cy="430.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="55.0" y="435.4" font-size="15" text-anchor="middle" fill="#142029">O</text>
+<circle cx="135.0" cy="430.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="135.0" y="435.4" font-size="15" text-anchor="middle" fill="#142029">P</text>
+<circle cx="255.0" cy="430.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="255.0" y="435.4" font-size="15" text-anchor="middle" fill="#142029">Q</text>
+<circle cx="335.0" cy="430.0" r="19" fill="#142029" stroke="#142029" stroke-width="1.4"/>
+<text x="335.0" y="435.4" font-size="15" text-anchor="middle" fill="#ffffff">R</text>
+<circle cx="595.0" cy="430.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="595.0" y="435.4" font-size="15" text-anchor="middle" fill="#142029">S</text>
+<circle cx="675.0" cy="430.0" r="19" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="675.0" y="435.4" font-size="15" text-anchor="middle" fill="#142029">T</text>
+<circle cx="560.0" cy="470.0" r="9" fill="#142029" stroke="#142029" stroke-width="1.4"/>
+<text x="579.0" y="474.0" font-size="12" text-anchor="start" fill="#142029">goal node</text>
+<circle cx="560.0" cy="496.0" r="9" fill="#ffffff" stroke="#142029" stroke-width="3.2"/>
+<text x="579.0" y="500.0" font-size="12" text-anchor="start" fill="#142029">root (start)</text>
+</svg>

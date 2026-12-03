@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f2_12-t f2_12-d">
+<title id="f2_12-t">Visibility in a maze</title>
+<desc id="f2_12-d">Top view of a maze: at the current junction four corridors are visible; one leads to a second junction whose further corridors, drawn dashed, become visible only on arrival.</desc>
+<defs><marker id="f2_12a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f2_12m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f2_12t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f2_12o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f2_12r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker><marker id="f2_12sa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f2_12sm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f2_12st" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f2_12so" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="720" height="470" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="16" text-anchor="start" fill="#142029" font-weight="600">Inside a maze you see only the next options</text>
+<text x="20.0" y="50.0" font-size="12" text-anchor="start" fill="#54646f">At a junction only its own corridors are visible; what lies beyond appears only after you choose one</text>
+<rect x="30.0" y="70.0" width="660.0" height="340.0" rx="10" fill="#dfe5e9" stroke="none" stroke-width="0"/>
+<path d="M470,150 V70" fill="none" stroke="#142029" stroke-width="40" stroke-dasharray="7 5"/>
+<path d="M470,150 H690" fill="none" stroke="#142029" stroke-width="40" stroke-dasharray="7 5"/>
+<path d="M470,150 H380 V70" fill="none" stroke="#142029" stroke-width="40" stroke-dasharray="7 5"/>
+<path d="M300,300 H60" fill="none" stroke="#142029" stroke-width="40"/>
+<path d="M300,300 V410" fill="none" stroke="#142029" stroke-width="40"/>
+<path d="M300,300 H470 V150" fill="none" stroke="#142029" stroke-width="40"/>
+<path d="M300,300 V160 H170 V70" fill="none" stroke="#142029" stroke-width="40"/>
+<path d="M470,150 V70" fill="none" stroke="#ffffff" stroke-width="36"/>
+<path d="M470,150 H690" fill="none" stroke="#ffffff" stroke-width="36"/>
+<path d="M470,150 H380 V70" fill="none" stroke="#ffffff" stroke-width="36"/>
+<path d="M300,300 H60" fill="none" stroke="#ffffff" stroke-width="36"/>
+<path d="M300,300 V410" fill="none" stroke="#ffffff" stroke-width="36"/>
+<path d="M300,300 H470 V150" fill="none" stroke="#ffffff" stroke-width="36"/>
+<path d="M300,300 V160 H170 V70" fill="none" stroke="#ffffff" stroke-width="36"/>
+<rect x="30" y="70" width="660" height="340" rx="10" fill="none" stroke="#5b6b75" stroke-width="1.2"/>
+<circle cx="300.0" cy="300.0" r="9" fill="#0b7285" stroke="#0b7285" stroke-width="1.5"/>
+<text x="330.0" y="336.0" font-size="12.5" text-anchor="start" fill="#0b7285" font-weight="600">you are here</text>
+<circle cx="470.0" cy="150.0" r="7" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="498.0" y="194.0" font-size="12.5" text-anchor="start" fill="#b45309" font-weight="600">next junction</text>
+<line x1="40.0" y1="440.0" x2="80.0" y2="440.0" stroke="#142029" stroke-width="2"/>
+<text x="90.0" y="444.0" font-size="12" text-anchor="start" fill="#142029">walls you can see now</text>
+<line x1="270.0" y1="440.0" x2="310.0" y2="440.0" stroke="#142029" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="320.0" y="444.0" font-size="12" text-anchor="start" fill="#142029">corridors revealed only after reaching the next junction</text>
+</svg>

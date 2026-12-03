@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 950" width="1100" height="950" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6_22-t f6_22-d">
+<title id="f6_22-t">Rete net for the blocks rules</title>
+<desc id="f6_22-d">Alpha tree under token in: class = base, side, block, top, each refined by attribute tests down to block = &lt;x&gt; memories; class = block leads to name = &lt;x&gt;. Beta joins: name with top point, spherical and flat; base area 1 circle with black side; base area &gt; 1 circle with 90-degree curved side; then greenPyramid, wand, dome and cylinder joins. Memories hold recency numbers; the conflict set has greenPyramid with &lt;x&gt; = A (11 6 1 5) and cylinder with &lt;x&gt; = B (9 2 10 12).</desc>
+<defs><marker id="f6_22-ln" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#5b6b75"/></marker><marker id="f6_22-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#142029"/></marker><marker id="f6_22-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#0b7285"/></marker><marker id="f6_22-org" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b45309"/></marker><marker id="f6_22-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b42318"/></marker></defs>
+<rect x="0" y="0" width="1100" height="950" fill="#ffffff"/>
+<g transform="scale(0.785)">
+<line x1="655.6" y1="64.4" x2="343.4" y2="158.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="696.4" y1="66.2" x2="629.3" y2="155.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="725.8" y1="66.2" x2="825.4" y2="180.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="760.9" y1="66.2" x2="1076.3" y2="178.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="268.7" y1="196.2" x2="203.9" y2="300.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="290.5" y1="196.2" x2="348.9" y2="296.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="185.2" y1="338.2" x2="141.8" y2="454.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="199.7" y1="338.2" x2="248.7" y2="454.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="361.5" y1="334.2" x2="364.4" y2="370.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="131.9" y1="516.6" x2="141.8" y2="673.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="259.2" y1="516.6" x2="251.7" y2="598.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="367.9" y1="432.6" x2="371.4" y2="548.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="605.4" y1="193.2" x2="563.2" y2="272.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="630.3" y1="193.2" x2="693.9" y2="268.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="550.4" y1="310.2" x2="537.5" y2="400.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="569.2" y1="310.2" x2="647.9" y2="398.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="537.6" y1="462.6" x2="543.3" y2="500.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="676.6" y1="460.6" x2="677.4" y2="505.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="533.1" y1="562.6" x2="514.4" y2="600.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="680.5" y1="567.6" x2="686.4" y2="640.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="720" y1="306.2" x2="805.7" y2="462.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="828.9" y1="524.6" x2="841.3" y2="588.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="846.2" y1="218.2" x2="888.6" y2="400.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1114.7" y1="216.2" x2="1038.6" y2="306.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1132.9" y1="216.2" x2="1152" y2="335.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1146.1" y1="216.2" x2="1272.1" y2="358.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1021.4" y1="368.6" x2="1044.1" y2="442.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1154.1" y1="397.6" x2="1143.8" y2="505.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1298" y1="420.6" x2="1288.3" y2="568.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="897.7" y1="438.2" x2="956" y2="665.9" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1043.2" y1="480.2" x2="972.9" y2="666.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="906.8" y1="438.2" x2="1088.1" y2="677.7" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1138.2" y1="543.2" x2="1110.8" y2="672.6" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="915.1" y1="438.2" x2="1200.4" y2="672.2" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1275.4" y1="606.2" x2="1237" y2="666.4" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="376.9" y1="586.2" x2="414.7" y2="725" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="493.6" y1="638.2" x2="436.9" y2="728.3" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="307.8" y1="636.2" x2="866.3" y2="811.6" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="849.1" y1="626.2" x2="886.8" y2="792.7" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="167" y1="711.2" x2="334.7" y2="838.1" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="657.2" y1="678.2" x2="381.1" y2="840.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="936.9" y1="700" x2="384.1" y2="847.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="446.6" y1="763" x2="599.4" y2="831.5" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="938.3" y1="704" x2="650.6" y2="831.6" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="909.1" y1="841.6" x2="958.3" y2="907.6" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1091.7" y1="723.5" x2="988.8" y2="905.6" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="919.3" y1="826.1" x2="1122.7" y2="873.6" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1212.4" y1="715.2" x2="1159.9" y2="853.8" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="349.4" y1="880.9" x2="330.8" y2="945" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="624.6" y1="870" x2="622.2" y2="1057" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="973.8" y1="957" x2="970.6" y2="1027" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<line x1="1148.3" y1="906.9" x2="1143.8" y2="979" stroke="#142029" stroke-width="1.5" marker-end="url(#f6_22-ink)"/>
+<rect x="655.6" y="29.8" width="108.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="710" y="55.6" font-size="21" fill="#142029" text-anchor="middle">token in</text>
+<rect x="203" y="159.8" width="154.1" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="280" y="185.6" font-size="21" fill="#142029" text-anchor="middle">class = base</text>
+<rect x="538" y="156.8" width="154.1" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="615" y="182.6" font-size="21" fill="#142029" text-anchor="middle">class = side</text>
+<rect x="759.3" y="181.8" width="165.4" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="842" y="207.6" font-size="21" fill="#142029" text-anchor="middle">class = block</text>
+<rect x="1058.6" y="179.8" width="142.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="1130" y="205.6" font-size="21" fill="#142029" text-anchor="middle">class = top</text>
+<rect x="137.6" y="301.8" width="108.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="192" y="327.6" font-size="21" fill="#142029" text-anchor="middle">area &gt; 1</text>
+<rect x="305.6" y="297.8" width="108.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="360" y="323.6" font-size="21" fill="#142029" text-anchor="middle">area = 1</text>
+<rect x="81.3" y="455.4" width="97.4" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="130" y="481.2" font-size="21" fill="#142029" text-anchor="middle">shape =</text><text x="130" y="505.9" font-size="21" fill="#142029" text-anchor="middle">square</text>
+<rect x="213.3" y="455.4" width="97.4" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="262" y="481.2" font-size="21" fill="#142029" text-anchor="middle">shape =</text><text x="262" y="505.9" font-size="21" fill="#142029" text-anchor="middle">circle</text>
+<rect x="318.3" y="371.4" width="97.4" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="367" y="397.2" font-size="21" fill="#142029" text-anchor="middle">shape =</text><text x="367" y="421.9" font-size="21" fill="#142029" text-anchor="middle">circle</text>
+<rect x="71.6" y="674.8" width="142.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="143" y="700.6" font-size="21" fill="#142029" text-anchor="middle">block = &lt;x&gt;</text>
+<rect x="178.6" y="599.8" width="142.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="250" y="625.6" font-size="21" fill="#142029" text-anchor="middle">block = &lt;x&gt;</text>
+<rect x="300.6" y="549.8" width="142.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="372" y="575.6" font-size="21" fill="#142029" text-anchor="middle">block = &lt;x&gt;</text>
+<rect x="487.3" y="273.8" width="131.4" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="553" y="299.6" font-size="21" fill="#142029" text-anchor="middle">angle &lt; 90</text>
+<rect x="644.3" y="269.8" width="131.4" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="710" y="295.6" font-size="21" fill="#142029" text-anchor="middle">angle = 90</text>
+<rect x="473" y="401.4" width="120.1" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="533" y="427.2" font-size="21" fill="#142029" text-anchor="middle">surface =</text><text x="533" y="451.9" font-size="21" fill="#142029" text-anchor="middle">curved</text>
+<rect x="616" y="399.4" width="120.1" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="676" y="425.2" font-size="21" fill="#142029" text-anchor="middle">surface =</text><text x="676" y="449.9" font-size="21" fill="#142029" text-anchor="middle">plane</text>
+<rect x="493.6" y="501.4" width="108.7" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="548" y="527.2" font-size="21" fill="#142029" text-anchor="middle">colour =</text><text x="548" y="551.9" font-size="21" fill="#142029" text-anchor="middle">black</text>
+<rect x="623.6" y="506.4" width="108.7" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="678" y="532.2" font-size="21" fill="#142029" text-anchor="middle">colour =</text><text x="678" y="556.9" font-size="21" fill="#142029" text-anchor="middle">green</text>
+<rect x="433.6" y="601.8" width="142.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="505" y="627.6" font-size="21" fill="#142029" text-anchor="middle">block = &lt;x&gt;</text>
+<rect x="616.6" y="641.8" width="142.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="688" y="667.6" font-size="21" fill="#142029" text-anchor="middle">block = &lt;x&gt;</text>
+<rect x="763" y="463.4" width="120.1" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="823" y="489.2" font-size="21" fill="#142029" text-anchor="middle">surface =</text><text x="823" y="514" font-size="21" fill="#142029" text-anchor="middle">curved</text>
+<rect x="773.6" y="589.8" width="142.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="845" y="615.6" font-size="21" fill="#142029" text-anchor="middle">block = &lt;x&gt;</text>
+<rect x="827.3" y="401.8" width="131.4" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="893" y="427.6" font-size="21" fill="#142029" text-anchor="middle">name = &lt;x&gt;</text>
+<rect x="952" y="307.4" width="120.1" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="1012" y="333.2" font-size="21" fill="#142029" text-anchor="middle">surface =</text><text x="1012" y="357.9" font-size="21" fill="#142029" text-anchor="middle">point</text>
+<rect x="1097" y="336.4" width="120.1" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="1157" y="362.2" font-size="21" fill="#142029" text-anchor="middle">surface =</text><text x="1157" y="386.9" font-size="21" fill="#142029" text-anchor="middle">spherical</text>
+<rect x="1240" y="359.4" width="120.1" height="61.1" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="1300" y="385.2" font-size="21" fill="#142029" text-anchor="middle">surface =</text><text x="1300" y="409.9" font-size="21" fill="#142029" text-anchor="middle">flat</text>
+<rect x="978.6" y="443.8" width="142.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="1050" y="469.6" font-size="21" fill="#142029" text-anchor="middle">block = &lt;x&gt;</text>
+<rect x="1070.6" y="506.8" width="142.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="1142" y="532.6" font-size="21" fill="#142029" text-anchor="middle">block = &lt;x&gt;</text>
+<rect x="1215.6" y="569.8" width="142.7" height="36.3" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/><text x="1287" y="595.6" font-size="21" fill="#142029" text-anchor="middle">block = &lt;x&gt;</text>
+<circle cx="963" cy="693" r="27" fill="#c9d3da" stroke="#142029" stroke-width="1.8"/>
+<circle cx="1105" cy="700" r="27" fill="#c9d3da" stroke="#142029" stroke-width="1.8"/>
+<circle cx="1222" cy="690" r="27" fill="#c9d3da" stroke="#142029" stroke-width="1.8"/>
+<circle cx="422" cy="752" r="27" fill="#c9d3da" stroke="#142029" stroke-width="1.8"/>
+<circle cx="893" cy="820" r="27" fill="#c9d3da" stroke="#142029" stroke-width="1.8"/>
+<circle cx="357" cy="855" r="27" fill="#c9d3da" stroke="#142029" stroke-width="1.8"/>
+<circle cx="625" cy="843" r="27" fill="#c9d3da" stroke="#142029" stroke-width="1.8"/>
+<circle cx="975" cy="930" r="27" fill="#c9d3da" stroke="#142029" stroke-width="1.8"/>
+<circle cx="1150" cy="880" r="27" fill="#c9d3da" stroke="#142029" stroke-width="1.8"/>
+<text x="327" y="965" font-size="22" fill="#142029" text-anchor="middle" font-weight="600">greenPyramid rule</text>
+<text x="622" y="1077" font-size="22" fill="#142029" text-anchor="middle" font-weight="600">wand rule</text>
+<text x="970" y="1047" font-size="22" fill="#142029" text-anchor="middle" font-weight="600">dome rule</text>
+<text x="1143" y="999" font-size="22" fill="#142029" text-anchor="middle" font-weight="600">cylinder rule</text>
+<rect x="997.7" y="481.4" width="28.6" height="33.3" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="1012" y="505.6" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">7</text>
+<rect x="882.4" y="651.4" width="41.2" height="33.3" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="903" y="675.6" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">12</text>
+<rect x="941.4" y="726.4" width="41.2" height="33.3" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="962" y="750.6" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">13</text>
+<rect x="1012.4" y="643.4" width="41.2" height="33.3" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="1033" y="667.6" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11</text>
+<rect x="1024.4" y="699.4" width="41.2" height="33.3" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="1045" y="723.6" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">12</text>
+<rect x="1089.4" y="741.4" width="41.2" height="33.3" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="1110" y="765.6" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">13</text>
+<rect x="1261.4" y="651.4" width="41.2" height="33.3" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="1282" y="675.6" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11</text>
+<rect x="1275.4" y="709.4" width="41.2" height="33.3" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="1296" y="733.6" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">13</text>
+<rect x="665.9" y="769.7" width="104.2" height="60.6" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="718" y="793.9" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11  6</text><text x="718" y="821.2" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;x&gt; = A</text>
+<rect x="463.9" y="829.7" width="104.2" height="60.6" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="516" y="853.9" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">4  3</text><text x="516" y="881.2" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;x&gt; = C</text>
+<rect x="193.9" y="845.7" width="104.2" height="60.6" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="246" y="869.9" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">4  13*</text><text x="246" y="897.2" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;x&gt; = D</text>
+<rect x="651.9" y="881.7" width="104.2" height="60.6" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="704" y="905.9" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">8  13</text><text x="704" y="933.2" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;x&gt; = D</text>
+<rect x="819.9" y="913.7" width="104.2" height="60.6" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="872" y="937.9" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">9  2</text><text x="872" y="965.2" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;x&gt; = B</text>
+<rect x="267.7" y="999.7" width="154.6" height="60.6" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="345" y="1023.9" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;x&gt; = A</text><text x="345" y="1051.2" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11  6  1  5</text>
+<rect x="1151.4" y="1014.7" width="167.2" height="60.6" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/><text x="1235" y="1038.9" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">9  2  10  12</text><text x="1235" y="1066.2" font-size="21" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;x&gt; = B</text>
+<line x1="112" y1="975" x2="290" y2="1040" stroke="#0b7285" stroke-width="1.8"/>
+<line x1="1040" y1="1092" x2="1160" y2="1048" stroke="#0b7285" stroke-width="1.8"/>
+<rect x="30" y="954" width="164" height="42" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8" rx="14"/>
+<text x="112" y="982" font-size="21" fill="#0b7285" text-anchor="middle" font-weight="600">Conflict Set</text>
+<rect x="958" y="1071" width="164" height="42" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8" rx="14"/>
+<text x="1040" y="1099" font-size="21" fill="#0b7285" text-anchor="middle" font-weight="600">Conflict Set</text>
+<text x="40" y="1118" font-size="21" fill="#142029" font-weight="700">All joins test equality of variable &lt;x&gt;</text>
+<rect x="40" y="1144" width="40" height="24" fill="#ffffff" stroke="#142029" stroke-width="1.8" rx="2"/>
+<text x="90" y="1162" font-size="19" fill="#54646f">alpha node (one test)</text>
+<circle cx="330" cy="1156" r="13" fill="#c9d3da" stroke="#142029" stroke-width="1.8"/>
+<text x="352" y="1162" font-size="19" fill="#54646f">beta (join) node</text>
+<rect x="530" y="1144" width="40" height="24" fill="#fdf0c8" stroke="#b45309" stroke-width="1" rx="2"/>
+<text x="580" y="1162" font-size="19" fill="#54646f">WMEs (recency numbers) held at a node</text>
+<text x="40" y="1198" font-size="17" fill="#54646f" font-style="italic">* printed as “4 13”; tracing the WMEs gives 8 13 (as at the wand join).  The arrow from name = &lt;x&gt; to the flat-top join is printed pointing back; drawn here in the flow direction.</text>
+</g>
+</svg>

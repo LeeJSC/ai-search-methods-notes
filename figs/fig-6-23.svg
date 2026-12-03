@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 345" width="780" height="345" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6_23-t f6_23-d">
+<title id="f6_23-t">Ambiguous figure</title>
+<desc id="f6_23-d">Card: the book's young woman / old woman illusion, described in our words, with an original stand-in ambiguous figure (a wire cube whose front face can be read two ways).</desc>
+<defs><marker id="f6_23-ln" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#5b6b75"/></marker><marker id="f6_23-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#142029"/></marker><marker id="f6_23-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#0b7285"/></marker><marker id="f6_23-org" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b45309"/></marker><marker id="f6_23-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b42318"/></marker></defs>
+<rect x="0" y="0" width="780" height="345" fill="#ffffff"/>
+<polygon points="70,110 210,110 210,250 70,250" fill="#d3edf2" fill-opacity="0.55" stroke="none"/>
+<polygon points="132,48 272,48 272,188 132,188" fill="#fbead6" fill-opacity="0.55" stroke="none"/>
+<line x1="70" y1="110" x2="210" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="132" y1="48" x2="272" y2="48" stroke="#142029" stroke-width="2"/>
+<line x1="70" y1="110" x2="132" y2="48" stroke="#142029" stroke-width="2"/>
+<line x1="210" y1="110" x2="210" y2="250" stroke="#142029" stroke-width="2"/>
+<line x1="272" y1="48" x2="272" y2="188" stroke="#142029" stroke-width="2"/>
+<line x1="210" y1="110" x2="272" y2="48" stroke="#142029" stroke-width="2"/>
+<line x1="210" y1="250" x2="70" y2="250" stroke="#142029" stroke-width="2"/>
+<line x1="272" y1="188" x2="132" y2="188" stroke="#142029" stroke-width="2"/>
+<line x1="210" y1="250" x2="272" y2="188" stroke="#142029" stroke-width="2"/>
+<line x1="70" y1="250" x2="70" y2="110" stroke="#142029" stroke-width="2"/>
+<line x1="132" y1="188" x2="132" y2="48" stroke="#142029" stroke-width="2"/>
+<line x1="70" y1="250" x2="132" y2="188" stroke="#142029" stroke-width="2"/>
+<text x="171" y="290" font-size="14" fill="#54646f" text-anchor="middle" font-style="italic">one drawing, two readings</text>
+<text x="340" y="52" font-size="19" fill="#142029" font-weight="600">Ambiguous picture</text>
+<text x="340" y="86" font-size="15" fill="#142029">The book shows a classic photo-like illusion that can be</text>
+<text x="340" y="108" font-size="15" fill="#142029">seen either as a young woman or as an old woman.</text>
+<text x="340" y="130" font-size="15" fill="#142029"></text>
+<text x="340" y="152" font-size="15" fill="#142029">The image on the eye never changes; what flips is the</text>
+<text x="340" y="174" font-size="15" fill="#142029">hypothesis the brain is testing. The book uses it as</text>
+<text x="340" y="196" font-size="15" fill="#142029">evidence that vision partly works backward, from an</text>
+<text x="340" y="218" font-size="15" fill="#142029">expected interpretation to the data.</text>
+<text x="340" y="240" font-size="15" fill="#142029"></text>
+<text x="340" y="262" font-size="15" fill="#54646f">Stand-in on the left: a wire cube whose front face can be</text>
+<text x="340" y="284" font-size="15" fill="#54646f">either the teal square or the orange one.</text>
+<text x="30" y="330" font-size="12" fill="#54646f" font-style="italic">Not a copy of the book's picture: it carries no data to examine.</text>
+</svg>

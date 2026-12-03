@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="720" viewBox="0 0 760 720" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f2_1-t f2_1-d">
+<title id="f2_1-t">A decision on the football pitch</title>
+<desc id="f2_1-d">Schematic of one half of a football pitch: player P has the ball; two opponents, the opposing goalkeeper and a teammate are moving as the arrows show.</desc>
+<defs><marker id="f2_1a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f2_1m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f2_1t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f2_1o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f2_1r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker><marker id="f2_1sa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f2_1sm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f2_1st" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f2_1so" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="760" height="720" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="16" text-anchor="start" fill="#142029" font-weight="600">A problem on the football pitch</text>
+<text x="20.0" y="50.0" font-size="12" text-anchor="start" fill="#54646f">Player P has the ball. Which move next? Arrows show where each player is heading</text>
+<rect x="29.0" y="115.0" width="684.0" height="498.0" rx="0" fill="#e9f3ec" stroke="none" stroke-width="0"/>
+<line x1="29.0" y1="115.0" x2="713.0" y2="115.0" stroke="#5b6b75" stroke-width="3"/>
+<line x1="29.0" y1="115.0" x2="29.0" y2="613.0" stroke="#5b6b75" stroke-width="3"/>
+<line x1="713.0" y1="115.0" x2="713.0" y2="613.0" stroke="#5b6b75" stroke-width="3"/>
+<line x1="29.0" y1="550.0" x2="713.0" y2="550.0" stroke="#5b6b75" stroke-width="3"/>
+<path d="M185.0,115.0 V259.0 H554.0 V115.0" fill="none" stroke="#5b6b75" stroke-width="3"/>
+<path d="M245.0,115.0 V163.0 H494.0 V115.0" fill="none" stroke="#5b6b75" stroke-width="3"/>
+<path d="M295.6,259.0 A90.0,90.0 0 0 0 444.0,259.0" fill="none" stroke="#5b6b75" stroke-width="3"/>
+<circle cx="371.0" cy="550.0" r="72.0" fill="none" stroke="#5b6b75" stroke-width="3"/>
+<path d="M65.0,115.0 A36.0,36.0 0 0 1 29.0,151.0" fill="none" stroke="#5b6b75" stroke-width="3"/>
+<path d="M677.0,115.0 A36.0,36.0 0 0 0 713.0,151.0" fill="none" stroke="#5b6b75" stroke-width="3"/>
+<rect x="272.0" y="88.0" width="195.0" height="27.0" rx="1" fill="#ffffff" stroke="#142029" stroke-width="1.6"/>
+<line x1="304.5" y1="88.0" x2="304.5" y2="115.0" stroke="#9aa6ad" stroke-width="0.8"/>
+<line x1="337.0" y1="88.0" x2="337.0" y2="115.0" stroke="#9aa6ad" stroke-width="0.8"/>
+<line x1="369.5" y1="88.0" x2="369.5" y2="115.0" stroke="#9aa6ad" stroke-width="0.8"/>
+<line x1="402.0" y1="88.0" x2="402.0" y2="115.0" stroke="#9aa6ad" stroke-width="0.8"/>
+<line x1="434.5" y1="88.0" x2="434.5" y2="115.0" stroke="#9aa6ad" stroke-width="0.8"/>
+<line x1="272.0" y1="101.5" x2="467.0" y2="101.5" stroke="#9aa6ad" stroke-width="0.8"/>
+<text x="369.5" y="82.0" font-size="11.5" text-anchor="middle" fill="#54646f">opponents’ goal</text>
+<line x1="240.8" y1="220.0" x2="240.8" y2="258.0" stroke="#b42318" stroke-width="3" marker-end="url(#f2_1r)"/>
+<circle cx="240.8" cy="196.0" r="20" fill="#fbe3e1" stroke="#b42318" stroke-width="1.8"/>
+<text x="240.8" y="200.5" font-size="12.5" text-anchor="middle" fill="#142029" font-weight="600">Opp</text>
+<line x1="321.1" y1="218.7" x2="308.5" y2="254.5" stroke="#b42318" stroke-width="3" marker-end="url(#f2_1r)"/>
+<circle cx="329.0" cy="196.0" r="20" fill="#fbe3e1" stroke="#b42318" stroke-width="1.8"/>
+<text x="329.0" y="200.5" font-size="12.5" text-anchor="middle" fill="#142029" font-weight="600">GC</text>
+<line x1="220.1" y1="357.8" x2="231.0" y2="321.4" stroke="#0b7285" stroke-width="3" marker-end="url(#f2_1t)"/>
+<circle cx="213.2" cy="380.8" r="20" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8"/>
+<text x="213.2" y="385.3" font-size="12.5" text-anchor="middle" fill="#142029" font-weight="600" font-style="italic">P</text>
+<line x1="309.7" y1="425.6" x2="303.0" y2="388.2" stroke="#b42318" stroke-width="3" marker-end="url(#f2_1r)"/>
+<circle cx="314.0" cy="449.2" r="20" fill="#fbe3e1" stroke="#b42318" stroke-width="1.8"/>
+<text x="314.0" y="453.7" font-size="12.5" text-anchor="middle" fill="#142029" font-weight="600">Opp</text>
+<line x1="482.0" y1="433.0" x2="482.0" y2="395.0" stroke="#0b7285" stroke-width="3" marker-end="url(#f2_1t)"/>
+<circle cx="482.0" cy="457.0" r="20" fill="#d3edf2" stroke="#0b7285" stroke-width="1.8"/>
+<text x="482.0" y="461.5" font-size="12.5" text-anchor="middle" fill="#142029" font-weight="600">TM</text>
+<circle cx="249.8" cy="365.2" r="9" fill="#ffffff" stroke="#142029" stroke-width="1.5"/>
+<polygon points="249.8,361.7 253.2,364.2 251.9,368.2 247.7,368.2 246.4,364.2" fill="#142029"/>
+<text x="263.8" y="369.2" font-size="11.5" text-anchor="start" fill="#54646f">ball</text>
+<circle cx="40.0" cy="698.0" r="10" fill="#d3edf2" stroke="#0b7285" stroke-width="1.6"/>
+<text x="58.0" y="702.0" font-size="12" text-anchor="start" fill="#142029">P and TM: same team (TM = teammate)</text>
+<circle cx="330.0" cy="698.0" r="10" fill="#fbe3e1" stroke="#b42318" stroke-width="1.6"/>
+<text x="348.0" y="702.0" font-size="12" text-anchor="start" fill="#142029">Opp: opponents; GC: their goalkeeper</text>
+<line x1="610.0" y1="698.0" x2="640.0" y2="698.0" stroke="#5b6b75" stroke-width="3" marker-end="url(#f2_1m)"/>
+<text x="648.0" y="702.0" font-size="12" text-anchor="start" fill="#142029">direction of run</text>
+</svg>

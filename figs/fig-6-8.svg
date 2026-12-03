@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6-8-t f6-8-d">
+<title id="f6-8-t">Revising values after expanding A</title>
+<desc id="f6-8-d">G: OR edge 4 to A, AND arc 3 to B (h 22) and 2 to C (h 24), value 52. A (h 42, struck out) has options (D, E) with costs 4, 3 and h 23, 24 giving 54, and (F, G) with costs 3, 2 and h 22, 18 giving 45, marked. A becomes 45 and the root value via A becomes 49 (46 struck out).</desc>
+<defs><marker id="f6-8-ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#0b7285"/></marker><marker id="f6-8-ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#142029"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" text-anchor="start" fill="#142029" font-weight="600">After A is expanded: revise A, then the root</text>
+<text x="20" y="50" font-size="12.5" text-anchor="start" fill="#54646f">A has two AND options. The cheaper one is marked, A’s value is replaced, and the change is passed up to G.</text>
+<g transform="translate(0,40)">
+<line x1="526.6" y1="107.5" x2="444" y2="203.7" stroke="#0b7285" stroke-width="2.4" stroke-linecap="round" marker-end="url(#f6-8-ah0)"/>
+<line x1="543.2" y1="112.3" x2="556.7" y2="198.8" stroke="#142029" stroke-width="1.4" stroke-linecap="round" marker-end="url(#f6-8-ah1)"/>
+<line x1="554" y1="107" x2="645.3" y2="204.3" stroke="#142029" stroke-width="1.4" stroke-linecap="round" marker-end="url(#f6-8-ah1)"/>
+<path d="M564.6,118.3 A36,36 0 0 1 545.6,127.6" stroke="#142029" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="475.9" y="152.7" font-size="13.5" text-anchor="middle" fill="#142029">4</text>
+<text x="540.1" y="162" font-size="13.5" text-anchor="middle" fill="#142029">3</text>
+<text x="608.8" y="152.3" font-size="13.5" text-anchor="middle" fill="#142029">2</text>
+<line x1="417.1" y1="235.9" x2="313.6" y2="363.3" stroke="#142029" stroke-width="1.4" stroke-linecap="round" marker-end="url(#f6-8-ah1)"/>
+<line x1="423.9" y1="239.6" x2="386.4" y2="359.5" stroke="#142029" stroke-width="1.4" stroke-linecap="round" marker-end="url(#f6-8-ah1)"/>
+<path d="M418.7,256.3 A38,38 0 0 1 406,249.5" stroke="#142029" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="438.2" y1="238.8" x2="491.4" y2="360.3" stroke="#0b7285" stroke-width="2.4" stroke-linecap="round" marker-end="url(#f6-8-ah0)"/>
+<line x1="444" y1="235" x2="565.3" y2="364.3" stroke="#0b7285" stroke-width="2.4" stroke-linecap="round" marker-end="url(#f6-8-ah0)"/>
+<path d="M456,247.7 A38,38 0 0 1 445.2,254.8" stroke="#0b7285" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="355.7" y="296.9" font-size="13.5" text-anchor="middle" fill="#142029">4</text>
+<text x="396.4" y="301.8" font-size="13.5" text-anchor="middle" fill="#142029">3</text>
+<text x="473.2" y="300.9" font-size="13.5" text-anchor="middle" fill="#142029">3</text>
+<text x="513.8" y="296.3" font-size="13.5" text-anchor="middle" fill="#142029">2</text>
+<circle cx="540" cy="92" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="540" y="97.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">G</text>
+<circle cx="430" cy="220" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="430" y="225.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">A</text>
+<circle cx="560" cy="220" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="560" y="225.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">B</text>
+<circle cx="660" cy="220" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="660" y="225.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">C</text>
+<circle cx="300" cy="380" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="300" y="385.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">D</text>
+<circle cx="380" cy="380" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="380" y="385.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">E</text>
+<circle cx="500" cy="380" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="500" y="385.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">F</text>
+<circle cx="580" cy="380" r="20" fill="#ffffff" stroke="#142029" stroke-width="1.4"/>
+<text x="580" y="385.4" font-size="15" text-anchor="middle" fill="#142029" font-style="italic">G</text>
+<text x="372" y="214" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 42</text>
+<line x1="348" y1="217" x2="396" y2="203" stroke="#b42318" stroke-width="1.8" stroke-linecap="round"/>
+<text x="560" y="262" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 22</text>
+<text x="660" y="262" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 24</text>
+<text x="300" y="422" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 23</text>
+<text x="380" y="422" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 24</text>
+<text x="500" y="422" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 22</text>
+<text x="580" y="422" font-size="13.5" text-anchor="middle" fill="#142029"><tspan font-style="italic">h</tspan> = 18</text>
+<rect x="390" y="57" width="40" height="26" rx="13" fill="#0b7285" stroke="#0b7285" stroke-width="1.3"/>
+<text x="410" y="75" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700">49</text>
+<rect x="448" y="57" width="40" height="26" rx="13" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.3"/>
+<text x="468" y="75" font-size="14" text-anchor="middle" fill="#142029" font-weight="700">46</text>
+<line x1="452" y1="77" x2="484" y2="63" stroke="#b42318" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="596" y="57" width="40" height="26" rx="13" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.3"/>
+<text x="616" y="75" font-size="14" text-anchor="middle" fill="#142029" font-weight="700">52</text>
+<text x="638" y="64" font-size="12" text-anchor="start" fill="#b42318" font-weight="700">a</text>
+<rect x="340" y="249" width="40" height="26" rx="13" fill="#e8eef2" stroke="#5b6b75" stroke-width="1.3"/>
+<text x="360" y="267" font-size="14" text-anchor="middle" fill="#142029" font-weight="700">54</text>
+<rect x="496" y="249" width="40" height="26" rx="13" fill="#0b7285" stroke="#0b7285" stroke-width="1.3"/>
+<text x="516" y="267" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700">45</text>
+<line x1="185" y1="62" x2="389" y2="70" stroke="#0b7285" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="110" y="50" width="150" height="28" rx="8" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<text x="185" y="69" font-size="12.5" text-anchor="middle" fill="#0b7285">marked best option</text>
+<line x1="185" y1="132" x2="392" y2="80" stroke="#0b7285" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="110" y="120" width="150" height="46" rx="8" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<text x="185" y="139" font-size="12.5" text-anchor="middle" fill="#0b7285">new estimate of</text>
+<text x="185" y="157" font-size="12.5" text-anchor="middle" fill="#0b7285">the total cost</text>
+<line x1="760" y1="312" x2="536" y2="266" stroke="#0b7285" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="680" y="300" width="160" height="46" rx="8" fill="#ffffff" stroke="#0b7285" stroke-width="1.2"/>
+<text x="760" y="319" font-size="12.5" text-anchor="middle" fill="#0b7285">marked best option</text>
+<text x="760" y="337" font-size="12.5" text-anchor="middle" fill="#0b7285">at A</text>
+<text x="612" y="412" font-size="12" text-anchor="start" fill="#54646f">This G is a different node from the root G.</text>
+</g>
+<text x="20" y="490" font-size="11.5" text-anchor="start" fill="#54646f">(D, E): 4 + 23 + 3 + 24 = 54.   (F, G): 3 + 22 + 2 + 18 = 45, so A becomes 45.   Root via A: 4 + 45 = 49 (was 46), still below 52, so F or G is expanded next.</text>
+<text x="20" y="510" font-size="11.5" text-anchor="start" fill="#b42318" font-weight="700">a</text>
+<text x="34" y="510" font-size="11.5" text-anchor="start" fill="#54646f">As in Fig 6.7: with arc costs 3 and 2 the (B, C) option sums to 51; the book prints 52.</text>
+</svg>

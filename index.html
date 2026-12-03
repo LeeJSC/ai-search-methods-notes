@@ -232,7 +232,7 @@ label.inline { flex-wrap: wrap; max-width: 100%; } label.inline select { min-wid
 <section id="refs">
   <h2>About the book references</h2>
   <ul class="prose">
-    <li><b>Section and figure numbers</b> (§2.3, Fig 2.18) are the same in every copy of the book. Use them first.</li>
+    <li><b>Section and figure numbers</b> (§2.3, <a class="figref" href="figs/fig-2-18.svg" data-fig="2.18" data-page="69" data-cap="Depth First Search as an algorithm card: OPEN is a stack of (node, parent) pairs, with helpers RemoveSeen, OccursIn and MakePairs.">Fig 2.18</a>) are the same in every copy of the book. Use them first.</li>
     <li><b>Page numbers</b> (p.69) count pages of the digital edition the notes were checked against. If your printed copy is offset, the section and figure numbers will get you to the right place.</li>
     <li><b>The pseudocode on these pages is ours.</b> It follows the book's algorithms and conventions (OPEN/CLOSED, node pairs, goal test when a node is picked, and so on) so that answers match the book, but it is written in our own words with our own line numbers. Where it helps, the walkthroughs say which book line a step corresponds to.</li>
   </ul>
@@ -245,5 +245,207 @@ label.inline { flex-wrap: wrap; max-width: 100%; } label.inline select { min-wid
 </main>
 <footer class="sitefoot"><p>Unofficial study notes for the NPTEL course <i>AI: Search Methods for Problem Solving</i> (Prof. Deepak Khemani) and the textbook Deepak Khemani, <i>A First Course in Artificial Intelligence</i> (McGraw Hill Education, 2013). Not affiliated with NPTEL, IIT Madras or the publisher. Algorithms are presented in our own words; figure, section and page references point to the book so you can read along. Found a mistake? <a href="https://github.com/LeeJSC/ai-search-methods-notes/issues">Open an issue</a>.</p></footer>
 
+<!-- figpop:start v1 (figure pop-up viewer; source of truth: notes/tools/figpop.snippet.html; injected by wire_figs.py) -->
+<style id="figpop-css">
+a.figref{color:var(--accent,#0b7285);text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:zoom-in;white-space:nowrap;border-radius:3px}
+a.figref:hover{text-decoration-style:solid;background:var(--accent-soft,#d3edf2)}
+a.figref:focus-visible{outline:2px solid var(--accent,#0b7285);outline-offset:1px}
+a.figref::after{content:"";display:inline-block;width:.78em;height:.78em;margin-left:.18em;vertical-align:-.04em;background:currentColor;opacity:.75;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h12v12H2z' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M4 12l3-4 2 2.5L11 8l2 4z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h12v12H2z' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M4 12l3-4 2 2.5L11 8l2 4z'/%3E%3C/svg%3E") center/contain no-repeat}
+dialog#figpop{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--fg,#142029);overflow:hidden}
+dialog#figpop[open]{display:flex;align-items:center;justify-content:center}
+dialog#figpop::backdrop{background:rgba(8,14,20,.72)}
+#figpop .fp-panel{display:flex;flex-direction:column;width:min(1200px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--surface,#fff);border:1px solid var(--border,#c5d1d9);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;font-family:var(--sans,system-ui,sans-serif)}
+#figpop .fp-bar{display:flex;align-items:flex-start;gap:10px;padding:10px 10px 8px 14px;border-bottom:1px solid var(--border,#c5d1d9)}
+#figpop .fp-title{flex:1;min-width:0;font-size:14px;line-height:1.35}
+#figpop .fp-title strong{display:block;font-size:15px}
+#figpop .fp-cap{color:var(--muted,#54646f)}
+#figpop .fp-tools{display:flex;gap:4px;flex:none}
+#figpop .fp-tools button{min-width:36px;height:36px;padding:0 8px;border:1px solid var(--border,#c5d1d9);border-radius:8px;background:var(--surface2,#e8eef2);color:var(--fg,#142029);font:600 16px/1 var(--sans,system-ui,sans-serif);cursor:pointer}
+#figpop .fp-tools button:hover{border-color:var(--accent,#0b7285)}
+#figpop .fp-tools button:focus-visible{outline:2px solid var(--accent,#0b7285);outline-offset:1px}
+#figpop .fp-tools .fp-pct{min-width:58px;font-size:13px;font-family:var(--mono,ui-monospace,monospace)}
+#figpop .fp-tools .fp-close{background:var(--accent,#0b7285);color:var(--accent-fg,#fff);border-color:transparent;font-size:20px}
+#figpop .fp-stage{position:relative;flex:none;height:60vh;overflow:hidden;background:#fff;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+#figpop .fp-stage.fp-zoomed{cursor:grab}
+#figpop .fp-stage.fp-drag{cursor:grabbing}
+#figpop .fp-stage img{position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:0 0;will-change:transform;-webkit-user-drag:none;user-select:none;pointer-events:none}
+#figpop .fp-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#54646f;font-size:14px}
+#figpop .fp-hint{margin:0;padding:6px 14px 8px;font-size:12px;color:var(--muted,#54646f);border-top:1px solid var(--border,#c5d1d9)}
+@media (max-width:520px){#figpop .fp-panel{width:calc(100% - 16px);max-height:calc(100% - 40px)}#figpop .fp-bar{padding:8px 8px 6px 10px}#figpop .fp-tools button{min-width:34px;height:34px;padding:0 6px}#figpop .fp-tools .fp-pct{min-width:50px}}
+@media print{a.figref{color:inherit;text-decoration:none}a.figref::after{display:none}}
+</style>
+<script id="figpop-js">
+(function () {
+  if (window.__figpop) return; window.__figpop = true;
+  var dlg, panel, stage, img, msg, pct, titleEl, capEl, bar, hint;
+  var s = 1, fit = 1, tx = 0, ty = 0, nw = 0, nh = 0, trigger = null, downOnBackdrop = false;
+  var pts = new Map(), pinch = null, pan = null, lastTap = 0, lastTapX = 0, lastTapY = 0;
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function btn(label, aria, cls) { var b = el('button', cls || '', label); b.type = 'button'; b.setAttribute('aria-label', aria); b.title = aria; return b; }
+
+  function build() {
+    dlg = el('dialog'); dlg.id = 'figpop'; dlg.setAttribute('aria-labelledby', 'figpop-title');
+    panel = el('div', 'fp-panel'); bar = el('div', 'fp-bar');
+    var t = el('div', 'fp-title'); titleEl = el('strong'); titleEl.id = 'figpop-title'; capEl = el('span', 'fp-cap');
+    t.appendChild(titleEl); t.appendChild(capEl);
+    var tools = el('div', 'fp-tools');
+    var bOut = btn('\u2212', 'Zoom out'), bIn = btn('+', 'Zoom in'), bClose = btn('\u00d7', 'Close figure', 'fp-close');
+    pct = btn('100%', 'Fit to window', 'fp-pct');
+    tools.appendChild(bOut); tools.appendChild(pct); tools.appendChild(bIn); tools.appendChild(bClose);
+    bar.appendChild(t); bar.appendChild(tools);
+    stage = el('div', 'fp-stage'); img = el('img'); img.alt = ''; img.draggable = false; img.decoding = 'async';
+    msg = el('div', 'fp-msg', 'Loading\u2026'); stage.appendChild(img); stage.appendChild(msg);
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    hint = el('p', 'fp-hint', coarse ? 'Pinch or double-tap to zoom \u00b7 drag to pan \u00b7 tap outside or \u00d7 to close'
+      : 'Scroll wheel or +/\u2212 to zoom \u00b7 drag to pan \u00b7 double-click to zoom in \u00b7 Esc, \u00d7 or click outside to close');
+    panel.appendChild(bar); panel.appendChild(stage); panel.appendChild(hint); dlg.appendChild(panel);
+    document.body.appendChild(dlg);
+
+    bOut.addEventListener('click', function () { zoomCenter(1 / 1.4); });
+    bIn.addEventListener('click', function () { zoomCenter(1.4); });
+    pct.addEventListener('click', function () { s = fit; clampPan(); apply(); });
+    bClose.addEventListener('click', close);
+    dlg.addEventListener('pointerdown', function (e) { downOnBackdrop = (e.target === dlg); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg && downOnBackdrop) close(); downOnBackdrop = false; });
+    dlg.addEventListener('close', function () {
+      document.documentElement.style.overflow = '';
+      img.removeAttribute('src'); pts.clear(); pinch = pan = null;
+      if (trigger && trigger.focus) { try { trigger.focus({ preventScroll: true }); } catch (e) { trigger.focus(); } }
+    });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.target && e.target.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
+      var k = e.key, step = 60;
+      if (k === '+' || k === '=') zoomCenter(1.25);
+      else if (k === '-' || k === '_') zoomCenter(1 / 1.25);
+      else if (k === '0') { s = fit; clampPan(); apply(); }
+      else if (k === 'ArrowLeft') { tx += step; clampPan(); apply(); }
+      else if (k === 'ArrowRight') { tx -= step; clampPan(); apply(); }
+      else if (k === 'ArrowUp') { ty += step; clampPan(); apply(); }
+      else if (k === 'ArrowDown') { ty -= step; clampPan(); apply(); }
+      else return;
+      e.preventDefault();
+    });
+
+    stage.addEventListener('wheel', function (e) {
+      if (!nw) return; e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+      var r = stage.getBoundingClientRect();
+      zoomAt(s * Math.exp(-d * 0.0018), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    stage.addEventListener('dblclick', function (e) {
+      var r = stage.getBoundingClientRect(); toggleZoom(e.clientX - r.left, e.clientY - r.top);
+    });
+    stage.addEventListener('pointerdown', function (e) {
+      if (!nw) return;
+      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+      if (pts.size === 2) { pinch = pinchState(); pan = null; }
+      else if (pts.size === 1) { pan = { x: e.clientX, y: e.clientY }; }
+    });
+    stage.addEventListener('pointermove', function (e) {
+      var p = pts.get(e.pointerId); if (!p) return;
+      p.x = e.clientX; p.y = e.clientY;
+      if (pinch && pts.size >= 2) {
+        var now = pinchState(), r = stage.getBoundingClientRect();
+        var ns = Math.max(minZ(), Math.min(maxZ(), pinch.s * now.d / pinch.d));
+        var ix = (pinch.mx - r.left - pinch.tx) / pinch.s, iy = (pinch.my - r.top - pinch.ty) / pinch.s;
+        s = ns; tx = now.mx - r.left - ix * s; ty = now.my - r.top - iy * s; clampPan(); apply();
+      } else if (pan && pts.size === 1) {
+        tx += e.clientX - pan.x; ty += e.clientY - pan.y; pan.x = e.clientX; pan.y = e.clientY;
+        if (s > fit * 1.001) { stage.classList.add('fp-drag'); clampPan(); apply(); }
+      }
+    });
+    function up(e) {
+      var p = pts.get(e.pointerId); if (!p) return;
+      pts.delete(e.pointerId); stage.classList.remove('fp-drag');
+      if (e.type === 'pointerup' && e.pointerType !== 'mouse' && !pinch && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 10) {
+        var now = Date.now();
+        if (now - lastTap < 320 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 30) {
+          var r = stage.getBoundingClientRect(); toggleZoom(e.clientX - r.left, e.clientY - r.top); lastTap = 0;
+        } else { lastTap = now; lastTapX = e.clientX; lastTapY = e.clientY; }
+      }
+      if (pts.size < 2) pinch = null;
+      if (pts.size === 1) { var q = pts.values().next().value; pan = { x: q.x, y: q.y }; } else if (!pts.size) pan = null;
+    }
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+
+    img.addEventListener('load', function () {
+      nw = img.naturalWidth; nh = img.naturalHeight;
+      if (!nw || !nh) { nw = 1200; nh = 800; img.style.width = nw + 'px'; img.style.height = nh + 'px'; }
+      msg.hidden = true; img.style.visibility = ''; layout(true);
+    });
+    img.addEventListener('error', function () {
+      nw = 0; msg.hidden = false; img.style.visibility = 'hidden';
+      msg.textContent = 'Could not load this figure (' + (img.getAttribute('src') || '') + ').';
+    });
+    window.addEventListener('resize', function () { if (dlg.open && nw) layout(Math.abs(s - fit) < 1e-6); });
+  }
+
+  function pinchState() {
+    var a = Array.from(pts.values()), p = a[0], q = a[1];
+    return { d: Math.max(1, Math.hypot(p.x - q.x, p.y - q.y)), mx: (p.x + q.x) / 2, my: (p.y + q.y) / 2, s: s, tx: tx, ty: ty };
+  }
+  function minZ() { return fit; }
+  function maxZ() { return Math.max(fit * 6, 3); }
+  function apply() {
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    pct.textContent = Math.round(s / fit * 100) + '%';
+    stage.classList.toggle('fp-zoomed', s > fit * 1.001);
+  }
+  function clampPan() {
+    var W = stage.clientWidth, H = stage.clientHeight, w = nw * s, h = nh * s;
+    tx = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, tx));
+    ty = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, ty));
+  }
+  function zoomAt(ns, cx, cy) {
+    ns = Math.max(minZ(), Math.min(maxZ(), ns));
+    var ix = (cx - tx) / s, iy = (cy - ty) / s; s = ns; tx = cx - ix * s; ty = cy - iy * s; clampPan(); apply();
+  }
+  function zoomCenter(f) { if (nw) zoomAt(s * f, stage.clientWidth / 2, stage.clientHeight / 2); }
+  function toggleZoom(cx, cy) { if (!nw) return; if (s > fit * 1.05) { s = fit; clampPan(); apply(); } else zoomAt(fit * 2.5, cx, cy); }
+  function layout(refit) {
+    var vw = dlg.clientWidth, vh = dlg.clientHeight, narrow = vw <= 520;
+    var maxW = Math.min(1200, vw - (narrow ? 16 : 24)) - 2;
+    var cap = /\.svg(\?|#|$)/i.test(img.getAttribute('src') || '') ? 6 : 2;
+    function availH() { return vh - (narrow ? 40 : 24) - bar.offsetHeight - hint.offsetHeight - 2; }
+    panel.style.width = (maxW + 2) + 'px';
+    var f = Math.min(maxW / nw, Math.max(160, availH()) / nh, cap);
+    var pw = Math.max(Math.min(maxW, 560), Math.ceil(nw * f));
+    panel.style.width = (pw + 2) + 'px';
+    var ah = availH();
+    stage.style.height = Math.round(Math.max(160, Math.min(ah, nh * Math.min(pw / nw, cap)))) + 'px';
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var newFit = Math.min(W / nw, H / nh, cap);
+    if (refit) s = newFit; else s = Math.max(newFit, s * newFit / fit);
+    fit = newFit; clampPan(); apply();
+  }
+
+  function open(a) {
+    if (!dlg) build();
+    trigger = a;
+    var fig = a.getAttribute('data-fig') || '', page = a.getAttribute('data-page');
+    titleEl.textContent = 'Figure ' + fig + (page ? ' \u00b7 p. ' + page : '');
+    capEl.textContent = a.getAttribute('data-cap') || '';
+    nw = nh = 0; s = fit = 1; tx = ty = 0; img.style.width = img.style.height = ''; img.style.visibility = 'hidden';
+    img.alt = (a.getAttribute('data-alt') || ('Figure ' + fig + (capEl.textContent ? ': ' + capEl.textContent : '')));
+    msg.hidden = false; msg.textContent = 'Loading\u2026'; stage.style.height = '40vh'; panel.style.width = '';
+    if (typeof dlg.showModal !== 'function') { window.location.href = a.href; return; }
+    dlg.showModal(); document.documentElement.style.overflow = 'hidden';
+    img.src = a.getAttribute('href');
+    if (img.complete && img.naturalWidth) img.dispatchEvent(new Event('load'));
+  }
+  function close() { if (dlg && dlg.open) dlg.close(); }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.figref');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); open(a);
+  });
+})();
+</script>
+<!-- figpop:end -->
 </body>
 </html>

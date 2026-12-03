@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6_18-t f6_18-d">
+<title id="f6_18-t">Match: rules and WM in, conflict set out</title>
+<desc id="f6_18-d">The rules and the working memory are two separate inputs to the Match algorithm box, whose output is the conflict set. Arrows are implied (not printed).</desc>
+<defs><marker id="f6_18-ln" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#5b6b75"/></marker><marker id="f6_18-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#142029"/></marker><marker id="f6_18-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#0b7285"/></marker><marker id="f6_18-org" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b45309"/></marker><marker id="f6_18-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b42318"/></marker></defs>
+<rect x="0" y="0" width="640" height="360" fill="#ffffff"/>
+<rect x="300.3" y="31" width="159.4" height="38" fill="#d3edf2" stroke="#0b7285" stroke-width="1.5" rx="19"/><text x="380" y="56" font-size="16" fill="#142029" text-anchor="middle">Working memory</text>
+<rect x="80.6" y="151" width="78.8" height="38" fill="#d3edf2" stroke="#0b7285" stroke-width="1.5" rx="19"/><text x="120" y="176" font-size="16" fill="#142029" text-anchor="middle">Rules</text>
+<rect x="309.2" y="271" width="141.5" height="38" fill="#fbead6" stroke="#b45309" stroke-width="1.5" rx="19"/><text x="380" y="296" font-size="16" fill="#142029" text-anchor="middle">Conflict set</text>
+<rect x="270" y="140" width="220" height="60" fill="#e8eef2" stroke="#142029" stroke-width="1.8" rx="4"/>
+<text x="380" y="176" font-size="18" fill="#142029" text-anchor="middle" font-weight="600">Match algorithm</text>
+<line x1="380" y1="70" x2="380" y2="136" stroke="#142029" stroke-width="1.8" marker-end="url(#f6_18-ink)"/>
+<line x1="159.4" y1="170" x2="266" y2="170" stroke="#142029" stroke-width="1.8" marker-end="url(#f6_18-ink)"/>
+<line x1="380" y1="201" x2="380" y2="268" stroke="#142029" stroke-width="1.8" marker-end="url(#f6_18-ink)"/>
+<text x="30" y="345" font-size="12" fill="#54646f" font-style="italic">Arrows added from the text: the printed figure shows only the three labels and the box.</text>
+</svg>

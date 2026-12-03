@@ -1,0 +1,333 @@
+[
+ {
+  "fig": "2.1",
+  "file": "fig-2-1.svg",
+  "page": 55,
+  "cap": "Football schematic: P has the ball near the box; two opponents, their goalkeeper and a teammate are on the move. Which move should P make?",
+  "kind": "illustration",
+  "pages": [
+   55
+  ]
+ },
+ {
+  "fig": "2.2",
+  "file": "fig-2-2.svg",
+  "page": 56,
+  "cap": "General algorithms sit above the line, domain descriptions below; any domain can be plugged into a suitable algorithm.",
+  "kind": "diagram",
+  "pages": [
+   56
+  ]
+ },
+ {
+  "fig": "2.3",
+  "file": "fig-2-3.svg",
+  "page": 57,
+  "cap": "The state space drawn as a blob of states, with one START state and one GOAL state marked.",
+  "kind": "diagram",
+  "pages": [
+   57
+  ]
+ },
+ {
+  "fig": "2.4",
+  "file": "fig-2-4.svg",
+  "page": 58,
+  "cap": "Solutions are move sequences from START to GOAL: one solution drawn solid and two alternative routes drawn dotted.",
+  "kind": "diagram",
+  "pages": [
+   58
+  ]
+ },
+ {
+  "fig": "2.5",
+  "file": "fig-2-5.svg",
+  "page": 58,
+  "cap": "Generate and Test as an algorithm card: try candidates one by one and return the first that passes the test.",
+  "kind": "pseudocode",
+  "pages": [
+   58
+  ]
+ },
+ {
+  "fig": "2.6",
+  "file": "fig-2-6.svg",
+  "page": 59,
+  "cap": "moveGen applied to one state returns its six neighbours, the states one move away.",
+  "kind": "diagram",
+  "pages": [
+   59
+  ]
+ },
+ {
+  "fig": "2.7",
+  "file": "fig-2-7.svg",
+  "page": 60,
+  "cap": "The states a search visits form a tree inside the state space; the solution path to the goal is shaded.",
+  "kind": "diagram",
+  "pages": [
+   60
+  ]
+ },
+ {
+  "fig": "2.8",
+  "file": "fig-2-8.svg",
+  "page": 62,
+  "cap": "Eight Puzzle: from the start board, moves R, U, L, then R and U from the L board; dashed arrows lead on, some into the goal board.",
+  "kind": "diagram",
+  "pages": [
+   62
+  ]
+ },
+ {
+  "fig": "2.9",
+  "file": "fig-2-9.svg",
+  "page": 63,
+  "cap": "SimpleSearch1 as an algorithm card: take any state from OPEN, return it if it is the goal, else add all its children.",
+  "kind": "pseudocode",
+  "pages": [
+   63
+  ]
+ },
+ {
+  "fig": "2.10",
+  "file": "fig-2-10.svg",
+  "page": 64,
+  "cap": "The tiny graph used for every chapter-2 trace: start S, goal G, eleven undirected edges.",
+  "kind": "diagram",
+  "pages": [
+   64
+  ]
+ },
+ {
+  "fig": "2.11",
+  "file": "fig-2-11.svg",
+  "page": 64,
+  "cap": "SS-1 on the tiny graph can pick S, B, S, B, ... for ever: five contents of OPEN with the picked state underlined.",
+  "kind": "table",
+  "pages": [
+   64
+  ]
+ },
+ {
+  "fig": "2.12",
+  "file": "fig-2-12.svg",
+  "page": 65,
+  "cap": "Maze seen from above: from the current junction only its four corridors are visible; those beyond the next junction are not.",
+  "kind": "illustration",
+  "pages": [
+   65
+  ]
+ },
+ {
+  "fig": "2.13",
+  "file": "fig-2-13.svg",
+  "page": 65,
+  "cap": "SimpleSearch2 as an algorithm card: CLOSED records examined states and their children are not added again.",
+  "kind": "pseudocode",
+  "pages": [
+   65
+  ]
+ },
+ {
+  "fig": "2.14",
+  "file": "fig-2-14.svg",
+  "page": 66,
+  "cap": "SS-2 on the tiny graph in five stages: S, A, B, D are expanded in turn and G is picked as the goal.",
+  "kind": "diagram",
+  "pages": [
+   66
+  ]
+ },
+ {
+  "fig": "2.15",
+  "file": "fig-2-15.svg",
+  "page": 67,
+  "cap": "SimpleSearch3 as an algorithm card: OPEN holds whole paths, so the reversed path to the goal can be returned.",
+  "kind": "pseudocode",
+  "pages": [
+   67
+  ]
+ },
+ {
+  "fig": "2.16",
+  "file": "fig-2-16.svg",
+  "page": 68,
+  "cap": "OPEN and CLOSED after each step for SS-2 (states) and SS-3 (paths); SS-3 returns the path S B D G.",
+  "kind": "table",
+  "pages": [
+   68
+  ]
+ },
+ {
+  "fig": "2.17",
+  "file": "fig-2-17.svg",
+  "page": 68,
+  "cap": "ReconstructPath and FindLink as an algorithm card: follow parent links in CLOSED from the goal back to the start.",
+  "kind": "pseudocode",
+  "pages": [
+   68
+  ]
+ },
+ {
+  "fig": "2.19",
+  "file": "fig-2-19.svg",
+  "page": 70,
+  "cap": "DFS trace on the tiny graph with (node, parent) pairs; G is picked and back pointers give the path S A E G.",
+  "kind": "table",
+  "pages": [
+   70
+  ]
+ },
+ {
+  "fig": "2.20",
+  "file": "fig-2-20.svg",
+  "page": 70,
+  "cap": "Breadth First Search as an algorithm card: same as DFS but new pairs go to the back of OPEN, a queue.",
+  "kind": "pseudocode",
+  "pages": [
+   70
+  ]
+ },
+ {
+  "fig": "2.21",
+  "file": "fig-2-21.svg",
+  "page": 71,
+  "cap": "A uniform search tree with branching factor 3 and depth 3: 1, 3, 9 and 27 nodes per level.",
+  "kind": "diagram",
+  "pages": [
+   71
+  ]
+ },
+ {
+  "fig": "2.22",
+  "file": "fig-2-22.svg",
+  "page": 71,
+  "cap": "After four expansions DFS has reached depth 3 on the left branch while BFS has expanded the root and its three children.",
+  "kind": "diagram",
+  "pages": [
+   71
+  ]
+ },
+ {
+  "fig": "2.23",
+  "file": "fig-2-23.svg",
+  "page": 73,
+  "cap": "Same state space and start: after 20 expansions DFS has run far in one direction, BFS has grown evenly around the start.",
+  "kind": "illustration",
+  "pages": [
+   73
+  ]
+ },
+ {
+  "fig": "2.24",
+  "file": "fig-2-24.svg",
+  "page": 73,
+  "cap": "Whole finite tree as a triangle: a deep goal on the far left favours DFS, a shallow goal on the right favours BFS.",
+  "kind": "diagram",
+  "pages": [
+   73
+  ]
+ },
+ {
+  "fig": "2.25",
+  "file": "fig-2-25.svg",
+  "page": 77,
+  "cap": "Snapshots of DFS (4, 16, 28 expansions) and BFS (5, 14 expansions) on the tiny tree, marking CLOSED, OPEN and next node.",
+  "kind": "diagram",
+  "pages": [
+   77
+  ]
+ },
+ {
+  "fig": "2.26",
+  "file": "fig-2-26.svg",
+  "page": 78,
+  "cap": "DFS on a tree with branching factor 5, depth 5: OPEN holds 21 nodes, then 18, then 10 as it backtracks to the right.",
+  "kind": "diagram",
+  "pages": [
+   78
+  ]
+ },
+ {
+  "fig": "2.27",
+  "file": "fig-2-27.svg",
+  "page": 79,
+  "cap": "Depth Bounded DFS as an algorithm card: store each node's depth and expand only nodes shallower than the bound.",
+  "kind": "pseudocode",
+  "pages": [
+   79
+  ]
+ },
+ {
+  "fig": "2.28",
+  "file": "fig-2-28.svg",
+  "page": 80,
+  "cap": "Iterative deepening idea as an algorithm card: run Depth Bounded DFS with bound 1, 2, 3, ... until a path is found.",
+  "kind": "pseudocode",
+  "pages": [
+   80
+  ]
+ },
+ {
+  "fig": "2.29",
+  "file": "fig-2-29.svg",
+  "page": 80,
+  "cap": "DFID as an algorithm card: repeated fresh depth-bounded searches, stopping with failure when no new nodes appear.",
+  "kind": "pseudocode",
+  "pages": [
+   80,
+   81
+  ]
+ },
+ {
+  "fig": "2.30",
+  "file": "fig-2-30.svg",
+  "page": 83,
+  "cap": "A 5-queens solution: queens in columns 1, 4, 2, 5, 3 of rows 1 to 5; no two attack each other.",
+  "kind": "board",
+  "pages": [
+   83
+  ]
+ },
+ {
+  "fig": "2.31",
+  "file": "fig-2-31.svg",
+  "page": 84,
+  "cap": "A 25-queens solution: the 5-queens pattern chooses the 5x5 blocks and also places the queens inside each block.",
+  "kind": "board",
+  "pages": [
+   84
+  ]
+ },
+ {
+  "fig": "2.32",
+  "file": "fig-2-32.svg",
+  "page": 84,
+  "cap": "Rabbit puzzle: three rabbits on stones 2-4 heading right and three on 6-8 heading left, with stones 1, 5 and 9 empty.",
+  "kind": "illustration",
+  "pages": [
+   84
+  ]
+ },
+ {
+  "fig": "2.33",
+  "file": "fig-2-33.svg",
+  "page": 85,
+  "cap": "A 20-node search tree rooted at A with goal nodes G, J and R, used for left-to-right search exercises.",
+  "kind": "diagram",
+  "pages": [
+   85
+  ]
+ },
+ {
+  "fig": "2.34",
+  "file": "fig-2-34.svg",
+  "page": 86,
+  "cap": "A 14-node search problem given as a moveGen table and as a graph; S is the start and G is drawn as the goal.",
+  "kind": "diagram",
+  "pages": [
+   86
+  ]
+ }
+]

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6_16-t f6_16-d">
+<title id="f6_16-t">A rule acts on part of a state</title>
+<desc id="f6_16-d">Two circles are two states. A shaded region inside the first, pointed to by the label Pattern, is the part the rule matches. Dashed arrows carry that region to a changed region inside the second circle, the new state; the rest of the state is not touched.</desc>
+<defs><marker id="f6_16-ln" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#5b6b75"/></marker><marker id="f6_16-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#142029"/></marker><marker id="f6_16-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#0b7285"/></marker><marker id="f6_16-org" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b45309"/></marker><marker id="f6_16-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b42318"/></marker></defs>
+<rect x="0" y="0" width="780" height="360" fill="#ffffff"/>
+<circle cx="205" cy="195" r="135" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<circle cx="595" cy="200" r="118" fill="#ffffff" stroke="#142029" stroke-width="1.8"/>
+<path d="M222,262 C212,236 238,214 264,221 C292,227 300,252 288,274 C275,297 234,292 222,262 Z" stroke="#0b7285" stroke-width="1.8" fill="#d3edf2"/>
+<path d="M622,270 C614,250 634,233 655,236 C678,240 683,259 671,276 C657,293 630,290 622,270 Z" stroke="#b45309" stroke-width="1.8" fill="#fbead6"/>
+<path d="M270,219 C380,135 530,150 648,232" stroke="#142029" stroke-width="1.5" fill="none" stroke-dasharray="6 5" marker-end="url(#f6_16-ink)"/>
+<path d="M274,290 C390,335 530,325 626,285" stroke="#142029" stroke-width="1.5" fill="none" stroke-dasharray="6 5" marker-end="url(#f6_16-ink)"/>
+<polygon points="140,64 164,64 230,246" fill="#ffffff" stroke="#142029" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="98" y="30" width="120" height="36" fill="#ffffff" stroke="#142029" stroke-width="1.6" rx="8"/>
+<text x="158" y="54" font-size="17" fill="#142029" text-anchor="middle">Pattern</text>
+<polygon points="356,86 374,86 300,103" fill="#ffffff" stroke="#142029" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="346" y="52" width="96" height="36" fill="#ffffff" stroke="#142029" stroke-width="1.6" rx="8"/>
+<text x="394" y="76" font-size="17" fill="#142029" text-anchor="middle">State</text>
+<text x="595" y="345" font-size="14" fill="#54646f" text-anchor="middle" font-style="italic">new state</text>
+<text x="410" y="128" font-size="13" fill="#54646f" text-anchor="middle" font-style="italic">the action rewrites</text>
+<text x="410" y="145" font-size="13" fill="#54646f" text-anchor="middle" font-style="italic">only the matched part</text>
+</svg>

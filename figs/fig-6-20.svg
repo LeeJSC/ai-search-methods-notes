@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 978 360" width="978" height="360" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f6_20-t f6_20-d">
+<title id="f6_20-t">Alpha nodes test one attribute each</title>
+<desc id="f6_20-d">Alpha net: token in, then the test class = card-rank, with two children Player = south and Player = north. Token &lt;+ (card-rank ^player east ...)&gt; rests at class = card-rank; token &lt;+ (card-rank ^player north ...)&gt; rests at Player = north.</desc>
+<defs><marker id="f6_20-ln" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#5b6b75"/></marker><marker id="f6_20-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#142029"/></marker><marker id="f6_20-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#0b7285"/></marker><marker id="f6_20-org" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b45309"/></marker><marker id="f6_20-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#b42318"/></marker></defs>
+<rect x="0" y="0" width="978" height="360" fill="#ffffff"/>
+<g transform="scale(0.7)">
+<rect x="639.7" y="37" width="160.6" height="58.1" fill="#ffffff" stroke="#142029" stroke-width="2.2" rx="2"/><text x="720" y="75.7" font-size="27" fill="#142029" text-anchor="middle">token in</text>
+<rect x="442.1" y="183" width="291.9" height="58.1" fill="#ffffff" stroke="#142029" stroke-width="2.2" rx="2"/><text x="588" y="221.7" font-size="27" fill="#142029" text-anchor="middle">class = card-rank</text>
+<rect x="311.9" y="371" width="248.1" height="58.1" fill="#ffffff" stroke="#142029" stroke-width="2.2" rx="2"/><text x="436" y="409.7" font-size="27" fill="#142029" text-anchor="middle">Player = south</text>
+<rect x="651.9" y="373" width="248.1" height="58.1" fill="#ffffff" stroke="#142029" stroke-width="2.2" rx="2"/><text x="776" y="411.7" font-size="27" fill="#142029" text-anchor="middle">Player = north</text>
+<line x1="693.8" y1="95" x2="616" y2="181" stroke="#142029" stroke-width="2.2" marker-end="url(#f6_20-ink)"/>
+<line x1="564.5" y1="241" x2="461.1" y2="369" stroke="#142029" stroke-width="2.2" marker-end="url(#f6_20-ink)"/>
+<line x1="616.7" y1="241" x2="745.3" y2="371" stroke="#142029" stroke-width="2.2" marker-end="url(#f6_20-ink)"/>
+<path d="M517,120 L540,120 L572,176" stroke="#b42318" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<rect x="27" y="89.4" width="490" height="61.2" fill="#fbe3e1" stroke="#b42318" stroke-width="2" rx="2" stroke-dasharray="7 5"/><text x="272" y="129" font-size="25" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;+ (card-rank ^player east …)&gt;</text>
+<path d="M842.5,266 L800,266 L790,364" stroke="#17703d" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<rect x="842.5" y="235.4" width="505" height="61.2" fill="#e3f1e8" stroke="#17703d" stroke-width="2" rx="2" stroke-dasharray="7 5"/><text x="1095" y="275" font-size="25" fill="#142029" text-anchor="middle" font-family="IBM Plex Mono, Consolas, Menlo, monospace">&lt;+ (card-rank ^player north …)&gt;</text>
+<text x="40" y="490" font-size="19" fill="#54646f" font-style="italic">Dashed boxes: tokens, shown at the node where each one rests.</text>
+</g>
+</svg>

@@ -1,0 +1,152 @@
+[
+ {
+  "fig": "6.1",
+  "file": "fig-6-1.svg",
+  "page": 215,
+  "cap": "Forward search for an evening plan: outing, then movie, then dinner give 16 plans; DFS reaches the wanted one 10th.",
+  "kind": "diagram",
+  "pages": [
+   215
+  ]
+ },
+ {
+  "fig": "6.2",
+  "file": "fig-6-2.svg",
+  "page": 216,
+  "cap": "The outing problem as an AND-OR tree: all three parts must be planned, one option each; the solution is a subtree.",
+  "kind": "diagram",
+  "pages": [
+   216
+  ]
+ },
+ {
+  "fig": "6.3",
+  "file": "fig-6-3.svg",
+  "page": 216,
+  "cap": "A node mixing an OR edge and an AND arc is split by adding one new node, so every node is purely AND or purely OR.",
+  "kind": "diagram",
+  "pages": [
+   216
+  ]
+ },
+ {
+  "fig": "6.4",
+  "file": "fig-6-4.svg",
+  "page": 218,
+  "cap": "Symbolic integration as AND/OR search: rewrites are OR choices, a sum splits into an AND of integrals, table integrals are SOLVED.",
+  "kind": "diagram",
+  "pages": [
+   218
+  ]
+ },
+ {
+  "fig": "6.5",
+  "file": "fig-6-5.svg",
+  "page": 220,
+  "cap": "Four different structures with the same formula C6H13NO2, hydrogens left out, of the kind CONGEN generates.",
+  "kind": "illustration",
+  "pages": [
+   220
+  ]
+ },
+ {
+  "fig": "6.6",
+  "file": "fig-6-6.svg",
+  "page": 220,
+  "cap": "Dendral’s space of C5H12 structures as an AND/OR graph; partial structures split into parts, a shared ethyl part makes it a graph.",
+  "kind": "diagram",
+  "pages": [
+   220
+  ]
+ },
+ {
+  "fig": "6.7",
+  "file": "fig-6-7.svg",
+  "page": 221,
+  "cap": "After expanding G: B has the lowest h but sits on the dearer AND option (52), so A’s option (46) is marked best.",
+  "kind": "diagram",
+  "pages": [
+   221
+  ]
+ },
+ {
+  "fig": "6.8",
+  "file": "fig-6-8.svg",
+  "page": 222,
+  "cap": "Expanding A gives options worth 54 and 45; A is revised to 45 and the root’s best option to 49, still under 52.",
+  "kind": "diagram",
+  "pages": [
+   222
+  ]
+ },
+ {
+  "fig": "6.9",
+  "file": "fig-6-9.svg",
+  "page": 224,
+  "cap": "Algorithm card for AO*: follow marks to an unexpanded node, expand it, then revise values and SOLVED labels upward.",
+  "kind": "pseudocode",
+  "pages": [
+   224
+  ]
+ },
+ {
+  "fig": "6.10",
+  "file": "fig-6-10.svg",
+  "page": 225,
+  "cap": "The test graph for AO*: heuristic values in boxes, AND arcs, SOLVED leaves of cost 0, every arc costing 1.",
+  "kind": "diagram",
+  "pages": [
+   225
+  ]
+ },
+ {
+  "fig": "6.11",
+  "file": "fig-6-11.svg",
+  "page": 225,
+  "cap": "AO* with arc cost 1, cycles 1 to 5: root value 11, 8, 12, 13, 11 as the marks move after each expansion.",
+  "kind": "diagram",
+  "pages": [
+   225
+  ]
+ },
+ {
+  "fig": "6.12",
+  "file": "fig-6-12.svg",
+  "page": 226,
+  "cap": "With arc cost 1 AO* stops when the root is SOLVED and returns a solution of cost 8 (a cost-7 solution exists).",
+  "kind": "diagram",
+  "pages": [
+   226
+  ]
+ },
+ {
+  "fig": "6.13",
+  "file": "fig-6-13.svg",
+  "page": 226,
+  "cap": "Same graph with every arc costing 10, so h underestimates: cycles 1 to 5, with the marks switching between root options.",
+  "kind": "diagram",
+  "pages": [
+   226
+  ]
+ },
+ {
+  "fig": "6.14",
+  "file": "fig-6-14.svg",
+  "page": 227,
+  "cap": "Arc cost 10, cycles 6 to 9: values keep rising until the root is SOLVED at 70, after nine expansions.",
+  "kind": "diagram",
+  "pages": [
+   227
+  ]
+ },
+ {
+  "fig": "6.15",
+  "file": "fig-6-15.svg",
+  "page": 227,
+  "cap": "At the end two solutions cost 70; AO* reports the right one. Were arc x 9, the left one would cost 69 and win.",
+  "kind": "diagram",
+  "pages": [
+   227
+  ]
+ }
+]

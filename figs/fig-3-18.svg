@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" font-family="IBM Plex Sans, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-labelledby="f3_18-t f3_18-d">
+<title id="f3_18-t">Beam search (width 2) on the SAT example</title>
+<desc id="f3_18-d">Start 11111 with e = 3 (clauses satisfied out of 6). Beam keeps 01111 and 11101 (both 4), then two copies of 01101 (5). All children of 01101 score at most 5, so beam search stops without a solution. The node 01110, marked with a star, leads to a solution in three steps.</desc>
+<defs><marker id="f3_18a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#142029"/></marker><marker id="f3_18m" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b75"/></marker><marker id="f3_18t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7285"/></marker><marker id="f3_18o" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f3_18r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker></defs>
+<rect width="1100" height="560" fill="#ffffff"/>
+<line x1="547.0" y1="84.0" x2="197.2" y2="174.0" stroke="#0b7285" stroke-width="2.4" marker-end="url(#f3_18t)"/>
+<line x1="547.0" y1="84.0" x2="388.0" y2="174.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="547.0" y1="84.0" x2="547.0" y2="174.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="547.0" y1="84.0" x2="706.0" y2="174.0" stroke="#0b7285" stroke-width="2.4" marker-end="url(#f3_18t)"/>
+<line x1="547.0" y1="84.0" x2="896.8" y2="174.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="197.2" y1="204.0" x2="70.0" y2="314.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="197.2" y1="204.0" x2="176.0" y2="314.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="197.2" y1="204.0" x2="282.0" y2="314.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="197.2" y1="204.0" x2="388.0" y2="314.0" stroke="#0b7285" stroke-width="2.4" marker-end="url(#f3_18t)"/>
+<line x1="197.2" y1="204.0" x2="494.0" y2="314.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="706.0" y1="204.0" x2="600.0" y2="314.0" stroke="#0b7285" stroke-width="2.4" marker-end="url(#f3_18t)"/>
+<line x1="706.0" y1="204.0" x2="706.0" y2="314.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="706.0" y1="204.0" x2="812.0" y2="314.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="706.0" y1="204.0" x2="918.0" y2="314.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="706.0" y1="204.0" x2="1024.0" y2="314.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="388.0" y1="344.0" x2="70.0" y2="454.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="388.0" y1="344.0" x2="176.0" y2="454.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="388.0" y1="344.0" x2="282.0" y2="454.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="388.0" y1="344.0" x2="388.0" y2="454.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="388.0" y1="344.0" x2="494.0" y2="454.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="600.0" y1="344.0" x2="600.0" y2="454.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="600.0" y1="344.0" x2="706.0" y2="454.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="600.0" y1="344.0" x2="812.0" y2="454.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="600.0" y1="344.0" x2="918.0" y2="454.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<line x1="600.0" y1="344.0" x2="1024.0" y2="454.0" stroke="#9aa8b1" stroke-width="1.2" marker-end="url(#f3_18m)"/>
+<rect x="514.0" y="56.0" width="66.0" height="28.0" rx="4" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<text x="547.0" y="75.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11111</text>
+<text x="508.0" y="75.0" font-size="14" text-anchor="end" fill="#0b7285" font-weight="700">3</text>
+<rect x="164.2" y="176.0" width="66.0" height="28.0" rx="4" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<text x="197.2" y="195.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01111</text>
+<text x="158.2" y="195.0" font-size="14" text-anchor="end" fill="#0b7285" font-weight="700">4</text>
+<rect x="355.0" y="176.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="388.0" y="195.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">10111</text>
+<text x="349.0" y="195.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">3</text>
+<rect x="514.0" y="176.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="547.0" y="195.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11011</text>
+<text x="508.0" y="195.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">3</text>
+<rect x="673.0" y="176.0" width="66.0" height="28.0" rx="4" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<text x="706.0" y="195.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11101</text>
+<text x="667.0" y="195.0" font-size="14" text-anchor="end" fill="#0b7285" font-weight="700">4</text>
+<rect x="863.8" y="176.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="896.8" y="195.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11110</text>
+<text x="857.8" y="195.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">3</text>
+<rect x="37.0" y="316.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="70.0" y="335.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11111</text>
+<text x="31.0" y="335.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">3</text>
+<rect x="143.0" y="316.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="176.0" y="335.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">00111</text>
+<text x="137.0" y="335.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<rect x="249.0" y="316.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="282.0" y="335.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01011</text>
+<text x="243.0" y="335.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<rect x="355.0" y="316.0" width="66.0" height="28.0" rx="4" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<text x="388.0" y="335.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01101</text>
+<text x="349.0" y="335.0" font-size="14" text-anchor="end" fill="#0b7285" font-weight="700">5</text>
+<rect x="461.0" y="316.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="494.0" y="335.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01110</text>
+<text x="455.0" y="335.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">3</text>
+<rect x="567.0" y="316.0" width="66.0" height="28.0" rx="4" fill="#d3edf2" stroke="#0b7285" stroke-width="2"/>
+<text x="600.0" y="335.0" font-size="14" text-anchor="middle" fill="#142029" font-weight="600" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01101</text>
+<text x="561.0" y="335.0" font-size="14" text-anchor="end" fill="#0b7285" font-weight="700">5</text>
+<rect x="673.0" y="316.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="706.0" y="335.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">10101</text>
+<text x="667.0" y="335.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<rect x="779.0" y="316.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="812.0" y="335.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11001</text>
+<text x="773.0" y="335.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<rect x="885.0" y="316.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="918.0" y="335.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11111</text>
+<text x="879.0" y="335.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">3</text>
+<rect x="991.0" y="316.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="1024.0" y="335.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11100</text>
+<text x="985.0" y="335.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<rect x="37.0" y="456.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="70.0" y="475.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11101</text>
+<text x="31.0" y="475.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<rect x="143.0" y="456.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="176.0" y="475.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">00101</text>
+<text x="137.0" y="475.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">5</text>
+<rect x="249.0" y="456.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="282.0" y="475.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01001</text>
+<text x="243.0" y="475.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">5</text>
+<rect x="355.0" y="456.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="388.0" y="475.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01111</text>
+<text x="349.0" y="475.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<rect x="461.0" y="456.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="494.0" y="475.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01100</text>
+<text x="455.0" y="475.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<rect x="567.0" y="456.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="600.0" y="475.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">11101</text>
+<text x="561.0" y="475.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<rect x="673.0" y="456.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="706.0" y="475.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">00101</text>
+<text x="667.0" y="475.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">5</text>
+<rect x="779.0" y="456.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="812.0" y="475.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01001</text>
+<text x="773.0" y="475.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">5</text>
+<rect x="885.0" y="456.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="918.0" y="475.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01111</text>
+<text x="879.0" y="475.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<rect x="991.0" y="456.0" width="66.0" height="28.0" rx="4" fill="#ffffff" stroke="#142029" stroke-width="1.2"/>
+<text x="1024.0" y="475.0" font-size="14" text-anchor="middle" fill="#142029" font-family="IBM Plex Mono, Consolas, Menlo, monospace">01100</text>
+<text x="985.0" y="475.0" font-size="14" text-anchor="end" fill="#54646f" font-weight="700">4</text>
+<polygon points="533.0,341.0 535.4,346.8 541.6,347.2 536.8,351.2 538.3,357.3 533.0,354.0 527.7,357.3 529.2,351.2 524.4,347.2 530.6,346.8" fill="#fbead6" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="20.0" y="26.0" font-size="12.5" text-anchor="start" fill="#54646f">Number left of a box = e(n), clauses satisfied (6 = solved). Neighbours: flip one bit. Teal = kept in the beam (width 2).</text>
+<text x="1057.0" y="514.0" font-size="13" text-anchor="end" fill="#b42318" font-weight="600">No child beats 5: beam search stops, unsolved.</text>
+<text x="20.0" y="514.0" font-size="12.5" text-anchor="start" fill="#54646f">Both beam slots hold the same node 01101, so the beam is effectively one wide.</text>
+<text x="20.0" y="536.0" font-size="12.5" text-anchor="start" fill="#b45309">★ 01110 (e = 3) climbs to a solution in three steps, e.g. 01110 → 01010 → 00010 → 00000 (our example path; e = 3, 4, 5, 6).</text>
+<text x="20.0" y="44.0" font-size="12.5" text-anchor="start" fill="#54646f">Starting from e = 3, a solution could be three steps away; this instance has solutions 00000, 00001 and 10000.</text>
+</svg>
